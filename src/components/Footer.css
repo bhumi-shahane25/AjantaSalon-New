@@ -1,0 +1,320 @@
+/* =============================================================================
+   AJANTA'S SALON — FOOTER STYLING (Inspired by ss.art4web.co)
+   Warm wine / deep espresso background, working analog clock, clean address typography
+   ============================================================================= */
+
+.ss-footer {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  padding-top: clamp(5rem, 9vw, 8rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+/* 1. Real Analog Clock & Opening Hours */
+.ss-clock-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(4rem, 7vw, 6rem);
+}
+
+.ss-analog-clock {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(227, 187, 181, 0.4);
+  position: relative;
+  margin-bottom: 1.75rem;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.clock-dial {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.clock-point {
+  position: absolute;
+  width: 2px;
+  height: 4px;
+  background-color: rgba(227, 187, 181, 0.4);
+  left: calc(50% - 1px);
+  top: 3px;
+  transform-origin: 1px 42px;
+}
+
+.clock-point.point-1 { transform: rotate(30deg); }
+.clock-point.point-2 { transform: rotate(60deg); }
+.clock-point.point-3 { transform: rotate(90deg); width: 6px; }
+.clock-point.point-4 { transform: rotate(120deg); }
+.clock-point.point-5 { transform: rotate(150deg); }
+.clock-point.point-6 { transform: rotate(180deg); width: 6px; }
+.clock-point.point-7 { transform: rotate(210deg); }
+.clock-point.point-8 { transform: rotate(240deg); }
+.clock-point.point-9 { transform: rotate(270deg); width: 6px; }
+.clock-point.point-10 { transform: rotate(300deg); }
+.clock-point.point-11 { transform: rotate(330deg); }
+.clock-point.point-12 { transform: rotate(0deg); width: 6px; }
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 2px;
+  transition: transform 0.2s cubic-bezier(0.4, 2.08, 0.55, 0.44);
+}
+
+.hand.hour {
+  width: 2.5px;
+  height: 24px;
+  background-color: #FFFFFF;
+  margin-left: -1.25px;
+}
+
+.hand.minute {
+  width: 1.75px;
+  height: 32px;
+  background-color: var(--color-rose-light);
+  margin-left: -0.875px;
+}
+
+.hand.second {
+  width: 1px;
+  height: 36px;
+  background-color: #E25B5B;
+  margin-left: -0.5px;
+}
+
+.center-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.65rem;
+  letter-spacing: 0.05em;
+}
+
+.status-pill.open {
+  color: #7BE495;
+}
+
+.status-pill.open .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #7BE495;
+  box-shadow: 0 0 10px #7BE495;
+}
+
+.status-pill.closed {
+  color: #E8A87C;
+}
+
+.status-pill.closed .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #E8A87C;
+}
+
+.hours-detail {
+  font-size: 0.85rem;
+  color: rgba(253, 252, 250, 0.6);
+  letter-spacing: 0.04em;
+}
+
+/* 2. Direct Large Phone Row */
+.ss-contact-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+
+@media (min-width: 768px) {
+  .ss-contact-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.contact-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-col.right {
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .contact-col.right {
+    text-align: right;
+  }
+}
+
+.col-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-rose-light);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.contact-headline-link {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  color: #FFFFFF;
+  line-height: 1.2;
+  transition: color var(--transition-fast);
+}
+
+.contact-headline-link:hover {
+  color: var(--color-rose-light);
+}
+
+.contact-headline-link.wa-accent:hover {
+  color: #25D366;
+}
+
+/* 3. Where to Find Us Section */
+.ss-location-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin-bottom: clamp(4rem, 7vw, 6rem);
+}
+
+@media (min-width: 768px) {
+  .ss-location-row {
+    grid-template-columns: 1fr 1.3fr;
+  }
+}
+
+.where-title h2 {
+  color: #FFFFFF;
+  font-size: clamp(2.4rem, 4.5vw, 3.5rem);
+  line-height: 1.1;
+  font-weight: 300;
+}
+
+.where-title .italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-rose-light);
+}
+
+.address-map-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-fast);
+}
+
+.address-map-card:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: var(--color-rose-light);
+  transform: translateY(-2px);
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: #FFFFFF;
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.address-text p {
+  color: rgba(253, 252, 250, 0.75);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.map-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-rose-light);
+  align-self: flex-start;
+}
+
+/* 4. Footer Bottom */
+.ss-footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.75rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-logo-img {
+  width: auto;
+  height: 38px;
+  object-fit: contain;
+  margin: 0 auto 0.75rem;
+}
+
+.footer-tagline {
+  font-size: 0.78rem;
+  color: rgba(253, 252, 250, 0.5);
+  letter-spacing: 0.06em;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.footer-nav a {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(227, 187, 181, 0.6);
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+
+.footer-nav a:hover {
+  color: #FFFFFF;
+}
+
+.footer-copyright p {
+  font-size: 0.72rem;
+  color: rgba(253, 252, 250, 0.4);
+}

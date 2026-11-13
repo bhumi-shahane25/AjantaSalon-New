@@ -1,0 +1,478 @@
+/* =============================================================================
+   AJANTA'S SALON FOR HE & SHE — DESIGN SYSTEM (Inspired by ss.art4web.co)
+   Warm luxury editorial salon aesthetic:
+   - Deep warm wine & chestnut accents (#6a3332, #572437)
+   - Rich atelier forest / deep teal (#1b4d4a)
+   - Muted warm stone & soft linen (#FAF8F5, #F4EFEB, #EADFD7)
+   - Rose gold / warm blush highlights (#D2B7A6, #E3BBB5)
+   - Crisp dark charcoal text (#1F1B1A)
+   - Classic serif display (Cormorant Garamond) + crisp clean sans (Plus Jakarta Sans)
+   ============================================================================= */
+
+:root {
+  /* Editorial Salon Color Palette */
+  --bg-primary: #FAF8F5;          /* Warm linen parchment */
+  --bg-secondary: #F3ECE6;        /* Soft stone neutral */
+  --bg-subtle: #EBE1D8;           /* Muted border & separator tint */
+  --bg-card: #FFFFFF;             /* Crisp card background */
+  --bg-card-hover: #FDFBF8;       /* Subtle warm hover */
+  
+  /* Brand Contrast Backgrounds */
+  --bg-dark: #181314;             /* Deep espresso black */
+  --bg-dark-card: #231B1C;        /* Rich dark card container */
+  --bg-teal: #1B4D4A;             /* Signature deep atelier teal */
+  --bg-teal-dark: #153E3B;        /* Darker teal for footer / accents */
+  --bg-wine: #6A3332;             /* Deep editorial burgundy / wine */
+  --bg-wine-dark: #572437;        /* Dark wine */
+
+  /* Accent Colors */
+  --color-wine: #6A3332;          /* Signature warm wine text / borders */
+  --color-wine-dark: #542525;
+  --color-wine-light: #8E4948;
+  --color-teal: #1B4D4A;          /* Atelier teal */
+  --color-rose: #D2B7A6;          /* Muted blush / nude */
+  --color-rose-light: #E3BBB5;    /* Soft blush accent */
+  --color-rose-subtle: #F6EDE8;   /* Pill badge background */
+  
+  /* Editorial Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Text Colors */
+  --text-primary: #1F1B1A;        /* Deep charcoal espresso */
+  --text-secondary: #5C5552;      /* Warm taupe gray */
+  --text-muted: #8A817C;          /* Muted neutral */
+  --text-light: #FDFCFA;          /* Crisp light on dark backgrounds */
+  --text-light-muted: #D5CBC5;    /* Subdued light */
+  --text-wine: #6A3332;           /* Editorial wine headlines */
+  
+  /* Structural Borders & Shadows */
+  --border-subtle: rgba(106, 51, 50, 0.12);
+  --border-medium: rgba(106, 51, 50, 0.22);
+  --border-light: rgba(255, 255, 255, 0.15);
+  
+  --shadow-sm: 0 2px 8px rgba(27, 19, 20, 0.04);
+  --shadow-md: 0 8px 24px rgba(27, 19, 20, 0.07);
+  --shadow-lg: 0 16px 40px rgba(27, 19, 20, 0.09);
+  --shadow-hover: 0 18px 36px rgba(106, 51, 50, 0.12);
+  
+  /* Layout Spacing */
+  --container-max: 1240px;
+  --header-height: 84px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+  
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.2, 0, 0, 1);
+  --transition-normal: 0.35s cubic-bezier(0.2, 0, 0, 1);
+  --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Reset & Typography */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-weight: 400;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+/* Editorial Heading Typography */
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  line-height: 1.18;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  font-weight: 300;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 400;
+}
+
+h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 500;
+}
+
+h4 {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+em, .italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Container-filling responsive images */
+img.img-responsive,
+.img-fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Branded image fallback container */
+.image-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-secondary);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Layout Utilities */
+.site-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 4vw, 2.5rem);
+  padding-right: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.container-wide {
+  max-width: 1400px;
+}
+
+.section {
+  padding-top: clamp(4.5rem, 9vw, 7.5rem);
+  padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
+  position: relative;
+}
+
+.section-sm {
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.section-alt {
+  background-color: var(--bg-secondary);
+}
+
+.section-dark {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.section-teal {
+  background-color: var(--bg-teal);
+  color: var(--text-light);
+}
+
+.section-wine {
+  background-color: var(--bg-wine);
+  color: var(--text-light);
+}
+
+/* Editorial Section Header inspired by ss.art4web.co */
+.section-header {
+  margin-bottom: clamp(2.5rem, 5vw, 4.2rem);
+}
+
+.section-header.text-center {
+  text-align: center;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-header.text-left {
+  text-align: left;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-wine);
+  margin-bottom: 0.85rem;
+}
+
+.section-dark .section-eyebrow,
+.section-teal .section-eyebrow,
+.section-wine .section-eyebrow {
+  color: var(--color-rose-light);
+}
+
+.section-title {
+  color: var(--text-primary);
+  margin-bottom: 1.15rem;
+}
+
+.section-dark .section-title,
+.section-teal .section-title,
+.section-wine .section-title {
+  color: var(--text-light);
+}
+
+.section-description {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.section-dark .section-description,
+.section-teal .section-description,
+.section-wine .section-description {
+  color: var(--text-light-muted);
+}
+
+/* Button & Link Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.btn-primary {
+  background-color: var(--color-wine);
+  color: #FFFFFF;
+  border: 1px solid var(--color-wine);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-wine-dark);
+  border-color: var(--color-wine-dark);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-card);
+  border-color: var(--color-wine);
+  color: var(--color-wine);
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  color: var(--text-light);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-outline-light:hover {
+  background-color: #FFFFFF;
+  color: var(--bg-teal);
+  border-color: #FFFFFF;
+}
+
+.btn-whatsapp {
+  background-color: #25D366;
+  color: #FFFFFF;
+  border: 1px solid #25D366;
+}
+
+.btn-whatsapp:hover {
+  background-color: #1EBE5D;
+  border-color: #1EBE5D;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.75rem;
+}
+
+.btn-lg {
+  padding: 1.1rem 2.25rem;
+  font-size: 0.88rem;
+}
+
+/* Editorial Minimalist Arrow Link */
+.editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-wine);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border-medium);
+  transition: all var(--transition-fast);
+}
+
+.editorial-link:hover {
+  color: var(--text-primary);
+  border-bottom-color: var(--text-primary);
+  gap: 0.75rem;
+}
+
+.section-dark .editorial-link,
+.section-teal .editorial-link {
+  color: var(--color-rose-light);
+  border-bottom-color: rgba(227, 187, 181, 0.4);
+}
+
+.section-dark .editorial-link:hover,
+.section-teal .editorial-link:hover {
+  color: #FFFFFF;
+  border-bottom-color: #FFFFFF;
+}
+
+/* Badges & Pills */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  background-color: var(--color-rose-subtle);
+  color: var(--color-wine);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Scroll reveal animations */
+.reveal-fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-fade-up.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-transition {
+  animation: fadeInPage 0.4s ease-out forwards;
+}
+
+@keyframes fadeInPage {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Editorial Subpage Banners */
+.subpage-editorial-banner {
+  padding-top: clamp(4rem, 7vw, 6rem);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.subpage-title {
+  color: var(--color-wine);
+  margin-bottom: 0.85rem;
+}
+
+.subpage-title .italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.subpage-subtitle {
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}

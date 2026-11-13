@@ -1,0 +1,66 @@
+/* =============================================================================
+   AJANTA'S SALON — TRUST STRIP STYLING
+   Linen card row with editorial numbers and sharp lines
+   ============================================================================= */
+
+.ss-trust-strip {
+  padding: clamp(3rem, 5vw, 4.5rem) 0;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ss-trust-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .ss-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ss-trust-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.ss-trust-card {
+  padding: 1.75rem 1.5rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-fast);
+}
+
+.ss-trust-card:hover {
+  background-color: #FFFFFF;
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.trust-idx {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--color-wine);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.trust-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin-bottom: 0.45rem;
+}
+
+.trust-card-desc {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}

@@ -1,0 +1,128 @@
+/* =============================================================================
+   AJANTA'S SALON — LOCATION SECTION STYLING
+   ============================================================================= */
+
+.ss-location-section {
+  padding-top: clamp(4.5rem, 8vw, 7.5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ss-location-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: stretch;
+}
+
+@media (min-width: 900px) {
+  .ss-location-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ss-location-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-medium);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.location-heading {
+  color: var(--color-wine);
+  margin-bottom: 0.85rem;
+}
+
+.location-heading .italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.location-address-lead {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.landmarks-block {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  background-color: var(--bg-secondary);
+  border-left: 2px solid var(--color-wine);
+}
+
+.landmarks-title {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-wine);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.landmarks-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.landmarks-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.landmark-pin {
+  color: var(--color-wine);
+  flex-shrink: 0;
+}
+
+.location-notes {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+.notes-icon {
+  color: var(--color-wine);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.location-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ss-map-frame-wrap {
+  width: 100%;
+  min-height: 380px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.ss-map-iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  border: none;
+}

@@ -1,0 +1,132 @@
+/* =============================================================================
+   AJANTA'S SALON — SIGNATURE SECTION (Bridal Artistry & Occasions)
+   Warm stone background, elegant asymmetric editorial portrait framing
+   ============================================================================= */
+
+.ss-signature-section {
+  padding-top: clamp(4.5rem, 8vw, 7.5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ss-signature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .ss-signature-grid {
+    grid-template-columns: 1fr 1.15fr;
+  }
+}
+
+.ss-signature-media-wrap {
+  position: relative;
+}
+
+.media-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-medium);
+  padding: 0.75rem;
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-xs);
+  display: flex;
+  overflow: hidden;
+}
+
+.signature-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.media-caption-tag {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  background-color: rgba(24, 19, 20, 0.85);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border-radius: var(--radius-xs);
+}
+
+/* Narrative */
+.ss-signature-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.signature-heading {
+  color: var(--color-wine);
+  margin-bottom: 0.75rem;
+}
+
+.signature-heading .italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.signature-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  color: var(--text-primary);
+  line-height: 1.45;
+  margin-bottom: 1rem;
+}
+
+.signature-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+}
+
+.signature-highlights-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.signature-highlights-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.highlight-bullet {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--color-rose-subtle);
+  color: var(--color-wine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.signature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}

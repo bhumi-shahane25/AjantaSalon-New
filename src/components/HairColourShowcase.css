@@ -1,0 +1,171 @@
+/* =============================================================================
+   AJANTA'S SALON — COSMETICS & PRODUCT STANDARDS (Inspired by ss.art4web.co)
+   Signature atelier teal background (#1B4D4A), crisp typography, clean cards
+   ============================================================================= */
+
+.ss-cosmetics-section {
+  padding-top: clamp(5rem, 9vw, 8rem);
+  padding-bottom: clamp(5rem, 9vw, 8rem);
+  background-color: var(--bg-teal);
+  color: #FFFFFF;
+  position: relative;
+}
+
+.ss-cosmetics-header {
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.ss-cosmetics-title {
+  color: #FFFFFF;
+  margin-bottom: 0.85rem;
+}
+
+.ss-cosmetics-title .italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-rose-light);
+}
+
+.ss-cosmetics-subtitle {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+}
+
+/* 3-Column Partners Grid */
+.ss-partners-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+
+@media (min-width: 860px) {
+  .ss-partners-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ss-partner-card {
+  background-color: rgba(21, 62, 59, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all var(--transition-fast);
+}
+
+.ss-partner-card:hover {
+  background-color: rgba(21, 62, 59, 0.95);
+  border-color: rgba(227, 187, 181, 0.35);
+  transform: translateY(-4px);
+}
+
+.partner-card-header {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.partner-category {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-rose-light);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.partner-brand {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: #FFFFFF;
+  margin-bottom: 0.3rem;
+}
+
+.partner-tagline {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.4;
+}
+
+.partner-desc {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+.partner-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.point-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--color-rose-light);
+}
+
+.point-icon {
+  color: var(--color-rose-light);
+  flex-shrink: 0;
+}
+
+/* Gift Voucher Card */
+.ss-voucher-card {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem);
+  text-align: center;
+  border-radius: var(--radius-xs);
+  backdrop-filter: blur(8px);
+}
+
+.voucher-content {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.voucher-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-rose-light);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.voucher-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  color: #FFFFFF;
+  margin-bottom: 1.15rem;
+}
+
+.voucher-text {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.voucher-text em {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: #FFFFFF;
+  margin-bottom: 0.4rem;
+}

@@ -1,0 +1,363 @@
+/* =============================================================================
+   AJANTA'S SALON — GALLERY STYLING (Inspired by ss.art4web.co)
+   Editorial image grid, subtle borders, refined typography, and sleek lightbox
+   ============================================================================= */
+
+.ss-gallery-section {
+  padding-top: clamp(4.5rem, 8vw, 7.5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+  background-color: var(--bg-primary);
+}
+
+.ss-gallery-header {
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.ss-gallery-title {
+  color: var(--color-wine);
+  margin-bottom: 0.85rem;
+}
+
+.ss-gallery-title .italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.ss-gallery-subtitle {
+  max-width: 620px;
+  margin: 0 auto clamp(2rem, 3.5vw, 2.75rem);
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+/* Category Filters */
+.ss-gallery-filters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xs);
+}
+
+.ss-filter-btn {
+  padding: 0.6rem 1.35rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.ss-filter-btn:hover {
+  color: var(--color-wine);
+}
+
+.ss-filter-btn.active {
+  background-color: var(--color-wine);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Editorial Grid */
+/* Editorial Grid — Consistent Image Sizes */
+
+.ss-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: start;
+}
+
+.ss-gallery-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-fast);
+}
+
+.ss-gallery-card:hover {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.ss-gallery-card .ss-card-media,
+.ss-gallery-card.aspect-portrait .ss-card-media,
+.ss-gallery-card.aspect-landscape .ss-card-media,
+.ss-gallery-card.aspect-square .ss-card-media {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  position: relative;
+  overflow: hidden;
+}
+
+.ss-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.4s ease;
+  filter: saturate(0.96) contrast(1.02);
+}
+
+.ss-gallery-card:hover .ss-card-img {
+  transform: scale(1.06);
+}
+
+/* Responsive columns */
+@media (max-width: 767px) {
+  .ss-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .ss-gallery-grid {
+    gap: 0.65rem;
+  }
+}
+
+/* Card Hover Overlay */
+.ss-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(24, 19, 20, 0.9) 0%,
+    rgba(24, 19, 20, 0.3) 60%,
+    transparent 100%
+  );
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  transition: opacity 0.35s ease;
+}
+
+.ss-gallery-card:hover .ss-card-overlay,
+.ss-gallery-card:focus-visible .ss-card-overlay {
+  opacity: 1;
+}
+
+.overlay-badge {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-radius: var(--radius-xs);
+}
+
+.overlay-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.overlay-cat {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-rose-light);
+  font-weight: 500;
+}
+
+.overlay-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: #FFFFFF;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* Instagram Footer Strip */
+.ss-gallery-footer-strip {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  padding: 1.75rem 2.25rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .ss-gallery-footer-strip {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+.insta-lead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Lightbox Modal */
+.ss-lightbox-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 2000;
+  background-color: rgba(18, 14, 15, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-close-btn {
+  position: absolute;
+  top: -2.75rem;
+  right: 0;
+  background: transparent;
+  color: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: transform var(--transition-fast);
+}
+
+.lightbox-close-btn:hover {
+  transform: rotate(90deg);
+}
+
+.lightbox-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  z-index: 10;
+}
+
+.lightbox-nav-btn:hover {
+  background-color: var(--color-wine);
+}
+
+.lightbox-nav-btn.prev {
+  left: -1rem;
+}
+
+.lightbox-nav-btn.next {
+  right: -1rem;
+}
+
+@media (min-width: 960px) {
+  .lightbox-nav-btn.prev { left: -3.5rem; }
+  .lightbox-nav-btn.next { right: -3.5rem; }
+}
+
+.lightbox-figure {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: var(--radius-xs);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-caption {
+  width: 100%;
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #FFFFFF;
+  gap: 0.25rem;
+}
+
+.lightbox-category {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-rose-light);
+  font-weight: 500;
+}
+
+.lightbox-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+.lightbox-counter {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

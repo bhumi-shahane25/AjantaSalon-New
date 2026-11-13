@@ -1,0 +1,232 @@
+/* =============================================================================
+   AJANTA'S SALON — ABOUT SECTION (Inspired by ss.art4web.co)
+   Typographic narrative, full-width gallery reel, editorial quote & pillars
+   ============================================================================= */
+
+.ss-about-section {
+  padding-top: clamp(4.5rem, 8vw, 7.5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+  background-color: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 1. Top Narrative Text */
+.ss-about-top {
+  max-width: 980px;
+  margin: 0 auto clamp(3rem, 6vw, 4.5rem);
+  text-align: left;
+}
+
+.ss-about-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.7vw, 2.2rem);
+  line-height: 1.42;
+  color: var(--text-primary);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.ss-about-lead .lead-highlight {
+  color: var(--color-wine);
+  font-weight: 500;
+}
+
+/* 2. Full-Width Horizontal Salon Gallery Strip */
+.ss-gallery-strip-wrapper {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  margin-bottom: clamp(4rem, 7vw, 6rem);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE */
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
+}
+
+.ss-gallery-strip-wrapper::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+.ss-gallery-strip {
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  min-width: max-content;
+  padding: 0.5rem 0;
+}
+
+.ss-gallery-item {
+  width: clamp(280px, 32vw, 440px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ss-gallery-img-box {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  position: relative;
+  display: block;
+}
+
+.ss-gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  filter: saturate(0.96) contrast(1.02);
+}
+
+.ss-gallery-item:hover .ss-gallery-img {
+  transform: scale(1.04);
+}
+
+.ss-gallery-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.85rem;
+  padding: 0 0.25rem;
+}
+
+.ss-gallery-meta .photo-num {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--color-wine);
+  font-weight: 600;
+}
+
+.ss-gallery-meta .photo-caption {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* 3. Bottom Heritage & Philosophy Block */
+.ss-about-bottom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .ss-about-bottom {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.ss-founder-quote-box {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-medium);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.quote-mark {
+  font-family: var(--font-serif);
+  font-size: 5rem;
+  line-height: 0.6;
+  color: var(--color-rose-light);
+  margin-bottom: 1rem;
+  user-select: none;
+}
+
+.founder-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+.quote-signature-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  margin-bottom: 1.75rem;
+}
+
+.signature-art {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--color-wine);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.founder-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.founder-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.founder-role {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.quote-cta {
+  margin-top: 0.5rem;
+}
+
+/* Pillars List */
+.ss-about-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.pillar-item {
+  padding: 1.5rem 1.75rem;
+  background-color: var(--bg-secondary);
+  border-left: 3px solid var(--color-wine);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.pillar-item:hover {
+  background-color: #FFFFFF;
+  transform: translateX(4px);
+  box-shadow: var(--shadow-sm);
+}
+
+.pillar-num {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--color-wine);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.pillar-item h4 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.45rem;
+  letter-spacing: 0.01em;
+}
+
+.pillar-item p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}

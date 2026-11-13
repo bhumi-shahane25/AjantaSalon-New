@@ -1,0 +1,118 @@
+/* =============================================================================
+   AJANTA'S SALON — ACADEMY SECTION
+   Warm linen background, clean course cards, clear typography
+   ============================================================================= */
+
+.ss-academy-section {
+  padding-top: clamp(4.5rem, 8vw, 7.5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+  background-color: var(--bg-primary);
+}
+
+.ss-academy-header {
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.ss-academy-title {
+  color: var(--color-wine);
+  margin-bottom: 0.75rem;
+}
+
+.ss-academy-title .italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.ss-academy-subtitle {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.ss-courses-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 860px) {
+  .ss-courses-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ss-course-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-medium);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.ss-course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-wine);
+}
+
+.course-number {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-wine);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.course-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+}
+
+.course-focus {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.course-card-bottom {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.suitable-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-wine);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.course-suitable p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.course-enquire-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  align-self: flex-start;
+}

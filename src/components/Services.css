@@ -1,0 +1,263 @@
+/* =============================================================================
+   AJANTA'S SALON — TREATMENTS SECTION (Inspired by ss.art4web.co)
+   Editorial treatment rows, tabs, hover interaction, and clear typography
+   ============================================================================= */
+
+.ss-treatments-section {
+  padding-top: clamp(4.5rem, 8vw, 7.5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ss-treatments-header {
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.ss-treatments-title {
+  color: var(--color-wine);
+  margin-bottom: 0.75rem;
+}
+
+.ss-treatments-title .italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.ss-treatments-subtitle {
+  max-width: 600px;
+  margin: 0 auto clamp(2rem, 3.5vw, 2.75rem);
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+/* Minimalist Tab Navigation (reference .tab-js-menu) */
+.ss-tab-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xs);
+}
+
+.ss-tab-btn {
+  padding: 0.65rem 1.4rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.ss-tab-btn:hover {
+  color: var(--color-wine);
+}
+
+.ss-tab-btn.active {
+  background-color: var(--color-wine);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Treatments List */
+.ss-treatments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ss-treatment-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-fast);
+}
+
+@media (min-width: 860px) {
+  .ss-treatment-row {
+    grid-template-columns: 1.4fr 1.2fr 140px auto;
+  }
+}
+
+.ss-treatment-row:hover {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Main Info */
+.treatment-main-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.treatment-number {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-wine);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.treatment-title-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.treatment-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-wine);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.treatment-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+
+.treatment-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 420px;
+}
+
+/* Feature tags */
+.treatment-items-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.treatment-item-tags {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.treatment-item-tags li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.tag-check {
+  color: var(--color-wine);
+  flex-shrink: 0;
+}
+
+/* Thumbnail Visual */
+.treatment-thumb-box {
+  width: 140px;
+  height: 95px;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  display: none;
+  position: relative;
+}
+
+@media (min-width: 860px) {
+  .treatment-thumb-box {
+    display: block;
+  }
+}
+
+.treatment-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.ss-treatment-row:hover .treatment-thumb-img {
+  transform: scale(1.08);
+}
+
+/* Row Actions */
+.treatment-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  justify-content: flex-start;
+}
+
+@media (min-width: 860px) {
+  .treatment-actions {
+    justify-content: flex-end;
+  }
+}
+
+.ss-wa-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-xs);
+  background-color: #25D366;
+  color: #FFFFFF;
+  border: 1px solid #25D366;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.ss-wa-icon-btn:hover {
+  background-color: #1EBE5D;
+  transform: translateY(-1px);
+}
+
+/* Bottom Help Strip */
+.ss-treatments-help {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding: 1.75rem 2rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-medium);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .ss-treatments-help {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+.ss-treatments-help p {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
