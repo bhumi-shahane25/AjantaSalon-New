@@ -44,7 +44,7 @@ export default function Footer() {
     <footer id="contact" className="ss-footer" aria-label="Salon Information and Contact">
       <div className="container">
         {/* 1. Working Clock and Opening Status (Exact design of ss.art4web.co) */}
-        <div className="ss-clock-block">
+        <div className="ss-clock-block reveal">
           <div className="ss-analog-clock" aria-hidden="true">
             <div className="clock-dial">
               {[...Array(12)].map((_, i) => (
@@ -78,7 +78,7 @@ export default function Footer() {
         </div>
 
         {/* 2. Direct Large Phone & Inquiries (Counterpart to ss.art4web.co .mobile-mail row) */}
-        <div className="ss-contact-row">
+        <div className="ss-contact-row reveal reveal-delay-1">
           <div className="contact-col left">
             <span className="col-label">Reservations & Appointments</span>
             <a href={`tel:${primaryPhoneTel}`} className="contact-headline-link">
@@ -102,11 +102,10 @@ export default function Footer() {
         </div>
 
         {/* 3. Where to Find Us (Counterpart to ss.art4web.co .where-to-find row) */}
-        <div className="ss-location-row">
+        <div className="ss-location-row reveal reveal-delay-2">
           <div className="where-title">
             <h2>
-              Where to <br />
-              <span className="italic">find us?</span>
+              Where to find us
             </h2>
           </div>
 

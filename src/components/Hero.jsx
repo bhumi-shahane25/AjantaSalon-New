@@ -4,7 +4,7 @@ import { useNavigation } from '../context/NavigationContext'
 import './Hero.css'
 
 export default function Hero() {
-  const { name, tagline, establishmentYear, experienceYears } = salonData.brand
+  const { establishmentYear } = salonData.brand
   const { primaryPhoneTel, primaryPhoneDisplay } = salonData.contact
   const { navigate } = useNavigation()
 
@@ -13,57 +13,43 @@ export default function Hero() {
     navigate('/contact', { scrollTo: 'appointment' })
   }
 
-  const handleExploreTreatments = (e) => {
+  const handleExploreServices = (e) => {
     e.preventDefault()
     navigate('/services')
   }
 
-  const handleScrollDown = () => {
-    const el = document.getElementById('about-intro')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
   return (
-    <section className="ss-hero" aria-label="Ajanta's Salon Introduction">
-      {/* Background genuine salon photograph with atmospheric overlay */}
+    <section className="ss-hero" aria-label="Ajanta's Salon for He & She">
+      {/* Background genuine salon photograph with quiet contrast overlay */}
       <div className="ss-hero-bg">
         <img
           src="/images/salon/18.webp"
-          alt="Ajanta's Salon for He & She interior styling stations, mirrors, and client chairs in Nashik"
+          alt="Ajanta's Salon styling stations, mirrors, and client chairs in Nashik"
           className="ss-hero-img"
-          fetchPriority="high"
           loading="eager"
+          decoding="async"
         />
         <div className="ss-hero-overlay" />
       </div>
 
       <div className="container ss-hero-container">
-        {/* Established Eyebrow */}
-        <div className="ss-hero-eyebrow">
-          <span className="eyebrow-line" />
-          <span className="eyebrow-text">ESTABLISHED {establishmentYear} • SHARANPUR ROAD, NASHIK</span>
-          <span className="eyebrow-line" />
-        </div>
+        <span className="ss-hero-eyebrow">
+          ESTABLISHED {establishmentYear} &bull; SHARANPUR ROAD, NASHIK
+        </span>
 
-        {/* Hero Main Headline (Inspired by reference: "Your best beauty ritual") */}
         <h1 className="ss-hero-title">
-          Your best <br />
-          <span className="italic">beauty ritual</span>
+          Hair & beauty care, <br />
+          <span className="italic">crafted with care</span>
         </h1>
 
-        {/* Subtitle */}
         <p className="ss-hero-subtitle">
-          Thoughtful hair, skin and bridal artistry for he & she. A calm, welcoming sanctuary 
-          crafting {experienceYears}+ years of personalized grooming in Nashik.
+          Unisex hair styling, verified hair color, revitalizing skin treatments and bridal artistry. Serving Nashik families with unhurried appointments and genuine salon products.
         </p>
 
-        {/* Action Buttons */}
         <div className="ss-hero-actions">
           <a
             href="/contact"
-            className="btn btn-primary btn-lg ss-hero-btn"
+            className="btn btn-primary ss-hero-btn"
             onClick={handleBookVisit}
           >
             <Calendar size={15} aria-hidden="true" />
@@ -73,49 +59,14 @@ export default function Hero() {
           <a
             href="/services"
             className="btn btn-secondary ss-hero-btn-secondary"
-            onClick={handleExploreTreatments}
+            onClick={handleExploreServices}
           >
-            <span>Explore Treatments</span>
+            <span>View Services</span>
             <ArrowRight size={14} aria-hidden="true" />
           </a>
         </div>
-
-        {/* Trust Badges Bar */}
-        <div className="ss-hero-trust-bar">
-          <div className="trust-item">
-            <span className="trust-number">17+</span>
-            <span className="trust-label">Years of Heritage</span>
-          </div>
-          <span className="trust-sep" />
-          <div className="trust-item">
-            <span className="trust-number">Unisex</span>
-            <span className="trust-label">He & She Studios</span>
-          </div>
-          <span className="trust-sep" />
-          <div className="trust-item">
-            <span className="trust-number">Genuine</span>
-            <span className="trust-label">Salon Products</span>
-          </div>
-          <span className="trust-sep" />
-          <div className="trust-item">
-            <span className="trust-number">Academy</span>
-            <span className="trust-label">Practical Courses</span>
-          </div>
-        </div>
       </div>
-
-      {/* Interactive Mouse Scroll Indicator (Inspired by ss.art4web.co) */}
-      <button
-        type="button"
-        className="ss-mouse-scroll"
-        onClick={handleScrollDown}
-        aria-label="Scroll to discover more"
-      >
-        <div className="mouse-icon">
-          <div className="wheel" />
-        </div>
-        <span className="scroll-caption">Discover Ajanta's</span>
-      </button>
     </section>
   )
 }
+

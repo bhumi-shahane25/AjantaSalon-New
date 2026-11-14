@@ -12,18 +12,18 @@ export default function GalleryPage() {
       {/* Subpage Editorial Banner */}
       <section className="subpage-editorial-banner">
         <div className="container">
-          <span className="section-eyebrow">PORTFOLIO & STUDIO INTERIOR</span>
+          <span className="section-eyebrow">PORTFOLIO & SALON INTERIOR</span>
           <h1 className="subpage-title">
-            The Gallery of <span className="italic">Transformations</span>
+            Client Work & Salon Gallery
           </h1>
           <p className="subpage-subtitle">
-            Authentic photographs of client haircuts, radiant dimensional balayage, precision styling, and our salon interior on Sharanpur Road.
+            Client haircuts, dimensional hair coloring, styling, and salon interior stations on Sharanpur Road, Nashik.
           </p>
         </div>
       </section>
 
-      {/* Main Filterable Gallery with Lightbox */}
-      <Gallery />
+      {/* Main Filterable Gallery with Lightbox (hide duplicate header) */}
+      <Gallery hideHeader={true} />
     </div>
   )
 }

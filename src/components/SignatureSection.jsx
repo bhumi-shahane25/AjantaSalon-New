@@ -23,36 +23,33 @@ export default function SignatureSection() {
       <div className="container">
         <div className="ss-signature-grid">
           {/* Visual Presentation */}
-          <div className="ss-signature-media-wrap">
+          <div className="ss-signature-media-wrap reveal">
             <div className="media-frame">
               <ImageWithFallback
                 src="/images/salon/IMG_5026_salon.jpg"
                 alt={imageAlt || "Traditional wedding styling by Ajanta's Salon Nashik"}
                 className="signature-photo"
-                loading="lazy"
               />
-              <div className="media-caption-tag">
-                <span>Bridal Artistry &bull; Nashik</span>
-              </div>
+            </div>
+            <div className="media-caption-tag">
+              <span>Bridal Artistry &bull; Nashik Atelier</span>
             </div>
           </div>
 
           {/* Narrative Content */}
-          <div className="ss-signature-content">
-            <span className="section-eyebrow">SIGNATURE SPECIALTY</span>
+          <div className="ss-signature-content reveal reveal-delay-1">
+            <span className="section-eyebrow">BRIDAL & OCCASIONS</span>
             <h2 className="signature-heading">
-              Bridal Styling & <span className="italic">Celebrations</span>
+              Bridal Styling & Special Occasions
             </h2>
-            <p className="signature-lead">{subtitle}</p>
+            <p className="signature-lead">Personalized wedding makeup, pre-bridal skin prep, and occasion hair styling in Nashik.</p>
             <p className="signature-desc">{description}</p>
 
             {/* Highlights List */}
             <ul className="signature-highlights-list">
               {highlights.map((item, idx) => (
                 <li key={idx}>
-                  <div className="highlight-bullet">
-                    <Check size={13} aria-hidden="true" />
-                  </div>
+                  <span className="highlight-dash" aria-hidden="true">—</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -62,10 +59,10 @@ export default function SignatureSection() {
             <div className="signature-actions">
               <button
                 type="button"
-                className="btn btn-primary btn-lg"
+                className="btn btn-primary"
                 onClick={handleBookBridal}
               >
-                Schedule Bridal Consultation
+                Book Bridal Consultation
               </button>
               <button
                 type="button"

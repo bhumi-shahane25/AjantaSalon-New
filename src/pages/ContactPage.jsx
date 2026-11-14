@@ -15,7 +15,7 @@ export default function ContactPage() {
         <div className="container">
           <span className="section-eyebrow">RESERVATIONS & VISITS</span>
           <h1 className="subpage-title">
-            Connect & <span className="italic">Book a Visit</span>
+            Visit Us or Book an Appointment
           </h1>
           <p className="subpage-subtitle">
             Speak directly with our team, reserve an appointment slot, or find directions to our Sharanpur Road salon in Nashik.

@@ -19,16 +19,18 @@ export default function Academy() {
     <section className="ss-academy-section" aria-label="Ajanta's Beauty Academy">
       <div className="container">
         {/* Section Header */}
-        <div className="ss-academy-header text-center">
-          <span className="section-eyebrow">EDUCATION & SKILLS</span>
+        <div className="ss-academy-header text-center reveal">
+          <span className="section-eyebrow">ACADEMY & TRAINING</span>
           <h2 className="ss-academy-title">
-            Ajanta's Beauty <span className="italic">Academy</span>
+            Ajanta's Beauty Academy
           </h2>
-          <p className="ss-academy-subtitle">{subtitle}</p>
+          <p className="ss-academy-subtitle">
+            Vocational training in haircutting, beauty therapy, and professional bridal makeup artistry. Learn hands-on salon techniques from stylists with over 17 years of experience in Nashik.
+          </p>
         </div>
 
-        {/* 3-Column Courses Grid */}
-        <div className="ss-courses-grid">
+        {/* 3-Column Courses Grid — Editorial curriculum layout */}
+        <div className="ss-courses-grid reveal reveal-delay-1">
           {courses.map((course, idx) => (
             <div key={course.id || idx} className="ss-course-card">
               <div className="course-card-top">

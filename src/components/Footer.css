@@ -231,16 +231,16 @@
   justify-content: space-between;
   gap: 1.5rem;
   padding: clamp(1.75rem, 3vw, 2.5rem);
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-xs);
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0;
   transition: all var(--transition-fast);
 }
 
 .address-map-card:hover {
-  background-color: rgba(255, 255, 255, 0.07);
+  background-color: rgba(255, 255, 255, 0.03);
   border-color: var(--color-rose-light);
-  transform: translateY(-2px);
+  transform: none;
 }
 
 .brand-title {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Phone, Calendar, ArrowRight } from 'lucide-react'
+import { Calendar, ArrowRight } from 'lucide-react'
 import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
 import './Navbar.css'
@@ -62,7 +62,7 @@ export default function Navbar() {
   const navLinks = [
     { label: 'Home', path: '/' },
     { label: 'About', path: '/about' },
-    { label: 'Treatments', path: '/services' },
+    { label: 'Services', path: '/services' },
     { label: 'Gallery', path: '/gallery' },
     { label: 'Contact', path: '/contact' },
   ]

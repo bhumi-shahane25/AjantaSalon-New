@@ -11,10 +11,10 @@ export default function LocationSection() {
       <div className="container">
         <div className="ss-location-grid">
           {/* Address Details */}
-          <div className="ss-location-card">
-            <span className="section-eyebrow">DIRECTIONS & LOCALITY</span>
+          <div className="ss-location-card reveal">
+            <span className="section-eyebrow">DIRECTIONS & LOCATION</span>
             <h2 className="location-heading">
-              Sharanpur Road <span className="italic">Studio</span>
+              Sharanpur Road Salon
             </h2>
             <p className="location-address-lead">{primaryAddress}</p>
 
@@ -52,7 +52,7 @@ export default function LocationSection() {
           </div>
 
           {/* Interactive Google Map Embed */}
-          <div className="ss-map-frame-wrap">
+          <div className="ss-map-frame-wrap reveal reveal-delay-1">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14997.518883584742!2d73.7661555!3d20.0028292!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bddebb6e42be81b%3A0xc3c5452f1e67049e!2sSharanpur%20Rd%2C%20Nashik%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
               title="Ajanta's Salon for He & She Sharanpur Road Nashik Map"

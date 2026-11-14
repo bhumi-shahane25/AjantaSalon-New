@@ -32,21 +32,27 @@
   color: var(--text-secondary);
 }
 
-/* Category Filters */
+/* Category Filters Bar */
+.ss-gallery-filters-bar {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Category Filters — Clean editorial underlined tabs */
 .ss-gallery-filters {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0.4rem;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-xs);
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  padding: 0 0 0.5rem 0;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-medium);
+  border-radius: 0;
 }
 
 .ss-filter-btn {
-  padding: 0.6rem 1.35rem;
+  padding: 0.5rem 0.25rem;
   font-size: 0.78rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -54,7 +60,8 @@
   color: var(--text-secondary);
   background: transparent;
   border: none;
-  border-radius: var(--radius-xs);
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
@@ -64,18 +71,17 @@
 }
 
 .ss-filter-btn.active {
-  background-color: var(--color-wine);
-  color: #FFFFFF;
+  background-color: transparent;
+  color: var(--color-wine);
   font-weight: 600;
+  border-bottom-color: var(--color-wine);
 }
 
-/* Editorial Grid */
-/* Editorial Grid — Consistent Image Sizes */
-
+/* Editorial Grid — Clean photography without artificial card borders or shadows */
 .ss-gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 1.75rem);
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
   align-items: start;
 }
 
@@ -83,18 +89,18 @@
   position: relative;
   overflow: hidden;
   background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xs);
+  border: none;
+  border-radius: 0;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  transition: all var(--transition-fast);
+  transition: none;
 }
 
 .ss-gallery-card:hover {
-  border-color: var(--border-medium);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-3px);
+  border: none;
+  box-shadow: none;
+  transform: none;
 }
 
 .ss-gallery-card .ss-card-media,
@@ -115,13 +121,13 @@
   object-fit: cover;
   object-position: center;
   display: block;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.4s ease;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.4s ease;
   filter: saturate(0.96) contrast(1.02);
 }
 
 .ss-gallery-card:hover .ss-card-img {
-  transform: scale(1.06);
+  transform: scale(1.035);
 }
 
 /* Responsive columns */

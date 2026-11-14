@@ -33,19 +33,18 @@ export default function HairColourShowcase() {
     <section className="ss-cosmetics-section" aria-label="Professional Salon Formulations & Standards">
       <div className="container">
         {/* Section Header */}
-        <div className="ss-cosmetics-header text-center">
-          <span className="section-eyebrow">FORMULATIONS & ETHICS</span>
+        <div className="ss-cosmetics-header text-center reveal">
+          <span className="section-eyebrow">PROFESSIONAL PRODUCTS</span>
           <h2 className="ss-cosmetics-title">
-            Authentic <span className="italic">Salon Formulations</span>
+            Formulations We Trust
           </h2>
           <p className="ss-cosmetics-subtitle">
-            We reject spurious or diluted salon products. Every hair colour bowl, facial cream 
-            and treatment ampoule used at Ajanta's is sourced directly from certified salon distributors.
+            We work exclusively with certified salon-grade formulations sourced from authorized distributors. Reliable color results, healthy hair texture, and clean skin care.
           </p>
         </div>
 
-        {/* 3-Column Product Standards Cards (Exact counterpart to ss.art4web.co .partners section) */}
-        <div className="ss-partners-grid">
+        {/* 3-Column Product Standards Layout */}
+        <div className="ss-partners-grid reveal reveal-delay-1">
           {productStandards.map((item, idx) => (
             <div key={idx} className="ss-partner-card">
               <div className="partner-card-header">
@@ -59,7 +58,7 @@ export default function HairColourShowcase() {
               <div className="partner-points">
                 {item.points.map((pt, pIdx) => (
                   <div key={pIdx} className="point-row">
-                    <CheckCircle2 size={13} className="point-icon" aria-hidden="true" />
+                    <span className="point-dash" aria-hidden="true">—</span>
                     <span>{pt}</span>
                   </div>
                 ))}
@@ -68,14 +67,13 @@ export default function HairColourShowcase() {
           ))}
         </div>
 
-        {/* Gift Voucher / Occasion Card (Counterpart to ss.art4web.co .gift-voucher section) */}
-        <div className="ss-voucher-card">
+        {/* Gift Voucher / Occasion Section */}
+        <div className="ss-voucher-card reveal reveal-delay-2">
           <div className="voucher-content">
-            <span className="voucher-eyebrow">PAMPER YOUR LOVED ONES</span>
-            <h3 className="voucher-title">Grooming & Bridal Gift Experiences</h3>
+            <span className="voucher-eyebrow">GIFT VOUCHERS</span>
+            <h3 className="voucher-title">Salon & Grooming Gift Cards</h3>
             <p className="voucher-text">
-              <em>Enjoy your loved ones with thoughtful care.</em> We curate custom gift vouchers in 
-              any value, redeemable for haircuts, rejuvenating hair spas, facials, or pre-bridal pampering.
+              Looking to treat someone special? We arrange custom gift vouchers in any value, redeemable for haircuts, restorative spas, facials, or pre-bridal care.
             </p>
             <a
               href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(

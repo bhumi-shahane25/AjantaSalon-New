@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Calendar, Send, Phone, AlertCircle, CheckCircle2, Clock, MapPin } from 'lucide-react'
 import { InstagramIcon } from './Icons'
 import { salonData } from '../data/salonData'
@@ -10,14 +10,52 @@ export default function AppointmentForm() {
   const { serviceCategories, timeSlots, disclaimer } = salonData.appointmentForm
   const { selectedService } = useNavigation()
 
+  // Match selected service titles with the form's category options
+  const findMatchingService = (svcTitle) => {
+    if (!svcTitle) return serviceCategories[0] || 'Haircut & Styling (He & She)'
+    const exact = serviceCategories.find((s) => s.toLowerCase() === svcTitle.toLowerCase())
+    if (exact) return exact
+
+    const mapping = {
+      'haircuts & styling': 'Haircut & Styling (He & She)',
+      'hair treatments & colour': 'Hair Colouring & Highlights',
+      'skin & facial care': 'Skin Cleanup & Herbal Facials',
+      'makeup & bridal artistry': 'Bridal & Engagement Makeup',
+      'nails & extensions': 'Nail Art & Extensions',
+      'manicure, pedicure & spa': 'Manicure, Pedicure & Body Spa',
+      'bridal styling & special occasions': 'Bridal & Engagement Makeup',
+      'bridal styling': 'Bridal & Engagement Makeup',
+      'bridal & occasion styling': 'Bridal & Engagement Makeup',
+      'academy': 'Beauty Academy Courses Enquiry',
+    }
+    const mapped = mapping[svcTitle.toLowerCase().trim()]
+    if (mapped && serviceCategories.includes(mapped)) return mapped
+
+    const partial = serviceCategories.find((s) =>
+      s.toLowerCase().includes(svcTitle.toLowerCase()) ||
+      svcTitle.toLowerCase().includes(s.toLowerCase().split(' ')[0])
+    )
+    if (partial) return partial
+
+    return serviceCategories[0] || svcTitle
+  }
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    service: selectedService || serviceCategories[0] || 'Haircut & Styling (He & She)',
+    service: findMatchingService(selectedService),
     date: '',
     time: timeSlots[0] || 'Morning (10:30 AM - 01:00 PM)',
     message: '',
   })
+
+  // Synchronize form service if selectedService changes dynamically
+  useEffect(() => {
+    if (selectedService) {
+      const matched = findMatchingService(selectedService)
+      setFormData((prev) => ({ ...prev, service: matched }))
+    }
+  }, [selectedService])
 
   const [submissionState, setSubmissionState] = useState('idle')
 
@@ -49,15 +87,14 @@ export default function AppointmentForm() {
       <div className="container">
         <div className="ss-appointment-grid">
           {/* Main Appointment Form */}
-          <div className="ss-form-card">
+          <div className="ss-form-card reveal">
             <div className="form-card-header">
               <span className="section-eyebrow">RESERVATIONS</span>
               <h2 className="form-card-title">
-                Schedule Your <span className="italic">Appointment</span>
+                Book an Appointment
               </h2>
               <p className="form-card-subtitle">
-                Complete this brief enquiry to reserve time with our senior stylists. 
-                Submitting opens WhatsApp with your request pre-filled.
+                Send a quick booking request or speak with our front desk on Sharanpur Road. We confirm slot availability promptly.
               </p>
             </div>
 
@@ -98,7 +135,7 @@ export default function AppointmentForm() {
 
               <div className="form-field">
                 <label htmlFor="service" className="field-label">
-                  Selected Treatment or Ritual <span className="required">*</span>
+                  Selected Service or Ritual <span className="required">*</span>
                 </label>
                 <select
                   id="service"
@@ -185,7 +222,7 @@ export default function AppointmentForm() {
           </div>
 
           {/* Sidebar Info */}
-          <aside className="ss-appointment-sidebar">
+          <aside className="ss-appointment-sidebar reveal reveal-delay-1">
             <div className="sidebar-card telephone-card">
               <span className="card-eyebrow">DIRECT CONTACT</span>
               <h3>Need Immediate Slot Confirmation?</h3>

@@ -15,12 +15,12 @@ export default function ServicesPage() {
       {/* Subpage Editorial Banner */}
       <section className="subpage-editorial-banner">
         <div className="container">
-          <span className="section-eyebrow">UNISEX SERVICES & RITUALS</span>
+          <span className="section-eyebrow">HAIR, SKIN & GROOMING</span>
           <h1 className="subpage-title">
-            Our Treatments & <span className="italic">Services</span>
+            Salon Services
           </h1>
           <p className="subpage-subtitle">
-            Tailored hair styling, restorative scalp chemistry, facial care, and bridal artistry performed with authentic salon formulations.
+            Tailored haircuts, hair color, restorative spas, facial care, and bridal artistry performed with authentic salon formulations.
           </p>
         </div>
       </section>

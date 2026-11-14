@@ -6,7 +6,7 @@ import { salonData } from '../data/salonData'
 import ImageWithFallback from './ImageWithFallback'
 import './Gallery.css'
 
-export default function Gallery() {
+export default function Gallery({ hideHeader = false }) {
   const { gallery } = salonData
   const { instagramUrl, instagramHandle } = salonData.contact
 
@@ -59,35 +59,54 @@ export default function Gallery() {
   return (
     <section id="gallery" className="ss-gallery-section" aria-label="Ajanta's Salon Gallery Showcase">
       <div className="container">
-        {/* Section Header */}
-        <div className="ss-gallery-header text-center">
-          <span className="section-eyebrow">PORTFOLIO & ATELIER</span>
-          <h2 className="ss-gallery-title">
-            The Gallery of <span className="italic">Transformations</span>
-          </h2>
-          <p className="ss-gallery-subtitle">
-            Authentic photographs of precision haircutting, hair colouring transformations, and salon interiors at Ajanta's Salon.
-          </p>
+        {/* Section Header (Optional if subpage banner already present) */}
+        {!hideHeader ? (
+          <div className="ss-gallery-header text-center reveal">
+            <span className="section-eyebrow">SALON WORK</span>
+            <h2 className="ss-gallery-title">
+              Client Haircuts & Salon Interiors
+            </h2>
+            <p className="ss-gallery-subtitle">
+              Authentic client haircuts, hair color transformations, and salon interior stations on Sharanpur Road, Nashik.
+            </p>
 
-          {/* Filter Pills */}
-          <div className="ss-gallery-filters" role="tablist">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={activeFilter === cat}
-                className={`ss-filter-btn ${activeFilter === cat ? 'active' : ''}`}
-                onClick={() => setActiveFilter(cat)}
-              >
-                {cat}
-              </button>
-            ))}
+            {/* Filter Pills */}
+            <div className="ss-gallery-filters" role="tablist">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeFilter === cat}
+                  className={`ss-filter-btn ${activeFilter === cat ? 'active' : ''}`}
+                  onClick={() => setActiveFilter(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="ss-gallery-filters-bar text-center reveal">
+            <div className="ss-gallery-filters" role="tablist">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeFilter === cat}
+                  className={`ss-filter-btn ${activeFilter === cat ? 'active' : ''}`}
+                  onClick={() => setActiveFilter(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Dynamic Editorial Grid */}
-        <div className="ss-gallery-grid">
+        <div className="ss-gallery-grid reveal reveal-delay-1">
           {filteredItems.map((item, idx) => (
             <article
               key={item.id}
@@ -108,7 +127,7 @@ export default function Gallery() {
                   alt={item.alt || item.title}
                   className="ss-card-img"
                   style={{ objectPosition: item.objectPosition || 'center center' }}
-                  loading="lazy"
+                  priority={idx < 6}
                 />
                 <div className="ss-card-overlay">
                   <div className="overlay-badge">

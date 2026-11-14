@@ -14,10 +14,10 @@ export default function Services() {
   const [activeTab, setActiveTab] = useState('all')
 
   const tabFilters = [
-    { id: 'all', label: 'All Treatments' },
-    { id: 'hair', label: 'Hair & Chemistry' },
+    { id: 'all', label: 'All Services' },
+    { id: 'hair', label: 'Hair & Colour' },
     { id: 'skin', label: 'Skin & Grooming' },
-    { id: 'bridal', label: 'Bridal & Nails' },
+    { id: 'bridal', label: 'Bridal & Makeup' },
   ]
 
   const getFilteredServices = () => {
@@ -50,13 +50,13 @@ export default function Services() {
     <section id="services" className="ss-treatments-section" aria-label="Salon Treatments and Services">
       <div className="container">
         {/* Section Header */}
-        <div className="ss-treatments-header text-center">
-          <span className="section-eyebrow">SERVICES & CARE</span>
+        <div className="ss-treatments-header text-center reveal">
+          <span className="section-eyebrow">WHAT WE OFFER</span>
           <h2 className="ss-treatments-title">
-            Our Treatments & <span className="italic">Services</span>
+            Salon Services
           </h2>
           <p className="ss-treatments-subtitle">
-            Every ritual is conducted with unhurried care using authentic, professional salon products.
+            Attentive hair, beauty and skin care for women and men. Consultations are always personalized to your hair texture and skin tone.
           </p>
 
           {/* Minimalist Tab Navigation (Exact style of ss.art4web.co .tab-js-menu) */}
@@ -77,7 +77,7 @@ export default function Services() {
         </div>
 
         {/* Treatments List (Inspired by ss.art4web.co treatment rows with hover preview and details) */}
-        <div className="ss-treatments-list">
+        <div className="ss-treatments-list reveal reveal-delay-1">
           {filteredServices.map((service, idx) => (
             <article key={service.id} className="ss-treatment-row">
               <div className="treatment-main-info">
@@ -94,7 +94,7 @@ export default function Services() {
                 <ul className="treatment-item-tags">
                   {service.items.slice(0, 4).map((item, i) => (
                     <li key={i}>
-                      <Check size={12} className="tag-check" aria-hidden="true" />
+                      <span className="item-bullet" aria-hidden="true">&bull;</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -107,7 +107,7 @@ export default function Services() {
                   src={service.image}
                   alt={service.imageAlt || service.title}
                   className="treatment-thumb-img"
-                  loading="lazy"
+                  priority={idx < 4}
                 />
               </div>
 
@@ -119,7 +119,7 @@ export default function Services() {
                   onClick={() => handleBookService(service)}
                   aria-label={`Book ${service.title}`}
                 >
-                  Book Ritual
+                  Book Service
                 </button>
                 <button
                   type="button"

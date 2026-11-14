@@ -28,20 +28,21 @@
 }
 
 .ss-trust-card {
-  padding: 1.75rem 1.5rem;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xs);
+  padding: 1.5rem 0.5rem 0 0;
+  background-color: transparent;
+  border: none;
+  border-top: 1px solid var(--border-medium);
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   transition: all var(--transition-fast);
 }
 
 .ss-trust-card:hover {
-  background-color: #FFFFFF;
-  border-color: var(--border-medium);
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-2px);
+  background-color: transparent;
+  border-top-color: var(--color-wine);
+  box-shadow: none;
+  transform: none;
 }
 
 .trust-idx {

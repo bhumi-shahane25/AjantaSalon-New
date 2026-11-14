@@ -5,31 +5,30 @@ import ImageWithFallback from './ImageWithFallback'
 import './About.css'
 
 export default function About() {
-  const { paragraphs } = salonData.about
   const { establishmentYear, experienceYears } = salonData.brand
   const { navigate } = useNavigation()
 
-  // Four authentic interior photographs for the full-width gallery strip (inspired by ss.art4web.co)
+  // Four authentic interior photographs showing styling chairs, mirror stations and treatment areas
   const salonGalleryImages = [
     {
       src: '/images/salon/16.webp',
-      alt: "Ajanta's Salon interior mirror stations and styling area",
-      caption: 'Salon Interior & Mirror Stations',
+      alt: "Ajanta's Salon styling mirror stations and interior in Nashik",
+      caption: 'Styling Stations & Mirrors',
     },
     {
       src: '/images/salon/18.webp',
       alt: "Ajanta's Salon styling chairs and hair studio",
-      caption: 'Hair Styling & Dressing Section',
+      caption: 'Hair Studio & Chairs',
     },
     {
       src: '/images/salon/15.webp',
-      alt: "Ajanta's Salon private grooming lounge",
-      caption: 'Private Treatment Suite',
+      alt: "Ajanta's Salon private grooming area",
+      caption: 'Private Grooming Suite',
     },
     {
       src: '/images/salon/19.webp',
-      alt: "Ajanta's Salon premium hair wash and spa lounge",
-      caption: 'Restorative Hair Spa Lounges',
+      alt: "Ajanta's Salon hair wash and spa stations",
+      caption: 'Hair Wash & Spa Area',
     },
   ]
 
@@ -40,22 +39,20 @@ export default function About() {
 
   return (
     <section id="about-intro" className="ss-about-section" aria-label="About Ajanta's Salon">
-      {/* 1. Top Narrative Text (Exact layout and typographic style of ss.art4web.co) */}
+      {/* 1. Top Narrative — Natural, grounded salon introduction */}
       <div className="container">
-        <div className="ss-about-top">
-          <span className="section-eyebrow">ABOUT THE SALON</span>
+        <div className="ss-about-top reveal">
+          <span className="section-eyebrow">ABOUT AJANTA'S SALON</span>
           <p className="ss-about-lead">
-            <span className="lead-highlight">The moments you deserve only for you.</span>{' '}
-            Escape from everyday busy routine and treat your hair, skin and senses with 
-            attentive care. Serving men and women in Nashik since {establishmentYear}, 
-            Ajanta's Salon brings together premium professional formulations, hygiene standards 
-            and experienced craftsmanship into an honest, welcoming sanctuary.
+            Established in {establishmentYear} on Sharanpur Road, Ajanta's Salon for He & She 
+            provides attentive hair, beauty and skin care for Nashik families. 
+            We focus on honest consultations, genuine professional products, and unhurried appointments.
           </p>
         </div>
       </div>
 
-      {/* 2. Full-Width Horizontal Salon Gallery Strip (Inspired by ss.art4web.co .gallery.full-width) */}
-      <div className="ss-gallery-strip-wrapper" aria-label="Ajanta's Salon Interior Photography">
+      {/* 2. Authentic Salon Interior Photography Reel */}
+      <div className="ss-gallery-strip-wrapper reveal reveal-delay-1" aria-label="Ajanta's Salon Interior Photography">
         <div className="ss-gallery-strip">
           {salonGalleryImages.map((img, idx) => (
             <div key={idx} className="ss-gallery-item">
@@ -64,7 +61,7 @@ export default function About() {
                   src={img.src}
                   alt={img.alt}
                   className="ss-gallery-img"
-                  loading="lazy"
+                  priority={true}
                 />
               </div>
               <div className="ss-gallery-meta">
@@ -76,45 +73,41 @@ export default function About() {
         </div>
       </div>
 
-      {/* 3. Bottom Heritage & Philosophy Block (Inspired by reference bottom section + signature) */}
+      {/* 3. Bottom Heritage & Practical Highlights */}
       <div className="container">
         <div className="ss-about-bottom">
-          <div className="ss-founder-quote-box">
-            <div className="quote-mark">“</div>
+          <div className="ss-founder-quote-box reveal">
             <p className="founder-quote">
-              Since {establishmentYear}, we have dedicated ourselves to giving each individual who walks through our doors personalized attention, unhurried time, and genuine advice. We test and trust every treatment and professional product before recommending it to our clients.
+              “Every client deserves honest advice, attentive time, and care that actually suits their hair texture and skin tone. We only use professional products we trust on ourselves.”
             </p>
             <div className="quote-signature-row">
-              <div className="signature-art">Ajanta's Heritage</div>
-              <div className="founder-details">
-                <span className="founder-name">Ajanta's Salon for He & She</span>
-                <span className="founder-role">{experienceYears}+ Years of Trusted Service in Nashik</span>
-              </div>
+              <span className="founder-name">Ajanta's Salon for He & She</span>
+              <span className="founder-role">{experienceYears}+ Years Serving Nashik &bull; Sharanpur Road</span>
             </div>
 
             <div className="quote-cta">
               <a href="/about" className="editorial-link" onClick={handleLearnMore}>
-                <span>Discover Our Heritage & Story</span>
+                <span>Read Our Salon Story</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          <div className="ss-about-pillars">
+          <div className="ss-about-pillars reveal reveal-delay-2">
             <div className="pillar-item">
-              <div className="pillar-num">01</div>
-              <h4>Complete Unisex Care</h4>
-              <p>Dedicated hair, beauty and skin care areas thoughtfully tailored for both men and women.</p>
+              <span className="pillar-num">01</span>
+              <h4>Unisex Styling Spaces</h4>
+              <p>Thoughtfully arranged styling, wash, and treatment areas designed for the comfort of both women and men.</p>
             </div>
             <div className="pillar-item">
-              <div className="pillar-num">02</div>
-              <h4>Verified Formulations</h4>
-              <p>We work exclusively with trusted salon-grade hair colours, skin peels and restorative products.</p>
+              <span className="pillar-num">02</span>
+              <h4>Genuine Products</h4>
+              <p>Directly sourced salon formulations from trusted brands including L’Oréal Professionnel, Matrix and Lotus Professional.</p>
             </div>
             <div className="pillar-item">
-              <div className="pillar-num">03</div>
-              <h4>Academy & Mastery</h4>
-              <p>Sharing practical beauty and hair dressing techniques through hands-on foundation training.</p>
+              <span className="pillar-num">03</span>
+              <h4>Practical Academy</h4>
+              <p>Hands-on foundation training in haircutting, bridal makeup and skin treatments for aspiring salon professionals.</p>
             </div>
           </div>
         </div>

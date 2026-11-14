@@ -16,12 +16,12 @@ export default function AboutPage() {
       {/* Subpage Editorial Banner */}
       <section className="subpage-editorial-banner">
         <div className="container">
-          <span className="section-eyebrow">ESTABLISHED {establishmentYear} • NASHIK</span>
+          <span className="section-eyebrow">ESTABLISHED {establishmentYear} &bull; NASHIK</span>
           <h1 className="subpage-title">
-            About <span className="italic">{name}</span>
+            About {name}
           </h1>
           <p className="subpage-subtitle">
-            A serene sanctuary dedicated to attentive unisex hair, beauty, and wellness care for over {experienceYears} years.
+            Providing attentive hair, beauty, and grooming care on Sharanpur Road for over {experienceYears} years.
           </p>
         </div>
       </section>
