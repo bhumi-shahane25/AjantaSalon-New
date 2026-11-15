@@ -3,12 +3,13 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import FloatingActions from './components/FloatingActions'
 
-// Five Dedicated Multi-Page Views
+// Multi-Page Views
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import ServicesPage from './pages/ServicesPage'
 import GalleryPage from './pages/GalleryPage'
 import ContactPage from './pages/ContactPage'
+import AcademyPage from './pages/AcademyPage'
 
 function AppContent() {
   const { currentPath } = useNavigation()
@@ -24,6 +25,8 @@ function AppContent() {
         return <GalleryPage key="gallery" />
       case '/contact':
         return <ContactPage key="contact" />
+      case '/academy':
+        return <AcademyPage key="academy" />
       case '/':
       default:
         return <HomePage key="home" />

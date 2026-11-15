@@ -1,0 +1,159 @@
+/* =============================================================================
+   AJANTA'S SALON — SALON PHOTO REEL (HORIZONTAL EDITORIAL GALLERY)
+   Large rectangular salon photographs, showing ~3 at a time with peek of next,
+   smooth horizontal scrolling, small numbered labels & uppercase captions.
+   ============================================================================= */
+
+.ss-photo-reel-section {
+  padding-top: clamp(4.5rem, 8vw, 7rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7rem);
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.photo-reel-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.photo-reel-title-wrap {
+  max-width: 620px;
+}
+
+.photo-reel-title {
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  margin-top: 0.5rem;
+  margin-bottom: 0.85rem;
+  font-weight: 300;
+}
+
+.photo-reel-subtitle {
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.photo-reel-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.reel-arrow-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  background-color: transparent;
+  color: var(--color-wine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.reel-arrow-btn:hover {
+  background-color: var(--color-wine);
+  color: #FFFFFF;
+  border-color: var(--color-wine);
+}
+
+/* Horizontal Track Container */
+.ss-photo-reel-container {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.ss-photo-reel-container::-webkit-scrollbar {
+  display: none;
+}
+
+.ss-photo-reel-track {
+  display: flex;
+  gap: clamp(1.25rem, 2.2vw, 2rem);
+  width: max-content;
+  padding: 0.5rem 0;
+}
+
+/* Large Rectangular Cards: ~3 at a time + peek on desktop, 1 + peek on mobile */
+.ss-reel-card {
+  width: clamp(290px, 28vw, 420px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 640px) {
+  .ss-reel-card {
+    width: clamp(270px, 78vw, 330px);
+  }
+}
+
+.reel-card-img-box {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  position: relative;
+  display: block;
+}
+
+.reel-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  filter: saturate(0.96) contrast(1.02);
+}
+
+.ss-reel-card:hover .reel-card-img {
+  transform: scale(1.035);
+}
+
+/* Captions and Numbered Labels */
+.reel-card-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-top: 0.95rem;
+  padding: 0 0.15rem;
+}
+
+.reel-card-num {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  color: var(--color-wine);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.reel-card-caption {
+  font-size: 0.76rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Footer Link */
+.photo-reel-footer {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 0.5rem;
+}

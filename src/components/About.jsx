@@ -86,8 +86,15 @@ export default function About() {
             </div>
 
             <div className="quote-cta">
-              <a href="/about" className="editorial-link" onClick={handleLearnMore}>
-                <span>Read Our Salon Story</span>
+              <a
+                href="/contact"
+                className="editorial-link"
+                onClick={(e) => {
+                  e.preventDefault()
+                  navigate('/contact', { scrollTo: 'appointment' })
+                }}
+              >
+                <span>Schedule a Consultation</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </a>
             </div>

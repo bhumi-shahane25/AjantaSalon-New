@@ -153,7 +153,7 @@ export default function Footer() {
           <nav className="footer-nav">
             <a href="/" onClick={(e) => handleNavClick(e, '/')}>Home</a>
             <a href="/about" onClick={(e) => handleNavClick(e, '/about')}>About</a>
-            <a href="/services" onClick={(e) => handleNavClick(e, '/services')}>Treatments</a>
+            <a href="/services" onClick={(e) => handleNavClick(e, '/services')}>Services</a>
             <a href="/gallery" onClick={(e) => handleNavClick(e, '/gallery')}>Gallery</a>
             <a href="/contact" onClick={(e) => handleNavClick(e, '/contact')}>Contact</a>
             <a href={instagramUrl} target="_blank" rel="noopener noreferrer">

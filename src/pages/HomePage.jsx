@@ -1,12 +1,9 @@
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import Hero from '../components/Hero'
-import About from '../components/About'
-import Services from '../components/Services'
-import SignatureSection from '../components/SignatureSection'
-import HairColourShowcase from '../components/HairColourShowcase'
-import Academy from '../components/Academy'
-import LocationSection from '../components/LocationSection'
-import AppointmentForm from '../components/AppointmentForm'
+import HomeIntro from '../components/HomeIntro'
+import FeaturedServices from '../components/FeaturedServices'
+import SalonPhotoReel from '../components/SalonPhotoReel'
+import HomeContactCTA from '../components/HomeContactCTA'
 import './HomePage.css'
 
 export default function HomePage() {
@@ -14,29 +11,20 @@ export default function HomePage() {
 
   return (
     <div className="home-page-root page-transition">
-      {/* 1. Hero Section with genuine salon interior photograph */}
+      {/* 1. Hero section */}
       <Hero />
 
-      {/* 2. About section with lead statement, full-width salon interior gallery reel & heritage quote */}
-      <About />
+      {/* 2. Short salon introduction */}
+      <HomeIntro />
 
-      {/* 3. Treatments & Services tabbed section */}
-      <Services />
+      {/* 3. Featured services */}
+      <FeaturedServices />
 
-      {/* 4. Signature Bridal Showcase */}
-      <SignatureSection />
+      {/* 4. Salon photography section */}
+      <SalonPhotoReel />
 
-      {/* 5. Authentic Salon Formulations & Gift Voucher (ss.art4web.co cosmetics & voucher section) */}
-      <HairColourShowcase />
-
-      {/* 6. Beauty Academy Courses */}
-      <Academy />
-
-      {/* 7. Appointment Booking Section */}
-      <AppointmentForm />
-
-      {/* 8. Studio Location & Google Maps */}
-      <LocationSection />
+      {/* 5. Appointment and contact section */}
+      <HomeContactCTA />
     </div>
   )
 }
