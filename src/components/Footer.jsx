@@ -96,7 +96,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="contact-headline-link wa-accent"
             >
-              +91 98603 47226
+              Chat on WhatsApp <span className="wa-arrow">&rarr;</span>
             </a>
           </div>
         </div>

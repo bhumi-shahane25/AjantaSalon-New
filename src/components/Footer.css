@@ -193,8 +193,30 @@
   color: var(--color-rose-light);
 }
 
+.contact-headline-link.wa-accent {
+  font-size: clamp(1.45rem, 2.8vw, 2.2rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+@media (min-width: 768px) {
+  .contact-col.right .contact-headline-link.wa-accent {
+    justify-content: flex-end;
+  }
+}
+
+.contact-headline-link.wa-accent .wa-arrow {
+  display: inline-block;
+  transition: transform var(--transition-fast);
+}
+
 .contact-headline-link.wa-accent:hover {
   color: #25D366;
+}
+
+.contact-headline-link.wa-accent:hover .wa-arrow {
+  transform: translateX(4px);
 }
 
 /* 3. Where to Find Us Section */
