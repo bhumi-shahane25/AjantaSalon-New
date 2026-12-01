@@ -1,4 +1,5 @@
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { ArrowRight } from 'lucide-react'
 import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
 import ImageWithFallback from './ImageWithFallback'
@@ -6,9 +7,12 @@ import './About.css'
 
 export default function About() {
   const { establishmentYear, experienceYears } = salonData.brand
+  const { paragraphs } = salonData.about
   const { navigate } = useNavigation()
+  const stripRef = useRef(null)
+  const [isDragging, setIsDragging] = useState(false)
+  const dragState = useRef({ startX: 0, scrollLeft: 0 })
 
-  // Four authentic interior photographs showing styling chairs, mirror stations and treatment areas
   const salonGalleryImages = [
     {
       src: '/images/salon/16.webp',
@@ -32,27 +36,49 @@ export default function About() {
     },
   ]
 
-  const handleLearnMore = (e) => {
-    e.preventDefault()
-    navigate('/about')
+  const handleMouseDown = (e) => {
+    if (!stripRef.current) return
+    setIsDragging(true)
+    dragState.current = {
+      startX: e.pageX - stripRef.current.offsetLeft,
+      scrollLeft: stripRef.current.scrollLeft,
+    }
   }
+
+  const handleMouseMove = (e) => {
+    if (!isDragging || !stripRef.current) return
+    e.preventDefault()
+    const x = e.pageX - stripRef.current.offsetLeft
+    stripRef.current.scrollLeft = dragState.current.scrollLeft - (x - dragState.current.startX) * 1.2
+  }
+
+  const stopDragging = () => setIsDragging(false)
 
   return (
     <section id="about-intro" className="ss-about-section" aria-label="About Ajanta's Salon">
-      {/* 1. Top Narrative — Natural, grounded salon introduction */}
-      <div className="container">
-        <div className="ss-about-top reveal">
-          <span className="section-eyebrow">ABOUT AJANTA'S SALON</span>
-          <p className="ss-about-lead">
-            Established in {establishmentYear} on Sharanpur Road, Ajanta's Salon for He & She 
-            provides attentive hair, beauty and skin care for Nashik families. 
-            We focus on honest consultations, genuine professional products, and unhurried appointments.
-          </p>
-        </div>
+      {/* 1. Top Narrative (Reference uppercase serif lead + clean body) */}
+      <div className="ss-inner ss-about-top reveal">
+        <span className="ss-about-eyebrow">{salonData.about.tag}</span>
+        <p className="ss-about-lead">
+          <span className="editorial-lead">
+            {salonData.about.heading}{' '}
+          </span>
+          {paragraphs[0]}
+        </p>
+        <p className="ss-about-body">{paragraphs[1]}</p>
+        <p className="ss-about-body">{paragraphs[2]}</p>
       </div>
 
-      {/* 2. Authentic Salon Interior Photography Reel */}
-      <div className="ss-gallery-strip-wrapper reveal reveal-delay-1" aria-label="Ajanta's Salon Interior Photography">
+      {/* 2. Draggable Horizontal Salon Interior Photography Strip */}
+      <div
+        ref={stripRef}
+        className={`ss-gallery-strip-wrapper reveal reveal-delay-1 ${isDragging ? 'down' : ''}`}
+        aria-label="Ajanta's Salon Interior Photography"
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={stopDragging}
+        onMouseLeave={stopDragging}
+      >
         <div className="ss-gallery-strip">
           {salonGalleryImages.map((img, idx) => (
             <div key={idx} className="ss-gallery-item">
@@ -65,7 +91,7 @@ export default function About() {
                 />
               </div>
               <div className="ss-gallery-meta">
-                <span className="photo-num">0{idx + 1}</span>
+                <span className="photo-num">0{idx + 1}.</span>
                 <span className="photo-caption">{img.caption}</span>
               </div>
             </div>
@@ -73,46 +99,61 @@ export default function About() {
         </div>
       </div>
 
-      {/* 3. Bottom Heritage & Practical Highlights */}
-      <div className="container">
-        <div className="ss-about-bottom">
-          <div className="ss-founder-quote-box reveal">
+      {/* 3. Quote + Framed Portrait Card + 3 Editorial Pillars */}
+      <div className="ss-inner ss-about-bottom-wrap">
+        <div className="ss-about-bottom reveal reveal-delay-1">
+          <div className="ss-founder-quote-box">
             <p className="founder-quote">
               “Every client deserves honest advice, attentive time, and care that actually suits their hair texture and skin tone. We only use professional products we trust on ourselves.”
             </p>
-            <div className="quote-signature-row">
-              <span className="founder-name">Ajanta's Salon for He & She</span>
-              <span className="founder-role">{experienceYears}+ Years Serving Nashik &bull; Sharanpur Road</span>
-            </div>
-
             <div className="quote-cta">
               <a
                 href="/contact"
-                className="editorial-link"
+                className="ss-link"
                 onClick={(e) => {
                   e.preventDefault()
                   navigate('/contact', { scrollTo: 'appointment' })
                 }}
               >
                 <span>Schedule a Consultation</span>
-                <ArrowRight size={14} aria-hidden="true" />
+                <ArrowRight size={12} aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          <div className="ss-about-pillars reveal reveal-delay-2">
-            <div className="pillar-item">
-              <span className="pillar-num">01</span>
+          <div className="ss-founder-card">
+            <div className="ss-founder-avatar">
+              <ImageWithFallback
+                src={salonData.about.images.secondary}
+                alt={salonData.about.images.secondaryAlt}
+                objectPosition="center top"
+              />
+            </div>
+            <div className="ss-founder-meta">
+              <span className="founder-card-name">AJANTA'S SALON</span>
+              <span className="founder-card-role">{experienceYears}+ YEARS &bull; NASHIK</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="ss-about-pillars reveal reveal-delay-2">
+          <div className="pillar-item">
+            <span className="pillar-num">01</span>
+            <div>
               <h4>Unisex Styling Spaces</h4>
               <p>Thoughtfully arranged styling, wash, and treatment areas designed for the comfort of both women and men.</p>
             </div>
-            <div className="pillar-item">
-              <span className="pillar-num">02</span>
+          </div>
+          <div className="pillar-item">
+            <span className="pillar-num">02</span>
+            <div>
               <h4>Genuine Products</h4>
               <p>Directly sourced salon formulations from trusted brands including L’Oréal Professionnel, Matrix and Lotus Professional.</p>
             </div>
-            <div className="pillar-item">
-              <span className="pillar-num">03</span>
+          </div>
+          <div className="pillar-item">
+            <span className="pillar-num">03</span>
+            <div>
               <h4>Practical Academy</h4>
               <p>Hands-on foundation training in haircutting, bridal makeup and skin treatments for aspiring salon professionals.</p>
             </div>

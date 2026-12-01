@@ -1,4 +1,6 @@
+import { useState, useEffect, useLayoutEffect } from 'react'
 import { NavigationProvider, useNavigation } from './context/NavigationContext'
+import { salonData } from './data/salonData'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import FloatingActions from './components/FloatingActions'
@@ -9,10 +11,94 @@ import AboutPage from './pages/AboutPage'
 import ServicesPage from './pages/ServicesPage'
 import GalleryPage from './pages/GalleryPage'
 import ContactPage from './pages/ContactPage'
-import AcademyPage from './pages/AcademyPage'
+
+const ROUTE_STAGE_IMAGES = {
+  '/': {
+    src: '/images/salon/IMG_8780_upright.jpg',
+    alt: "Client hair styling and luminous finish at Ajanta's Salon, Nashik",
+    position: '48% 32%',
+  },
+  '/about': {
+    src: '/images/salon/18.webp',
+    alt: "Ajanta's Salon interior styling floor on Sharanpur Road, Nashik",
+    position: '45% 50%',
+  },
+  '/services': {
+    src: '/images/salon/IMG_8795_upright.jpg',
+    alt: "Hair colour and styling craftsmanship at Ajanta's Salon, Nashik",
+    position: '50% 40%',
+    baseScale: 1.14,
+    baseShiftX: -4.5,
+    scrollShiftX: -2,
+    origin: '50% 30%',
+  },
+  '/gallery': {
+    src: '/images/salon/IMG_5025.jpg',
+    alt: "Traditional bridal artistry, floral hairstyle, and saree styling by Ajanta's Salon, Nashik",
+    position: '50% 10%',
+    baseScale: 1.26,
+    baseShiftX: -12,
+    scrollShiftX: -1,
+    origin: '50% 22%',
+  },
+  '/contact': {
+    src: '/images/salon/16.webp',
+    alt: "Ajanta's Salon styling mirrors and wash lounge on Sharanpur Road",
+    position: '50% 50%',
+  },
+}
 
 function AppContent() {
   const { currentPath } = useNavigation()
+  const stageAsset = ROUTE_STAGE_IMAGES[currentPath] || ROUTE_STAGE_IMAGES['/']
+  const [preloaderDone, setPreloaderDone] = useState(false)
+  const [preloaderMounted, setPreloaderMounted] = useState(true)
+  const [stageTransform, setStageTransform] = useState('scale(1.04) translate3d(0, 0, 0)')
+
+  // Brief non-blocking entrance reveal inspired by ss.art4web.co preloader
+  useEffect(() => {
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const timer = setTimeout(() => setPreloaderDone(true), prefersReduced ? 0 : 260)
+    const unmountTimer = setTimeout(() => setPreloaderMounted(false), prefersReduced ? 50 : 680)
+    return () => {
+      clearTimeout(timer)
+      clearTimeout(unmountTimer)
+    }
+  }, [])
+
+  // Subtle scroll-linked zoom & left-column framing on desktop (like ss.art4web.co canvas)
+  useLayoutEffect(() => {
+    let rafId = null
+    const updateStage = () => {
+      const y = window.scrollY || 0
+      const progress = Math.min(y / 900, 1)
+      const isDesktop = window.innerWidth > 1025
+      const baseScale = isDesktop ? (stageAsset.baseScale || 1.04) : 1.04
+      const scrollScale = stageAsset.baseScale ? 0.03 : 0.06
+      const scale = baseScale + progress * scrollScale
+      const baseShift = isDesktop ? (stageAsset.baseShiftX || 0) : 0
+      const scrollDelta = stageAsset.scrollShiftX ?? -4.5
+      const shiftX = isDesktop ? baseShift + progress * scrollDelta : 0
+      setStageTransform(`translate3d(${shiftX.toFixed(2)}%, 0, 0) scale(${scale.toFixed(4)})`)
+      rafId = null
+    }
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateStage)
+      }
+    }
+
+    updateStage()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (rafId) window.cancelAnimationFrame(rafId)
+    }
+  }, [currentPath, stageAsset.baseScale, stageAsset.baseShiftX, stageAsset.scrollShiftX])
 
   // Route matching with clean normalization
   const renderCurrentPage = () => {
@@ -25,8 +111,6 @@ function AppContent() {
         return <GalleryPage key="gallery" />
       case '/contact':
         return <ContactPage key="contact" />
-      case '/academy':
-        return <AcademyPage key="academy" />
       case '/':
       default:
         return <HomePage key="home" />
@@ -34,19 +118,50 @@ function AppContent() {
   }
 
   return (
-    <div className="site-wrapper">
-      {/* 1. Main Sticky Header with Actual Salon Logo & Multi-Page Navigation */}
-      <Navbar />
+    <div className="ss-app-shell">
+      {/* Initial Taupe Entrance Overlay */}
+      {preloaderMounted && (
+        <div className={`ss-preloader ${preloaderDone ? 'done' : ''}`} aria-hidden="true">
+          <div className="ss-preloader-inner">
+            <span className="ss-preloader-eyebrow">ESTD. {salonData.brand.establishmentYear} &bull; NASHIK</span>
+            <div className="ss-preloader-brand">AJANTA'S SALON</div>
+          </div>
+        </div>
+      )}
 
-      {/* 3. Multi-Page View Container with smooth transition */}
-      <main id="main-content" role="main">
-        {renderCurrentPage()}
-      </main>
+      {/* Fixed Visual Portrait / Studio Stage (Left 50% focus on Desktop, Top peek on Mobile) */}
+      <div className="ss-stage" aria-hidden="true">
+        <div
+          key={currentPath}
+          className="ss-stage-media"
+          style={{
+            transform: stageTransform,
+            transformOrigin: stageAsset.origin || '35% 30%',
+          }}
+        >
+          <img
+            src={stageAsset.src}
+            alt={stageAsset.alt}
+            className="ss-stage-img"
+            style={{ objectPosition: stageAsset.position }}
+            loading="eager"
+          />
+        </div>
+        <div className="ss-stage-scrim" />
+      </div>
 
-      {/* 4. Compact, Prestigious Site Footer with Actual Logo */}
-      <Footer />
+      <div id="page">
+        {/* Fixed Left 50% Editorial Sidebar Header (Desktop) / 94px Top Bar (<=1025px) */}
+        <Navbar />
 
-      {/* 5. Floating WhatsApp shortcut and Mobile Sticky Booking Bar */}
+        {/* Right 50% Scrolling Editorial Content Column */}
+        <main id="main-content" className="ss-content" role="main">
+          {renderCurrentPage()}
+          <Footer />
+        </main>
+      </div>
+
+      {/* Floating WhatsApp shortcut and Mobile Sticky Booking Bar */}
       <FloatingActions />
     </div>
   )

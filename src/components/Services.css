@@ -1,282 +1,224 @@
 /* =============================================================================
-   AJANTA'S SALON — TREATMENTS SECTION (Inspired by ss.art4web.co)
-   Editorial treatment rows, tabs, hover interaction, and clear typography
+   AJANTA'S SALON — SERVICES DETAIL LIST (#EDC9BD Peach)
+   Matches ss.art4web.co .content-box.treatment editorial rhythm & dash lists
    ============================================================================= */
 
 .ss-treatments-section {
-  padding-top: clamp(4.5rem, 8vw, 7.5rem);
-  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
-  background-color: var(--bg-secondary);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--ss-peach);
+  color: var(--ss-wine);
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 6vw, 6.875rem) clamp(4.5rem, 8vw, 7.5rem);
 }
 
-.ss-treatments-header {
+.ss-treatments-filter-wrap {
   margin-bottom: clamp(3rem, 5vw, 4.5rem);
 }
 
-.ss-treatments-title {
-  color: var(--color-wine);
-  margin-bottom: 0.75rem;
-}
-
-.ss-treatments-title .italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--text-primary);
-}
-
-.ss-treatments-subtitle {
-  max-width: 600px;
-  margin: 0 auto clamp(2rem, 3.5vw, 2.75rem);
-  font-size: 1.05rem;
-  color: var(--text-secondary);
-}
-
-/* Minimalist Editorial Tab Navigation */
-.ss-tab-menu {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: clamp(1rem, 2.5vw, 2.5rem);
-  padding: 0 0 0.5rem 0;
-  background-color: transparent;
-  border: none;
-  border-bottom: 1px solid var(--border-medium);
-  border-radius: 0;
-}
-
-.ss-tab-btn {
-  padding: 0.5rem 0.25rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.ss-tab-btn:hover {
-  color: var(--color-wine);
-}
-
-.ss-tab-btn.active {
-  background-color: transparent;
-  color: var(--color-wine);
-  font-weight: 600;
-  border-bottom-color: var(--color-wine);
-}
-
-/* Editorial Treatments List — Menu row layout separated by delicate hairlines */
-.ss-treatments-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  border-top: 1px solid var(--border-medium);
-}
-
-.ss-treatment-row {
+.ss-services-tab-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-  gap: 1.5rem;
-  padding: clamp(1.4rem, 2.8vw, 2.2rem) 0.5rem;
-  background-color: transparent;
-  border: none;
-  border-bottom: 1px solid var(--border-subtle);
-  border-radius: 0;
-  transition: background-color var(--transition-fast), padding-left var(--transition-fast);
+  grid-template-columns: repeat(4, 1fr);
 }
 
-@media (min-width: 860px) {
-  .ss-treatment-row {
-    grid-template-columns: 1.4fr 1.2fr 140px auto;
-  }
-}
-
-.ss-treatment-row:hover {
-  background-color: rgba(255, 255, 255, 0.45);
-  border-bottom-color: var(--border-medium);
-  box-shadow: none;
-  transform: none;
-}
-
-/* Main Info */
-.treatment-main-info {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.25rem;
-}
-
-.treatment-number {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  color: var(--color-wine);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.treatment-title-block {
-  display: flex;
-  flex-direction: column;
-}
-
-.treatment-tag {
-  font-size: 0.68rem;
-  letter-spacing: 0.2em;
+.ss-services-tab-btn {
+  height: 56px;
+  padding: 0 0.5rem;
+  border: 1px solid rgba(106, 51, 50, 0.3);
+  border-right: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
-  color: var(--color-wine);
-  font-weight: 600;
-  margin-bottom: 0.25rem;
+  color: rgba(106, 51, 50, 0.56);
+  background: transparent;
+  transition: all 0.25s ease-out;
 }
 
-.treatment-name {
-  font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 2vw, 1.65rem);
-  color: var(--text-primary);
-  margin-bottom: 0.4rem;
-  line-height: 1.2;
+.ss-services-tab-btn:last-child {
+  border-right: 1px solid rgba(106, 51, 50, 0.3);
 }
 
-.treatment-desc {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
-  max-width: 420px;
+.ss-services-tab-btn:hover {
+  background-color: rgba(225, 189, 177, 0.35);
+  color: var(--ss-wine);
 }
 
-/* Feature tags */
-.treatment-items-wrap {
-  display: flex;
-  align-items: center;
+.ss-services-tab-btn.active {
+  background-color: var(--ss-wine);
+  border-color: var(--ss-wine);
+  color: #FFFFFF;
 }
 
-.treatment-item-tags {
-  list-style: none;
+/* Individual Service Editorial Block */
+.ss-treatments-detail-list {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: clamp(4rem, 7vw, 6rem);
 }
 
-.treatment-item-tags li {
-  display: flex;
-  align-items: baseline;
-  gap: 0.55rem;
-  font-size: 0.84rem;
-  color: var(--text-secondary);
+.ss-treatment-block {
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--ss-dusty);
 }
 
-.item-bullet {
-  color: var(--color-wine);
-  font-size: 0.75rem;
-  flex-shrink: 0;
+.ss-treatment-block:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
-/* Thumbnail Visual */
-.treatment-thumb-box {
+.treatment-block-tag {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.73px;
+  text-transform: uppercase;
+  color: rgba(106, 51, 50, 0.62);
+  margin-bottom: 0.65rem;
+}
+
+.treatment-block-title {
+  font-size: clamp(2.1rem, 3.4vw, 3rem);
+  line-height: 1.2;
+  color: var(--ss-wine);
+  margin-bottom: 1.25rem;
+}
+
+.treatment-block-summary {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: rgba(106, 51, 50, 0.85);
+  margin-bottom: 2rem;
+}
+
+.treatment-block-summary .editorial-lead {
+  color: var(--ss-wine);
+}
+
+/* Full-Column Service Photo */
+.treatment-block-photo {
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  background-color: var(--bg-secondary);
-  border: none;
-  border-radius: 0;
-  display: block;
-  position: relative;
-  margin-top: 0.75rem;
+  background-color: rgba(106, 51, 50, 0.08);
+  margin-bottom: 2rem;
 }
 
-@media (min-width: 860px) {
-  .treatment-thumb-box {
-    display: block;
-    width: 135px;
-    height: 145px;
-    margin-top: 0;
-  }
-
-  .treatment-thumb-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-  }
-}
-
-.treatment-thumb-img {
+.treatment-photo-img {
   width: 100%;
-  height: auto;
-  object-fit: contain;
-  object-position: center;
-  display: block;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s ease-out;
 }
 
-.ss-treatment-row:hover .treatment-thumb-img {
-  transform: scale(1.04);
+.ss-treatment-block:hover .treatment-photo-img {
+  transform: scale(1.03);
 }
 
-/* Row Actions */
-.treatment-actions {
+/* Reference .treatment-info ul with 12x2px #6A3332 dash bullets */
+.treatment-dash-list {
+  list-style: none;
+  border-top: 1px solid var(--ss-dusty);
+  padding: 2rem 0 0;
+  margin-bottom: 2rem;
   display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  justify-content: flex-start;
+  flex-direction: column;
+  gap: 0.55rem;
 }
 
-@media (min-width: 860px) {
-  .treatment-actions {
-    justify-content: flex-end;
-  }
+.treatment-dash-list li {
+  position: relative;
+  padding-left: 30px;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--ss-wine);
 }
 
-.ss-wa-icon-btn {
+.treatment-dash-list li::before {
+  content: '';
+  width: 12px;
+  height: 2px;
+  background-color: var(--ss-wine);
+  position: absolute;
+  left: 0;
+  top: 12px;
+}
+
+/* Bordered Action Strip (Reference .treatment-price bordered look) */
+.treatment-action-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid rgba(106, 51, 50, 0.3);
+}
+
+.treatment-action-btn {
+  height: 58px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-xs);
-  background-color: #25D366;
+  gap: 0.55rem;
+  padding: 0 1rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: var(--ss-wine);
+  background: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.treatment-action-btn.primary {
+  border-right: 1px solid rgba(106, 51, 50, 0.3);
+}
+
+.treatment-action-btn:hover {
+  background-color: var(--ss-wine);
   color: #FFFFFF;
-  border: 1px solid #25D366;
-  cursor: pointer;
-  transition: all var(--transition-fast);
 }
 
-.ss-wa-icon-btn:hover {
-  background-color: #1EBE5D;
-  transform: translateY(-1px);
-}
-
-/* Bottom Help Strip */
+/* Consultation Footer Box */
 .ss-treatments-help {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  padding: 1.75rem 2rem;
-  background-color: #FFFFFF;
-  border: 1px solid var(--border-medium);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  padding: 2rem;
+  border: 1px solid rgba(106, 51, 50, 0.3);
   text-align: center;
-  gap: 1.25rem;
-}
-
-@media (min-width: 768px) {
-  .ss-treatments-help {
-    flex-direction: row;
-    text-align: left;
-  }
 }
 
 .ss-treatments-help p {
-  font-size: 0.95rem;
-  color: var(--text-primary);
-  font-weight: 500;
+  font-size: 0.96rem;
+  color: var(--ss-wine);
+  margin-bottom: 0.75rem;
+}
+
+@media screen and (max-width: 1025px) {
+  .ss-treatments-section {
+    padding: 2.5rem 2.5rem 5.5rem;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .ss-services-tab-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ss-services-tab-btn:nth-child(2) {
+    border-right: 1px solid rgba(106, 51, 50, 0.3);
+  }
+
+  .ss-services-tab-btn:nth-child(3),
+  .ss-services-tab-btn:nth-child(4) {
+    border-top: none;
+  }
+
+  .treatment-action-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .treatment-action-btn.primary {
+    border-right: none;
+    border-bottom: 1px solid rgba(106, 51, 50, 0.3);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .ss-treatments-section {
+    padding: 2rem 1.35rem 4.25rem;
+  }
 }

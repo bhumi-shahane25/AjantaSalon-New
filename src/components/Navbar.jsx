@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Calendar, ArrowRight } from 'lucide-react'
+import { Phone, ArrowRight } from 'lucide-react'
 import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
 import './Navbar.css'
@@ -8,14 +8,15 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
 
-  const { name, tagline, logoAlt, navbarLogo } = salonData.brand
+  const { name, tagline, establishmentYear, logoAlt } = salonData.brand
   const { primaryPhoneTel, primaryPhoneDisplay } = salonData.contact
   const { currentPath, navigate } = useNavigation()
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
+      setIsScrolled(window.scrollY > 40)
     }
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -43,9 +44,7 @@ export default function Navbar() {
     }
   }, [mobileMenuOpen])
 
-  const closeMenu = () => {
-    setMobileMenuOpen(false)
-  }
+  const closeMenu = () => setMobileMenuOpen(false)
 
   const handleNavClick = (e, path) => {
     e.preventDefault()
@@ -73,49 +72,42 @@ export default function Navbar() {
   }
 
   return (
-    <header className={`ss-header ${isScrolled ? 'scrolled' : ''}`}>
-      <div className="ss-header-inner">
-        {/* Salon Brand Logo */}
+    <header
+      id="header"
+      className={`ss-header ${isScrolled ? 'backgrounded' : ''} ${mobileMenuOpen ? 'menu-open' : ''}`}
+    >
+      <div className="ss-header-wrapper">
+        {/* Top-Left Brand Logo & Spaced Wordmark */}
         <div className="ss-logo">
           <a
             href="/"
             onClick={(e) => handleNavClick(e, '/')}
             aria-label={`${name} - Return to Homepage`}
           >
-            <img
-              src={navbarLogo || '/images/ajantas-salon-logo-transparent.png'}
-              alt={logoAlt || name}
-              className="ss-logo-img"
-              width="100"
-              height="65"
-              loading="eager"
-            />
+            <span className="ss-logo-emblem">
+              <img
+                src="/images/ajantas-salon-logo-light.png"
+                alt={logoAlt || name}
+                className="ss-logo-img"
+                width="108"
+                height="71"
+                loading="eager"
+              />
+            </span>
+            <span className="ss-logo-wordmark">
+              <span className="wordmark-main">AJANTA'S SALON</span>
+              <span className="wordmark-sub">FOR HE &amp; SHE &bull; EST. {establishmentYear}</span>
+            </span>
           </a>
         </div>
 
-        {/* Minimalist 4-line Burger Menu for Mobile inspired by ss.art4web.co */}
-        <button
-          type="button"
-          className={`ss-burger ${mobileMenuOpen ? 'open' : ''}`}
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-expanded={mobileMenuOpen}
-          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-        >
-          <div className="lines">
-            <span className="line" />
-            <span className="line" />
-            <span className="line" />
-            <span className="line" />
-          </div>
-        </button>
-
-        {/* Desktop Navigation */}
-        <nav className="ss-nav" aria-label="Main Navigation">
+        {/* Desktop Left-Aligned Vertical Navigation (with — dash slide-in) */}
+        <nav className="ss-navigation" aria-label="Main Navigation">
           <ul className="ss-nav-list">
             {navLinks.map((link) => {
               const active = isLinkActive(link.path)
               return (
-                <li key={link.path} className="ss-nav-item">
+                <li key={link.path}>
                   <a
                     href={link.path}
                     className={`ss-nav-link ${active ? 'active' : ''}`}
@@ -130,53 +122,78 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        {/* Direct Phone / Reservation Action */}
-        <div className="ss-header-actions">
+        {/* Bottom-Left Double-Bordered Reservation CTA (Desktop) & Phone Icon (Mobile) */}
+        <div className="ss-header-bottom">
           <a
             href={`tel:${primaryPhoneTel}`}
-            className="ss-reservation-link"
-            aria-label={`Reservations / Inquiries: ${primaryPhoneDisplay}`}
+            className="ss-reservation"
+            aria-label={`Reservations: ${primaryPhoneDisplay}`}
           >
-            <span className="res-prefix">Reservations :</span>
-            <span className="res-number">{primaryPhoneDisplay}</span>
+            <Phone size={18} className="res-mobile-icon" aria-hidden="true" />
+            <span className="res-desktop-text">
+              Reservations &mdash; {primaryPhoneDisplay}
+            </span>
           </a>
 
           <a
             href="/contact"
-            className="btn btn-primary ss-book-btn"
+            className="ss-book-text-link"
             onClick={handleBookClick}
           >
-            <Calendar size={13} aria-hidden="true" />
-            <span>Book Visit</span>
+            <span>Book an Appointment</span>
+            <ArrowRight size={12} aria-hidden="true" />
           </a>
         </div>
+
+        {/* Mobile 4-Line Burger Menu (<=1025px) */}
+        <button
+          type="button"
+          className={`ss-burger ${mobileMenuOpen ? 'close' : ''}`}
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-expanded={mobileMenuOpen}
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        >
+          <div className="lines">
+            <span className="line" />
+            <span className="line" />
+            <span className="line" />
+            <span className="line" />
+          </div>
+        </button>
       </div>
 
-      {/* Fullscreen Mobile Drawer */}
-      <div className={`ss-mobile-drawer ${mobileMenuOpen ? 'open' : ''}`} aria-hidden={!mobileMenuOpen}>
-        <div className="ss-mobile-drawer-content">
-          <div className="ss-mobile-tagline">{tagline || "Salon for He & She"}</div>
-          <nav className="ss-mobile-nav">
+      {/* Reference-Style Right-Aligned Warm Taupe Mobile Drawer Overlay */}
+      <div
+        className={`ss-mobile-drawer ${mobileMenuOpen ? 'open' : ''}`}
+        aria-hidden={!mobileMenuOpen}
+      >
+        <div className="ss-mobile-drawer-backdrop" onClick={closeMenu} />
+        <div className="ss-mobile-drawer-panel">
+          <div className="ss-mobile-tagline">{tagline || 'Salon for He & She'}</div>
+
+          <nav className="ss-mobile-nav" aria-label="Mobile Navigation">
             <ul>
-              {navLinks.map((link, idx) => (
-                <li key={link.path} style={{ animationDelay: `${idx * 0.05}s` }}>
-                  <a
-                    href={link.path}
-                    className={isLinkActive(link.path) ? 'active' : ''}
-                    onClick={(e) => handleNavClick(e, link.path)}
-                  >
-                    <span>{link.label}</span>
-                    <ArrowRight size={18} className="link-arrow" />
-                  </a>
-                </li>
-              ))}
+              {navLinks.map((link) => {
+                const active = isLinkActive(link.path)
+                return (
+                  <li key={link.path}>
+                    <a
+                      href={link.path}
+                      className={active ? 'active' : ''}
+                      onClick={(e) => handleNavClick(e, link.path)}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                )
+              })}
             </ul>
           </nav>
 
           <div className="ss-mobile-footer">
             <div className="ss-mobile-hours">
-              <span className="open-badge">Open Daily</span>
-              <p>Appointments & Inquiries</p>
+              <span className="open-badge">Open Tue &ndash; Sun</span>
+              <p>10:00 AM &ndash; 8:30 PM &bull; Sharanpur Rd, Nashik</p>
               <a href={`tel:${primaryPhoneTel}`} className="mobile-tel">
                 {primaryPhoneDisplay}
               </a>
@@ -184,7 +201,7 @@ export default function Navbar() {
 
             <a
               href="/contact"
-              className="btn btn-primary btn-lg"
+              className="btn btn-primary"
               onClick={handleBookClick}
             >
               Book an Appointment

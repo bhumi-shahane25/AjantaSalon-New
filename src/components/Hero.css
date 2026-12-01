@@ -1,80 +1,52 @@
 /* =============================================================================
-   AJANTA'S SALON — HERO SECTION (Inspired by ss.art4web.co)
-   Full-viewport atmosphere, authentic salon interior, elegant serif headline
+   AJANTA'S SALON — HERO SECTION (Reference .content-box.intro bottom-right block)
+   Top transparent portrait window + #6A3332 bottom-right editorial title card
    ============================================================================= */
 
-.ss-hero {
-  position: relative;
-  min-height: calc(100vh - var(--header-height));
+.ss-hero-stage {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: clamp(4rem, 8vw, 6.5rem) 1.5rem clamp(5rem, 9vw, 7rem);
-  overflow: hidden;
-  background-color: var(--bg-dark);
-  color: var(--text-light);
+  width: 100%;
 }
 
-/* Genuine Salon Photograph Background */
-.ss-hero-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  z-index: 0;
+.ss-hero-window {
+  height: 44vh;
+  min-height: 260px;
+  background: transparent;
   pointer-events: none;
 }
 
-.ss-hero-img {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  filter: brightness(0.68) saturate(0.92);
-  transform: scale(1.02);
-  transition: transform 8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ss-hero:hover .ss-hero-img {
-  transform: scale(1.05);
-}
-
-/* Subtle dark gradient overlay ensuring readability */
-.ss-hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  background: radial-gradient(
-    circle at center,
-    rgba(24, 19, 20, 0.45) 0%,
-    rgba(24, 19, 20, 0.78) 75%,
-    rgba(24, 19, 20, 0.92) 100%
-  );
-}
-
-.ss-hero-container {
+.ss-hero-box {
   position: relative;
-  z-index: 2;
-  max-width: 860px;
+  background-color: var(--ss-wine);
+  color: #FFFFFF;
+  min-height: 56vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  animation: heroTextReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(4.25rem, 7vw, 6.5rem) clamp(1.5rem, 5vw, 4.5rem) clamp(3.5rem, 6vw, 5.5rem);
 }
 
-@keyframes heroTextReveal {
+/* Circular Scroll-Mouse Indicator Straddling Top Edge */
+.ss-hero-box .ss-hero-scroll-btn {
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.ss-hero-inner {
+  max-width: 560px;
+  width: 100%;
+  animation: heroEnter 0.85s var(--ease-out-editorial) forwards;
+}
+
+@keyframes heroEnter {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
@@ -82,71 +54,58 @@
   }
 }
 
-/* Eyebrow */
 .ss-hero-eyebrow {
   display: block;
-  font-size: clamp(0.72rem, 1.2vw, 0.8rem);
-  letter-spacing: 0.22em;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
   text-transform: uppercase;
-  font-weight: 500;
-  color: var(--color-rose-light);
-  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  color: var(--ss-rose);
+  margin-bottom: 1.35rem;
 }
 
-/* Main Hero Headline */
 .ss-hero-title {
   color: #FFFFFF;
-  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  font-size: clamp(2.3rem, 4vw, 3.85rem);
   line-height: 1.12;
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  margin-bottom: clamp(1rem, 2vw, 1.5rem);
-}
-
-.ss-hero-title .italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: #F8EFE9;
+  margin-bottom: 1.5rem;
 }
 
 .ss-hero-subtitle {
-  max-width: 580px;
-  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
-  color: rgba(253, 252, 250, 0.9);
-  line-height: 1.65;
-  margin-bottom: clamp(2rem, 3.5vw, 2.75rem);
-  font-weight: 400;
+  max-width: 440px;
+  margin: 0 auto 2rem;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: rgba(227, 187, 181, 0.9);
 }
 
-/* Action Buttons — Simple, functional */
 .ss-hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 1.5rem 2.25rem;
 }
 
-.ss-hero-btn {
-  background-color: var(--color-wine);
-  color: #FFFFFF;
-  border-color: var(--color-wine);
+@media screen and (max-width: 1025px) {
+  .ss-hero-window {
+    height: 46vh;
+    min-height: 320px;
+  }
+
+  .ss-hero-box {
+    min-height: 54vh;
+    padding: 4.5rem 2rem 3.5rem;
+  }
 }
 
-.ss-hero-btn:hover {
-  background-color: #572437;
-  border-color: #572437;
-}
+@media screen and (max-width: 480px) {
+  .ss-hero-window {
+    height: 44vh;
+    min-height: 290px;
+  }
 
-.ss-hero-actions .ss-hero-btn-secondary {
-  background-color: rgba(255, 255, 255, 0.12);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-}
-
-.ss-hero-btn-secondary:hover {
-  background-color: #FFFFFF;
-  color: var(--bg-dark);
-  border-color: #FFFFFF;
+  .ss-hero-box {
+    padding: 4rem 1.35rem 3.25rem;
+  }
 }

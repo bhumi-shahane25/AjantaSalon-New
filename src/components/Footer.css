@@ -1,342 +1,438 @@
 /* =============================================================================
-   AJANTA'S SALON — FOOTER STYLING (Inspired by ss.art4web.co)
-   Warm wine / deep espresso background, working analog clock, clean address typography
+   AJANTA'S SALON — FOOTER (Exact 4-Part Salón Soňa Structure)
+   blank-section -> #FBF0EC contact + clock -> scrolltop -> #572437 rotating seal
    ============================================================================= */
 
 .ss-footer {
-  background-color: var(--bg-dark);
-  color: var(--text-light);
-  padding-top: clamp(5rem, 9vw, 8rem);
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
 }
 
-/* 1. Real Analog Clock & Opening Hours */
+/* 1. Transparent Portrait Window */
+.ss-blank-window {
+  height: 400px;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* 2. Warm Ivory Contact Section (#FBF0EC) */
+.ss-contact-section {
+  background-color: var(--ss-ivory);
+  color: var(--ss-wine);
+  padding: clamp(4.5rem, 7vw, 6.25rem) clamp(1.5rem, 6vw, 6.875rem) clamp(5rem, 8vw, 9.375rem);
+}
+
+/* Analog Clock + Bordered Opening Hours Box */
 .ss-clock-block {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   text-align: center;
-  margin-bottom: clamp(4rem, 7vw, 6rem);
+  margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.ss-clock-wrapper {
+  width: 196px;
+  height: 150px;
+  background-color: var(--ss-ivory);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
 }
 
 .ss-analog-clock {
-  width: 90px;
-  height: 90px;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+  position: relative;
+  background-color: #FFFFFF;
+  border: 1px solid var(--ss-rose);
   border-radius: 50%;
-  border: 1.5px solid rgba(227, 187, 181, 0.4);
-  position: relative;
-  margin-bottom: 1.75rem;
-  background-color: rgba(255, 255, 255, 0.02);
 }
 
-.clock-dial {
-  width: 100%;
-  height: 100%;
-  position: relative;
-}
-
-.clock-point {
+.ss-analog-clock::before,
+.ss-analog-clock::after {
+  content: '';
   position: absolute;
-  width: 2px;
-  height: 4px;
-  background-color: rgba(227, 187, 181, 0.4);
-  left: calc(50% - 1px);
-  top: 3px;
-  transform-origin: 1px 42px;
-}
-
-.clock-point.point-1 { transform: rotate(30deg); }
-.clock-point.point-2 { transform: rotate(60deg); }
-.clock-point.point-3 { transform: rotate(90deg); width: 6px; }
-.clock-point.point-4 { transform: rotate(120deg); }
-.clock-point.point-5 { transform: rotate(150deg); }
-.clock-point.point-6 { transform: rotate(180deg); width: 6px; }
-.clock-point.point-7 { transform: rotate(210deg); }
-.clock-point.point-8 { transform: rotate(240deg); }
-.clock-point.point-9 { transform: rotate(270deg); width: 6px; }
-.clock-point.point-10 { transform: rotate(300deg); }
-.clock-point.point-11 { transform: rotate(330deg); }
-.clock-point.point-12 { transform: rotate(0deg); width: 6px; }
-
-.hand {
-  position: absolute;
-  bottom: 50%;
   left: 50%;
-  transform-origin: 50% 100%;
-  border-radius: 2px;
-  transition: transform 0.2s cubic-bezier(0.4, 2.08, 0.55, 0.44);
-}
-
-.hand.hour {
-  width: 2.5px;
-  height: 24px;
-  background-color: #FFFFFF;
-  margin-left: -1.25px;
-}
-
-.hand.minute {
-  width: 1.75px;
-  height: 32px;
-  background-color: var(--color-rose-light);
-  margin-left: -0.875px;
-}
-
-.hand.second {
-  width: 1px;
-  height: 36px;
-  background-color: #E25B5B;
-  margin-left: -0.5px;
-}
-
-.center-dot {
-  position: absolute;
   top: 50%;
-  left: 50%;
-  width: 6px;
-  height: 6px;
-  background-color: #FFFFFF;
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
 
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  margin-bottom: 0.65rem;
-  letter-spacing: 0.05em;
+.ss-analog-clock::before {
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  background-color: var(--ss-wine);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.status-pill.open {
-  color: #7BE495;
+.ss-analog-clock::after {
+  z-index: 3;
+  width: 6px;
+  height: 6px;
+  background-color: #FFFFFF;
 }
 
-.status-pill.open .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #7BE495;
-  box-shadow: 0 0 10px #7BE495;
+.clock-line {
+  position: absolute;
+  width: 2px;
+  height: 10px;
+  background-color: var(--ss-tick);
+  left: 74px;
+  top: 12px;
+  transform-origin: 50% 62px;
 }
 
-.status-pill.closed {
-  color: #E8A87C;
+.clock-line.cardinal {
+  background-color: var(--ss-wine);
 }
 
-.status-pill.closed .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #E8A87C;
+.ss-analog-clock .hand {
+  position: absolute;
+  z-index: 1;
+  transform-origin: 50% 100%;
+  bottom: 74px;
 }
 
-.hours-detail {
-  font-size: 0.85rem;
-  color: rgba(253, 252, 250, 0.6);
-  letter-spacing: 0.04em;
+.ss-analog-clock .hand.hour {
+  left: 71px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 3px 40px 3px;
+  border-color: transparent transparent var(--ss-wine) transparent;
 }
 
-/* 2. Direct Large Phone Row */
-.ss-contact-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  padding: clamp(2.5rem, 5vw, 4rem) 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  margin-bottom: clamp(3.5rem, 6vw, 5rem);
+.ss-analog-clock .hand.minute {
+  left: 71px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 3px 59px 3px;
+  border-color: transparent transparent var(--ss-wine) transparent;
 }
 
-@media (min-width: 768px) {
-  .ss-contact-row {
-    grid-template-columns: 1fr 1fr;
-  }
+.ss-analog-clock .hand.second {
+  left: 74px;
+  width: 1px;
+  height: 62px;
+  background-color: var(--ss-rose);
 }
 
-.contact-col {
-  display: flex;
-  flex-direction: column;
-}
-
-.contact-col.right {
-  text-align: left;
-}
-
-@media (min-width: 768px) {
-  .contact-col.right {
-    text-align: right;
-  }
-}
-
-.col-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
+.ss-opening-hours {
+  border: 1px solid var(--border-rose-strong);
+  padding: 104px 24px 40px;
+  margin-top: -75px;
+  font-size: 11px;
+  line-height: 22px;
+  letter-spacing: 2.29px;
   text-transform: uppercase;
-  color: var(--color-rose-light);
-  font-weight: 500;
-  margin-bottom: 0.5rem;
+  color: var(--ss-wine);
+  font-weight: 700;
 }
 
-.contact-headline-link {
-  font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
-  color: #FFFFFF;
-  line-height: 1.2;
-  transition: color var(--transition-fast);
-}
-
-.contact-headline-link:hover {
-  color: var(--color-rose-light);
-}
-
-.contact-headline-link.wa-accent {
-  font-size: clamp(1.45rem, 2.8vw, 2.2rem);
+.open-status-line {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
 }
 
-@media (min-width: 768px) {
-  .contact-col.right .contact-headline-link.wa-accent {
-    justify-content: flex-end;
-  }
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
-.contact-headline-link.wa-accent .wa-arrow {
-  display: inline-block;
-  transition: transform var(--transition-fast);
+.open-status-line.open .status-dot {
+  background-color: #1B4D4A;
 }
 
-.contact-headline-link.wa-accent:hover {
-  color: #25D366;
+.open-status-line.closed .status-dot {
+  background-color: var(--ss-wine);
+  opacity: 0.55;
 }
 
-.contact-headline-link.wa-accent:hover .wa-arrow {
-  transform: translateX(4px);
-}
-
-/* 3. Where to Find Us Section */
-.ss-location-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  align-items: center;
-  margin-bottom: clamp(4rem, 7vw, 6rem);
-}
-
-@media (min-width: 768px) {
-  .ss-location-row {
-    grid-template-columns: 1fr 1.3fr;
-  }
-}
-
-.where-title h2 {
-  color: #FFFFFF;
-  font-size: clamp(2.4rem, 4.5vw, 3.5rem);
-  line-height: 1.1;
-  font-weight: 300;
-}
-
-.where-title .italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: var(--color-rose-light);
-}
-
-.address-map-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: clamp(1.75rem, 3vw, 2.5rem);
-  background-color: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 0;
-  transition: all var(--transition-fast);
-}
-
-.address-map-card:hover {
-  background-color: rgba(255, 255, 255, 0.03);
-  border-color: var(--color-rose-light);
-  transform: none;
-}
-
-.brand-title {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  color: #FFFFFF;
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
-}
-
-.address-text p {
-  color: rgba(253, 252, 250, 0.75);
-  font-size: 0.95rem;
+.hours-subline {
+  font-size: 10px;
+  letter-spacing: 2.2px;
+  color: rgba(106, 51, 50, 0.72);
   line-height: 1.7;
 }
 
-.map-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--color-rose-light);
-  align-self: flex-start;
+/* 50/50 Phone & WhatsApp Row */
+.ss-contact-links-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem 2rem;
+  margin: 0 0 clamp(3.5rem, 6vw, 5rem);
 }
 
-/* 4. Footer Bottom */
-.ss-footer-bottom {
+.ss-contact-col {
+  text-align: left;
+}
+
+.ss-contact-link {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 3.5px;
+  line-height: 44px;
+  text-transform: uppercase;
+  color: var(--ss-teal);
+  display: inline-block;
+  position: relative;
+  z-index: 2;
+}
+
+.ss-contact-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background-color: var(--ss-teal);
+  opacity: 0.25;
+  z-index: -1;
+  transition: all 0.2s ease-out;
+}
+
+.ss-contact-link:hover::before {
+  height: 20px;
+  opacity: 0.1;
+}
+
+.ss-contact-sublabel {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.73px;
+  text-transform: uppercase;
+  color: rgba(106, 51, 50, 0.45);
+  padding-top: 8px;
+}
+
+/* Where to find us? + Bordered Map Card */
+.ss-where-row {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.ss-where-title h2 {
+  color: var(--ss-wine);
+  line-height: 1.15;
+}
+
+.ss-address-card {
+  border: 1px solid var(--border-rose-strong);
+  text-align: center;
+}
+
+.ss-address-anchor {
+  display: block;
+  transition: background-color 0.3s ease;
+}
+
+.ss-address-anchor:hover {
+  background-color: #FFFFFF;
+}
+
+.address-space {
+  padding: 2.35rem 1.5rem;
+  color: var(--ss-teal);
+}
+
+.address-brand {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--ss-teal);
+  margin-bottom: 0.45rem;
+}
+
+.address-space p {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--ss-teal);
+}
+
+.address-map-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-top: 1px solid var(--border-rose-strong);
+  padding: 0.95rem 1rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.73px;
+  text-transform: uppercase;
+  color: rgba(106, 51, 50, 0.55);
+  transition: color 0.3s ease;
+}
+
+.ss-address-anchor:hover .address-map-bar {
+  color: var(--ss-wine);
+}
+
+/* 3. Transparent Scroll-Top Window */
+.ss-scrolltop-section {
+  padding: 100px 0;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 4. Deep Plum Copyright & Rotating Seal Section (#572437) */
+.ss-copyright-section {
+  background-color: var(--ss-plum);
+  color: var(--ss-rose);
+  padding: clamp(5rem, 9vw, 8.75rem) clamp(1.5rem, 5vw, 3rem) clamp(4.5rem, 7vw, 6.25rem);
+}
+
+.ss-social-block {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 1.75rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ss-social-link {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  letter-spacing: 4px;
+}
+
+.ss-social-link::before {
+  background-color: #FFFFFF;
+  opacity: 0.25;
+}
+
+.follow-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.73px;
+  text-transform: uppercase;
+  color: rgba(227, 187, 181, 0.58);
+  margin-top: 0.35rem;
+}
+
+/* Rotating Circular Seal */
+.ss-since-wrapper {
+  position: relative;
+  height: 76px;
+  margin: 3.5rem 0;
+}
+
+.ss-since-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.ss-since-mask {
+  width: 120px;
+  height: 76px;
+  margin: 0 auto;
+  background-color: var(--ss-plum);
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ss-since-spinner {
+  animation: sinceSpin 9s linear infinite;
+}
+
+.ss-footer-logo-wrap {
+  margin-bottom: 1.75rem;
 }
 
 .footer-logo-img {
   width: auto;
-  height: 38px;
+  max-width: 100%;
+  height: 112px;
+  margin: 0 auto;
   object-fit: contain;
-  margin: 0 auto 0.75rem;
+  display: block;
 }
 
-.footer-tagline {
-  font-size: 0.78rem;
-  color: rgba(253, 252, 250, 0.5);
-  letter-spacing: 0.06em;
-}
-
-.footer-nav {
+.ss-footer-nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: clamp(1rem, 2vw, 2rem);
+  gap: 0.75rem 1.75rem;
+  margin-bottom: 1.75rem;
 }
 
-.footer-nav a {
-  font-size: 0.75rem;
-  letter-spacing: 0.22em;
+.ss-footer-nav a {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.73px;
   text-transform: uppercase;
-  color: rgba(227, 187, 181, 0.6);
-  font-weight: 600;
-  transition: color var(--transition-fast);
+  color: rgba(227, 187, 181, 0.52);
+  transition: color 0.25s ease;
 }
 
-.footer-nav a:hover {
-  color: #FFFFFF;
+.ss-footer-nav a:hover {
+  color: var(--ss-rose);
 }
 
-.footer-copyright p {
-  font-size: 0.72rem;
-  color: rgba(253, 252, 250, 0.4);
+.ss-copyright-copy {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.73px;
+  line-height: 22px;
+  color: rgba(227, 187, 181, 0.65);
+}
+
+@media screen and (max-width: 1120px) {
+  .ss-contact-links-row {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .ss-contact-col {
+    text-align: center;
+  }
+
+  .ss-where-row {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 1025px) {
+  .ss-blank-window {
+    height: 240px;
+  }
+
+  .ss-contact-section {
+    padding: 4.5rem 2.5rem 5.5rem;
+  }
+
+  .ss-copyright-section {
+    padding-bottom: 6.5rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .ss-contact-section {
+    padding: 3.75rem 1.35rem 4.5rem;
+  }
+
+  .ss-scrolltop-section {
+    padding: 75px 0;
+  }
 }

@@ -1,93 +1,121 @@
 /* =============================================================================
-   AJANTA'S SALON — COMPACT HOMEPAGE APPOINTMENT CTA
-   Streamlined vertical spacing, prominent booking action, minimal repetition
+   AJANTA'S SALON — BRIDAL, GIFT VOUCHERS & APPOINTMENT CTA (#F3F8FB Ice Mist)
+   Matches ss.art4web.co .gift-voucher split composition
    ============================================================================= */
 
-.ss-home-contact-section {
-  padding-top: clamp(3.5rem, 6vw, 5rem);
-  padding-bottom: clamp(3.5rem, 6vw, 5rem);
-  background-color: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-subtle);
-  position: relative;
+.ss-gift-voucher-section {
+  background-color: var(--ss-ice);
+  color: var(--ss-teal);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 580px;
+  align-items: stretch;
 }
 
-.home-contact-card {
-  max-width: 780px;
-  margin: 0 auto;
+.ss-gift-media {
+  position: relative;
+  overflow: hidden;
+  min-height: 460px;
+}
+
+.ss-gift-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.8s ease-out;
+}
+
+.ss-gift-voucher-section:hover .ss-gift-img {
+  transform: scale(1.03);
+}
+
+.ss-gift-content-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(3rem, 5vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+}
+
+.ss-gift-content {
+  max-width: 310px;
+  width: 100%;
+  text-align: left;
+}
+
+.ss-gift-content h3 {
+  color: var(--ss-teal);
+  margin-bottom: 1.5rem;
+}
+
+.ss-gift-lead {
+  font-size: 0.96rem;
+  line-height: 1.85;
+  color: rgba(27, 77, 74, 0.72);
+  margin-bottom: 1.5rem;
+}
+
+.ss-gift-lead .editorial-lead {
+  color: var(--ss-teal);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.ss-gift-links {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin-bottom: 1.25rem;
 }
 
-.home-contact-heading {
-  font-size: clamp(2rem, 3.6vw, 2.85rem);
-  margin-top: 0.5rem;
-  margin-bottom: 0.85rem;
-  font-weight: 300;
-}
-
-.home-contact-lead {
-  font-size: clamp(0.95rem, 1.35vw, 1.05rem);
-  color: var(--text-secondary);
-  line-height: 1.65;
-  margin-bottom: 2rem;
-  max-width: 620px;
-}
-
-.home-contact-actions {
+.ss-gift-meta {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-bottom: 1.75rem;
+  gap: 0.35rem 0.65rem;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(27, 77, 74, 0.65);
+  padding-top: 1rem;
+  border-top: 1px solid rgba(27, 77, 74, 0.14);
 }
 
-.home-wa-btn {
-  background-color: transparent;
-  color: var(--text-primary);
-  border-color: var(--border-medium);
+.ss-gift-meta a {
+  color: var(--ss-teal);
+  font-weight: 700;
 }
 
-.home-wa-btn:hover {
-  background-color: #25D366;
-  border-color: #25D366;
-  color: #FFFFFF;
+@media screen and (max-width: 1120px) {
+  .ss-gift-voucher-section {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-gift-media {
+    height: 440px;
+    min-height: 440px;
+  }
+
+  .ss-gift-content {
+    max-width: 480px;
+    text-align: center;
+  }
+
+  .ss-gift-links {
+    align-items: center;
+  }
+
+  .ss-gift-meta {
+    justify-content: center;
+  }
 }
 
-.home-contact-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem 0.85rem;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
+@media screen and (max-width: 730px) {
+  .ss-gift-media {
+    height: 380px;
+    min-height: 380px;
+  }
 
-.meta-tel-link {
-  color: var(--color-wine);
-  font-weight: 600;
-  transition: color var(--transition-fast);
-}
-
-.meta-tel-link:hover {
-  color: var(--color-wine-dark);
-}
-
-.meta-sep {
-  color: var(--border-medium);
-}
-
-.meta-contact-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--color-wine);
-  font-weight: 600;
-  transition: color var(--transition-fast);
-}
-
-.meta-contact-link:hover {
-  color: var(--color-wine-dark);
+  .ss-gift-content-col {
+    padding: 3.5rem 1.35rem;
+  }
 }

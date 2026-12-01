@@ -1,129 +1,120 @@
 /* =============================================================================
-   AJANTA'S SALON — LOCATION SECTION STYLING
+   AJANTA'S SALON — LOCATION SECTION (#EDC9BD Peach)
    ============================================================================= */
 
 .ss-location-section {
-  padding-top: clamp(4.5rem, 8vw, 7.5rem);
-  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
-  background-color: var(--bg-primary);
-  border-top: 1px solid var(--border-subtle);
+  background-color: var(--ss-peach);
+  color: var(--ss-wine);
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1.5rem, 6vw, 6.875rem);
 }
 
-.ss-location-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  align-items: stretch;
-}
-
-@media (min-width: 900px) {
-  .ss-location-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.ss-location-card {
-  background-color: transparent;
-  border: none;
-  padding: 0;
-  border-radius: 0;
+.ss-location-stack {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  gap: 2.5rem;
 }
 
 .location-heading {
-  color: var(--color-wine);
-  margin-bottom: 0.85rem;
-}
-
-.location-heading .italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--text-primary);
+  color: var(--ss-wine);
+  margin-bottom: 1rem;
 }
 
 .location-address-lead {
-  font-size: 1.05rem;
-  color: var(--text-primary);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--ss-wine);
+  margin-bottom: 1.75rem;
 }
 
 .landmarks-block {
+  border-top: 1px solid var(--ss-dusty);
+  border-bottom: 1px solid var(--ss-dusty);
+  padding: 1.5rem 0;
   margin-bottom: 1.5rem;
-  padding: 1.25rem 0;
-  background-color: transparent;
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
 }
 
 .landmarks-title {
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--color-wine);
-  font-weight: 600;
   display: block;
-  margin-bottom: 0.5rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(106, 51, 50, 0.62);
+  margin-bottom: 0.75rem;
 }
 
 .landmarks-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.45rem;
 }
 
 .landmarks-list li {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.86rem;
-  color: var(--text-secondary);
+  position: relative;
+  padding-left: 26px;
+  font-size: 0.94rem;
+  color: var(--ss-wine);
 }
 
-.landmark-pin {
-  color: var(--color-wine);
-  flex-shrink: 0;
+.landmarks-list li::before {
+  content: '';
+  width: 12px;
+  height: 2px;
+  background-color: var(--ss-wine);
+  position: absolute;
+  left: 0;
+  top: 12px;
 }
 
 .location-notes {
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
-  font-size: 0.84rem;
-  color: var(--text-muted);
-  line-height: 1.5;
+  font-size: 0.88rem;
+  color: rgba(106, 51, 50, 0.78);
+  line-height: 1.65;
   margin-bottom: 2rem;
 }
 
 .notes-icon {
-  color: var(--color-wine);
+  color: var(--ss-wine);
   flex-shrink: 0;
-  margin-top: 0.15rem;
+  margin-top: 0.25rem;
 }
 
 .location-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 .ss-map-frame-wrap {
   width: 100%;
-  min-height: 380px;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-xs);
+  height: 360px;
+  border: 1px solid rgba(106, 51, 50, 0.25);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  background-color: rgba(106, 51, 50, 0.08);
 }
 
 .ss-map-iframe {
   width: 100%;
   height: 100%;
-  min-height: 380px;
   border: none;
+}
+
+@media screen and (max-width: 1025px) {
+  .ss-location-section {
+    padding: 4.5rem 2.5rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .ss-location-section {
+    padding: 3.5rem 1.35rem;
+  }
+
+  .ss-map-frame-wrap {
+    height: 290px;
+  }
 }

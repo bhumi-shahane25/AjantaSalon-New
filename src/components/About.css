@@ -1,218 +1,199 @@
 /* =============================================================================
-   AJANTA'S SALON — ABOUT SECTION (Inspired by ss.art4web.co)
-   Typographic narrative, full-width gallery reel, editorial quote & pillars
+   AJANTA'S SALON — ABOUT SECTION (#6A3332 Burgundy Block)
    ============================================================================= */
 
 .ss-about-section {
-  padding-top: clamp(4.5rem, 8vw, 7.5rem);
-  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
-  background-color: var(--bg-primary);
-  position: relative;
+  background-color: var(--ss-wine);
+  color: var(--ss-rose);
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(4.5rem, 8vw, 8.75rem);
   overflow: hidden;
 }
 
-/* 1. Top Narrative Text */
 .ss-about-top {
-  max-width: 980px;
-  margin: 0 auto clamp(3rem, 6vw, 4.5rem);
-  text-align: left;
+  padding: 0 clamp(1.5rem, 6vw, 6.875rem);
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
 }
 
 .ss-about-lead {
-  font-family: var(--font-serif);
-  font-size: clamp(1.4rem, 2.7vw, 2.2rem);
-  line-height: 1.42;
-  color: var(--text-primary);
-  font-weight: 300;
-  letter-spacing: -0.01em;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--ss-rose);
+  margin-bottom: 1.35rem;
 }
 
-.ss-about-lead .lead-highlight {
-  color: var(--color-wine);
-  font-weight: 500;
+.ss-about-lead .editorial-lead {
+  color: #FFFFFF;
+  font-size: 1.1rem;
 }
 
-/* 2. Full-Width Horizontal Salon Gallery Strip */
+.ss-about-body {
+  font-size: 0.96rem;
+  line-height: 1.85;
+  color: rgba(227, 187, 181, 0.86);
+  margin-bottom: 1rem;
+}
+
+/* Horizontal Draggable Gallery Strip */
 .ss-gallery-strip-wrapper {
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  margin-right: calc(-50vw + 50%);
-  margin-bottom: clamp(4rem, 7vw, 6rem);
+  width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE */
-  padding: 0 clamp(1rem, 3vw, 2.5rem);
+  scrollbar-width: none;
+  cursor: grab;
+  padding: 0 clamp(1.5rem, 6vw, 6.875rem);
+  margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.ss-gallery-strip-wrapper.down {
+  cursor: grabbing;
 }
 
 .ss-gallery-strip-wrapper::-webkit-scrollbar {
-  display: none; /* Chrome, Safari */
+  display: none;
 }
 
 .ss-gallery-strip {
   display: flex;
-  gap: clamp(1rem, 2vw, 1.75rem);
-  min-width: max-content;
-  padding: 0.5rem 0;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  width: max-content;
 }
 
 .ss-gallery-item {
-  width: clamp(280px, 32vw, 440px);
+  width: clamp(270px, 28vw, 420px);
   flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
+  user-select: none;
 }
 
 .ss-gallery-img-box {
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background-color: var(--bg-secondary);
-  border: none;
-  position: relative;
-  display: block;
+  background-color: rgba(24, 19, 20, 0.25);
 }
 
 .ss-gallery-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
-  filter: saturate(0.96) contrast(1.02);
+  transition: transform 0.8s ease-out;
 }
 
+.ss-gallery-strip-wrapper.down .ss-gallery-img,
 .ss-gallery-item:hover .ss-gallery-img {
-  transform: scale(1.03);
+  transform: scale(1.06);
 }
 
 .ss-gallery-meta {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.55rem;
   margin-top: 0.85rem;
-  padding: 0 0.25rem;
 }
 
 .ss-gallery-meta .photo-num {
   font-family: var(--font-serif);
   font-size: 0.95rem;
-  color: var(--color-wine);
-  font-weight: 600;
+  color: #FFFFFF;
 }
 
 .ss-gallery-meta .photo-caption {
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
-  color: var(--text-muted);
-  font-weight: 500;
+  font-weight: 700;
+  color: rgba(227, 187, 181, 0.78);
 }
 
-/* 3. Bottom Heritage & Philosophy Block */
+/* Bottom Section */
+.ss-about-bottom-wrap {
+  padding: 0 clamp(1.5rem, 6vw, 6.875rem);
+}
+
 .ss-about-bottom {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(2.5rem, 5vw, 5rem);
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 4.75rem);
   align-items: start;
-}
-
-@media (min-width: 960px) {
-  .ss-about-bottom {
-    grid-template-columns: 1.2fr 0.8fr;
-  }
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
 }
 
 .ss-founder-quote-box {
-  position: relative;
-  background-color: transparent;
-  border: none;
-  border-left: 2px solid var(--color-wine);
-  padding: 0 0 0 clamp(1.5rem, 3vw, 2.5rem);
-  box-shadow: none;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--border-rose);
 }
 
 .founder-quote {
-  font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-  line-height: 1.55;
-  color: var(--text-primary);
-  margin-bottom: 1.75rem;
-  font-style: italic;
-  font-weight: 400;
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--ss-rose);
+  margin-bottom: 1.5rem;
 }
 
-.quote-signature-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-subtle);
-  margin-bottom: 1.75rem;
-}
-
-.founder-name {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.founder-role {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.quote-cta {
-  margin-top: 0.5rem;
-}
-
-/* Editorial Pillars List — Unboxed with delicate hairline rules */
+/* Pillars List */
 .ss-about-pillars {
   display: flex;
   flex-direction: column;
-  gap: 0;
 }
 
 .pillar-item {
-  padding: 1.6rem 0;
-  background-color: transparent;
-  border: none;
-  border-top: 1px solid var(--border-medium);
-  transition: all var(--transition-fast);
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border-rose);
 }
 
 .pillar-item:last-child {
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.pillar-item:hover {
-  background-color: transparent;
-  transform: none;
-  box-shadow: none;
+  border-bottom: 1px solid var(--border-rose);
 }
 
 .pillar-num {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
-  color: var(--color-wine);
-  font-weight: 600;
-  margin-bottom: 0.35rem;
-  letter-spacing: 0.05em;
+  font-size: 1.15rem;
+  color: #FFFFFF;
 }
 
 .pillar-item h4 {
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 0.45rem;
-  letter-spacing: 0.01em;
+  color: #FFFFFF;
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
 }
 
 .pillar-item p {
   font-size: 0.92rem;
-  color: var(--text-secondary);
-  line-height: 1.65;
+  line-height: 1.7;
+  color: rgba(227, 187, 181, 0.85);
+}
+
+@media screen and (max-width: 1025px) {
+  .ss-about-top,
+  .ss-gallery-strip-wrapper,
+  .ss-about-bottom-wrap {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  .ss-about-section {
+    padding-bottom: 5.5rem;
+  }
+}
+
+@media screen and (max-width: 730px) {
+  .ss-about-bottom {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .ss-about-top,
+  .ss-gallery-strip-wrapper,
+  .ss-about-bottom-wrap {
+    padding-left: 1.35rem;
+    padding-right: 1.35rem;
+  }
+
+  .ss-gallery-item {
+    width: 78vw;
+  }
 }

@@ -13,20 +13,21 @@ export default function HomeIntro() {
   }
 
   return (
-    <section className="ss-home-intro-section" aria-label="About Ajanta's Salon">
-      <div className="container">
-        <div className="ss-home-intro-inner">
-          <span className="section-eyebrow reveal">ABOUT AJANTA'S SALON</span>
-          <h2 className="home-intro-heading reveal reveal-delay-1">
-            A welcoming sanctuary on Sharanpur Road, crafting over {experienceYears} years of personalized hair, skin and bridal care in Nashik.
-          </h2>
-          <p className="home-intro-lead reveal reveal-delay-2">
-            Established in {establishmentYear}, Ajanta's Salon for He & She provides dedicated styling and treatment spaces for both women and men. We believe in honest consultations, unhurried appointments, and using authentic salon formulations we trust on ourselves.
+    <section id="home-about" className="ss-home-intro-section" aria-label="About Ajanta's Salon">
+      <div className="ss-inner">
+        <div className="reveal">
+          <span className="ss-about-eyebrow">ABOUT AJANTA'S SALON</span>
+          <p className="ss-about-narrative">
+            <span className="editorial-lead">
+              A welcoming sanctuary on Sharanpur Road, crafting over {experienceYears} years of personalized hair, skin and bridal care in Nashik.{' '}
+            </span>
+            Established in {establishmentYear}, Ajanta's Salon for He &amp; She provides dedicated styling and treatment spaces for both women and men. We believe in honest consultations, unhurried appointments, and using authentic salon formulations we trust on ourselves.
           </p>
-          <div className="home-intro-actions reveal reveal-delay-3">
-            <a href="/about" className="editorial-link" onClick={handleLearnMore}>
-              <span>Discover Our Story & Philosophy</span>
-              <ArrowRight size={14} aria-hidden="true" />
+
+          <div className="home-intro-actions">
+            <a href="/about" className="ss-link" onClick={handleLearnMore}>
+              <span>Discover Our Story &amp; Philosophy</span>
+              <ArrowRight size={12} aria-hidden="true" />
             </a>
           </div>
         </div>

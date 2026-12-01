@@ -1,67 +1,68 @@
 /* =============================================================================
-   AJANTA'S SALON — TRUST STRIP STYLING
-   Linen card row with editorial numbers and sharp lines
+   AJANTA'S SALON — TRUST STRIP (#6A3332 Burgundy Hairline Grid)
    ============================================================================= */
 
 .ss-trust-strip {
-  padding: clamp(3rem, 5vw, 4.5rem) 0;
-  background-color: var(--bg-primary);
-  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--ss-wine);
+  color: var(--ss-rose);
+  padding: clamp(3.5rem, 6vw, 5rem) clamp(1.5rem, 6vw, 6.875rem) 0;
 }
 
 .ss-trust-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
-
-@media (min-width: 600px) {
-  .ss-trust-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .ss-trust-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 2.25rem;
 }
 
 .ss-trust-card {
-  padding: 1.5rem 0.5rem 0 0;
-  background-color: transparent;
-  border: none;
-  border-top: 1px solid var(--border-medium);
-  border-radius: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-rose);
   display: flex;
   flex-direction: column;
-  transition: all var(--transition-fast);
+  transition: border-color 0.25s ease;
 }
 
 .ss-trust-card:hover {
-  background-color: transparent;
-  border-top-color: var(--color-wine);
-  box-shadow: none;
-  transform: none;
+  border-top-color: #FFFFFF;
 }
 
 .trust-idx {
   font-family: var(--font-serif);
-  font-size: 1.1rem;
-  color: var(--color-wine);
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+  color: #FFFFFF;
+  margin-bottom: 0.45rem;
 }
 
 .trust-card-title {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
-  color: var(--text-primary);
-  margin-bottom: 0.45rem;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: #FFFFFF;
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
 }
 
 .trust-card-desc {
-  font-size: 0.86rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
+  font-size: 0.88rem;
+  color: var(--ss-rose);
+  line-height: 1.65;
+}
+
+@media screen and (max-width: 1025px) {
+  .ss-trust-strip {
+    padding: 3.5rem 2.5rem 0;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .ss-trust-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .ss-trust-strip {
+    padding: 3rem 1.35rem 0;
+  }
 }

@@ -1,77 +1,63 @@
 /* =============================================================================
-   AJANTA'S SALON FOR HE & SHE — DESIGN SYSTEM (Inspired by ss.art4web.co)
-   Warm luxury editorial salon aesthetic:
-   - Deep warm wine & chestnut accents (#6a3332, #572437)
-   - Rich atelier forest / deep teal (#1b4d4a)
-   - Muted warm stone & soft linen (#FAF8F5, #F4EFEB, #EADFD7)
-   - Rose gold / warm blush highlights (#D2B7A6, #E3BBB5)
-   - Crisp dark charcoal text (#1F1B1A)
-   - Classic serif display (Cormorant Garamond) + crisp clean sans (Plus Jakarta Sans)
+   AJANTA'S SALON FOR HE & SHE — EDITORIAL SPLIT-SCREEN DESIGN SYSTEM
+   Visual Architecture inspired by Salón Soňa (ss.art4web.co)
    ============================================================================= */
 
 :root {
-  /* Editorial Salon Color Palette */
-  --bg-primary: #FAF8F5;          /* Warm linen parchment */
-  --bg-secondary: #F3ECE6;        /* Soft stone neutral */
-  --bg-subtle: #EBE1D8;           /* Muted border & separator tint */
-  --bg-card: #FFFFFF;             /* Crisp card background */
-  --bg-card-hover: #FDFBF8;       /* Subtle warm hover */
-  
-  /* Brand Contrast Backgrounds */
-  --bg-dark: #181314;             /* Deep espresso black */
-  --bg-dark-card: #231B1C;        /* Rich dark card container */
-  --bg-teal: #1B4D4A;             /* Signature deep atelier teal */
-  --bg-teal-dark: #153E3B;        /* Darker teal for footer / accents */
-  --bg-wine: #6A3332;             /* Deep editorial burgundy / wine */
-  --bg-wine-dark: #572437;        /* Dark wine */
+  /* Core Palette from Reference Design Language */
+  --ss-taupe: #D2B7A6;          /* Base warm taupe / preloader / mobile drawer */
+  --ss-taupe-deep: #C49C92;     /* Muted dusty border & subtle tab separator */
+  --ss-wine: #6A3332;           /* Deep burgundy-chestnut (Hero, About, Dark Ink) */
+  --ss-wine-dark: #542525;      /* Hover burgundy */
+  --ss-plum: #572437;           /* Deep plum (Copyright & Rotating Seal band) */
+  --ss-rose: #E3BBB5;           /* Soft blush rose text on dark wine/plum */
+  --ss-peach: #EDC9BD;          /* Warm peach-blush (Treatments & Subpages) */
+  --ss-dusty: #DAB4A9;          /* Hairline borders on peach surface */
+  --ss-teal: #1B4D4A;           /* Atelier forest teal (Formulations & Accents) */
+  --ss-teal-border: #153931;    /* Deep teal hairline border */
+  --ss-mint: #9FC1BF;           /* Muted mint copy & underline highlight on teal */
+  --ss-ice: #F3F8FB;            /* Icy mist (Bridal & Gift Voucher surface) */
+  --ss-ivory: #FBF0EC;          /* Warm blush-ivory (Contact & Clock section) */
+  --ss-tick: #E1D6D6;           /* Minor clock tick gray */
+  --ss-white: #FFFFFF;
+  --ss-ink: #181314;
 
-  /* Accent Colors */
-  --color-wine: #6A3332;          /* Signature warm wine text / borders */
-  --color-wine-dark: #542525;
-  --color-wine-light: #8E4948;
-  --color-teal: #1B4D4A;          /* Atelier teal */
-  --color-rose: #D2B7A6;          /* Muted blush / nude */
-  --color-rose-light: #E3BBB5;    /* Soft blush accent */
-  --color-rose-subtle: #F6EDE8;   /* Pill badge background */
-  
+  /* Semantic Aliases (preserved for compatibility across components) */
+  --bg-primary: var(--ss-ivory);
+  --bg-secondary: var(--ss-peach);
+  --bg-dark: var(--ss-plum);
+  --bg-teal: var(--ss-teal);
+  --bg-wine: var(--ss-wine);
+  --color-wine: var(--ss-wine);
+  --color-wine-dark: var(--ss-wine-dark);
+  --color-teal: var(--ss-teal);
+  --color-rose: var(--ss-taupe);
+  --color-rose-light: var(--ss-rose);
+  --color-rose-subtle: var(--ss-ivory);
+  --text-primary: var(--ss-wine);
+  --text-secondary: rgba(106, 51, 50, 0.78);
+  --text-muted: rgba(106, 51, 50, 0.52);
+  --text-light: #FFFFFF;
+  --text-light-muted: var(--ss-rose);
+
+  /* Hairlines */
+  --border-subtle: rgba(106, 51, 50, 0.14);
+  --border-medium: rgba(106, 51, 50, 0.3);
+  --border-rose: rgba(227, 187, 181, 0.3);
+  --border-rose-strong: rgba(227, 187, 181, 0.6);
+
   /* Editorial Typography */
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  
-  /* Text Colors */
-  --text-primary: #1F1B1A;        /* Deep charcoal espresso */
-  --text-secondary: #5C5552;      /* Warm taupe gray */
-  --text-muted: #8A817C;          /* Muted neutral */
-  --text-light: #FDFCFA;          /* Crisp light on dark backgrounds */
-  --text-light-muted: #D5CBC5;    /* Subdued light */
-  --text-wine: #6A3332;           /* Editorial wine headlines */
-  
-  /* Structural Borders & Refined Accents (No heavy shadows or artificial card boxes) */
-  --border-subtle: rgba(106, 51, 50, 0.08);
-  --border-medium: rgba(106, 51, 50, 0.16);
-  --border-light: rgba(255, 255, 255, 0.14);
-  
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: 0 12px 32px rgba(27, 19, 20, 0.05);
-  --shadow-hover: none;
-  
-  /* Layout Spacing */
-  --container-max: 1220px;
-  --header-height: 84px;
-  --radius-xs: 0px;
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --radius-full: 9999px;
-  
-  /* Transitions (Natural 300-600ms easing) */
-  --transition-fast: 0.25s cubic-bezier(0.2, 0, 0, 1);
+
+  /* Timing & Easing */
+  --ease-out-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.22s ease-out;
   --transition-normal: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-slow: 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.9s ease-out;
 }
 
-/* Base Reset & Typography */
+/* Base Reset */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -87,53 +73,74 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 30px;
   font-weight: 400;
+  background-color: var(--ss-taupe);
+  color: var(--ss-rose);
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
 }
 
-/* Editorial Heading Typography */
+/* =============================================================================
+   EDITORIAL TYPOGRAPHY HIERARCHY
+   ============================================================================= */
+
 h1, h2, h3, h4, .font-serif {
   font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-  line-height: 1.18;
+  font-weight: 300;
+  margin: 0;
+  padding: 0;
 }
 
 h1 {
-  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  font-size: clamp(3rem, 5vw, 4.5rem); /* 72px on desktop */
+  line-height: 1.11;
+  letter-spacing: 0.01em;
+}
+
+h1 .italic,
+.italic {
+  font-family: var(--font-serif);
+  font-style: italic;
   font-weight: 300;
 }
 
 h2 {
-  font-size: clamp(2rem, 3.8vw, 3.2rem);
-  font-weight: 400;
+  font-size: clamp(2.5rem, 4.15vw, 3.75rem); /* 60px on desktop */
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--ss-wine);
 }
 
 h3 {
-  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
-  font-weight: 500;
+  font-size: clamp(2.1rem, 3.45vw, 3.125rem); /* 50px on desktop */
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--ss-wine);
 }
 
 h4 {
-  font-size: 1.15rem;
-  font-weight: 500;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 p {
-  color: var(--text-secondary);
+  font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.7;
+  line-height: 1.875; /* 30px */
 }
 
-em, .italic {
+/* Reference signature: uppercase serif lead-in sentence directly preceding body text */
+.editorial-lead {
   font-family: var(--font-serif);
-  font-style: italic;
   font-weight: 400;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 a {
@@ -148,31 +155,6 @@ img {
   display: block;
 }
 
-/* Container-filling responsive images */
-img.img-responsive,
-.img-fill {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* Branded image fallback container */
-.image-fallback {
-  width: 100%;
-  height: 100%;
-  min-height: 160px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--bg-secondary);
-  color: var(--text-muted);
-  border: 1px solid var(--border-subtle);
-  padding: 1.5rem;
-  text-align: center;
-}
-
 button, input, select, textarea {
   font-family: inherit;
   font-size: inherit;
@@ -185,258 +167,464 @@ button {
   cursor: pointer;
 }
 
-/* Layout Utilities */
-.site-wrapper {
-  display: flex;
-  flex-direction: column;
+/* =============================================================================
+   GLOBAL 50 / 50 SPLIT-SCREEN SHELL (Desktop >1025px | Stacked <=1025px)
+   ============================================================================= */
+
+.ss-app-shell {
+  position: relative;
   min-height: 100vh;
 }
 
-main {
-  flex: 1 0 auto;
+/* Fixed Full-Viewport Visual Portrait / Studio Stage */
+.ss-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--ss-taupe);
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.container {
+.ss-stage-media {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-width: var(--container-max);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: clamp(1.25rem, 4vw, 2.5rem);
-  padding-right: clamp(1.25rem, 4vw, 2.5rem);
+  height: 100%;
+  transform-origin: 35% 30%;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
 }
 
-.container-wide {
-  max-width: 1400px;
+.ss-stage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  display: block;
 }
 
-.section {
-  padding-top: clamp(4.5rem, 9vw, 7.5rem);
-  padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
+/* Subtle left atmospheric scrim so white nav & logo always retain effortless legibility */
+.ss-stage-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(24, 19, 20, 0.56) 0%,
+    rgba(24, 19, 20, 0.34) 36%,
+    rgba(24, 19, 20, 0.14) 52%,
+    rgba(24, 19, 20, 0.08) 100%
+  );
+}
+
+@media screen and (max-width: 1025px) {
+  .ss-stage {
+    /* On mobile/tablet, portrait peeks cleanly at top of screen behind transparent header */
+    height: 100vh;
+  }
+
+  .ss-stage-img {
+    object-position: 50% 24%;
+  }
+
+  .ss-stage-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 19, 20, 0.48) 0%,
+      rgba(24, 19, 20, 0.12) 45%,
+      rgba(24, 19, 20, 0.28) 100%
+    );
+  }
+}
+
+/* Right Scrolling Content Column (50% Desktop / 100% <=1025px) */
+#page {
   position: relative;
+  z-index: 2;
 }
 
-.section-sm {
-  padding-top: clamp(3rem, 6vw, 4.5rem);
-  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+#page::after {
+  content: '';
+  display: block;
+  clear: both;
 }
 
-.section-alt {
-  background-color: var(--bg-secondary);
+.ss-content {
+  width: 50%;
+  margin-left: 50%;
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
 }
 
-.section-dark {
-  background-color: var(--bg-dark);
-  color: var(--text-light);
+@media screen and (max-width: 1025px) {
+  .ss-content {
+    width: 100%;
+    margin-left: 0;
+  }
 }
 
-.section-teal {
-  background-color: var(--bg-teal);
-  color: var(--text-light);
-}
-
-.section-wine {
-  background-color: var(--bg-wine);
-  color: var(--text-light);
-}
-
-/* Editorial Section Header inspired by ss.art4web.co */
-.section-header {
-  margin-bottom: clamp(2.5rem, 5vw, 4.2rem);
-}
-
-.section-header.text-center {
-  text-align: center;
-  max-width: 780px;
+/* Inner Editorial Column Container (matches .padding-container max-width: 700px) */
+.ss-inner {
+  max-width: 700px;
   margin-left: auto;
   margin-right: auto;
+  width: 100%;
 }
 
-.section-header.text-left {
-  text-align: left;
+.ss-block-pad {
+  padding: clamp(4.5rem, 8vw, 8.75rem) clamp(1.5rem, 6vw, 6.875rem);
 }
 
-.section-eyebrow {
-  display: inline-block;
-  font-size: 0.72rem;
-  letter-spacing: 0.28em;
+@media screen and (max-width: 1025px) {
+  .ss-block-pad {
+    padding: 5.5rem 2.5rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .ss-block-pad {
+    padding: 4.25rem 1.35rem;
+  }
+}
+
+/* =============================================================================
+   PRELOADER OVERLAY (Brief subtle fade-in matching #overlay)
+   ============================================================================= */
+
+.ss-preloader {
+  position: fixed;
+  inset: 0;
+  background-color: var(--ss-taupe);
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.65s;
+}
+
+.ss-preloader.done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ss-preloader-inner {
+  text-align: center;
+  overflow: hidden;
+  padding: 0 1.5rem;
+}
+
+.ss-preloader-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
   text-transform: uppercase;
-  font-weight: 600;
-  color: var(--color-wine);
-  margin-bottom: 0.85rem;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 0.45rem;
 }
 
-.section-dark .section-eyebrow,
-.section-teal .section-eyebrow,
-.section-wine .section-eyebrow {
-  color: var(--color-rose-light);
+.ss-preloader-brand {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #FFFFFF;
 }
 
-.section-title {
-  color: var(--text-primary);
-  margin-bottom: 1.15rem;
+/* =============================================================================
+   EDITORIAL LINKS & BUTTONS (Reference Underline Expansion & Double Borders)
+   ============================================================================= */
+
+/* Reference a.link: thin bottom line expanding into translucent highlight band */
+.ss-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 2.73px;
+  line-height: 44px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+  color: #FFFFFF;
+  cursor: pointer;
 }
 
-.section-dark .section-title,
-.section-teal .section-title,
-.section-wine .section-title {
-  color: var(--text-light);
+.ss-link::before {
+  content: '';
+  height: 1px;
+  background: var(--ss-mint);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  z-index: -1;
+  opacity: 0.5;
+  transition: all 0.2s ease-out;
 }
 
-.section-description {
-  font-size: 1.05rem;
-  color: var(--text-secondary);
-  line-height: 1.7;
+.ss-link:hover::before {
+  opacity: 0.16;
+  height: 20px;
 }
 
-.section-dark .section-description,
-.section-teal .section-description,
-.section-wine .section-description {
-  color: var(--text-light-muted);
+.ss-link.dark {
+  color: var(--ss-teal);
 }
 
-/* Button & Link Styles */
+.ss-link.dark::before {
+  background: var(--ss-teal);
+}
+
+.ss-link.wine {
+  color: var(--ss-wine);
+}
+
+.ss-link.wine::before {
+  background: var(--ss-wine);
+}
+
+.ss-link.rose {
+  color: var(--ss-rose);
+}
+
+.ss-link.rose::before {
+  background: var(--ss-rose);
+}
+
+/* Architectural Solid & Hairline Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  padding: 0.85rem 1.75rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  padding: 0 1.75rem;
+  height: 52px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.73px;
   text-transform: uppercase;
-  border-radius: var(--radius-xs);
-  transition: all var(--transition-fast);
+  border-radius: 0;
+  transition: all 0.25s ease-out;
   cursor: pointer;
   white-space: nowrap;
-  line-height: 1;
 }
 
 .btn-primary {
-  background-color: var(--color-wine);
+  background-color: var(--ss-wine);
   color: #FFFFFF;
-  border: 1px solid var(--color-wine);
+  border: 1px solid var(--ss-wine);
 }
 
 .btn-primary:hover {
-  background-color: var(--color-wine-dark);
-  border-color: var(--color-wine-dark);
-  color: #FFFFFF;
-  transform: translateY(-1px);
+  background-color: var(--ss-wine-dark);
+  border-color: var(--ss-wine-dark);
 }
 
 .btn-secondary {
   background-color: transparent;
-  color: var(--text-primary);
+  color: var(--ss-wine);
   border: 1px solid var(--border-medium);
 }
 
 .btn-secondary:hover {
-  background-color: var(--bg-card);
-  border-color: var(--color-wine);
-  color: var(--color-wine);
+  background-color: rgba(106, 51, 50, 0.06);
+  border-color: var(--ss-wine);
 }
 
 .btn-outline-light {
   background-color: transparent;
-  color: var(--text-light);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .btn-outline-light:hover {
   background-color: #FFFFFF;
-  color: var(--bg-teal);
+  color: var(--ss-wine);
   border-color: #FFFFFF;
 }
 
 .btn-whatsapp {
-  background-color: #25D366;
+  background-color: var(--ss-teal);
   color: #FFFFFF;
-  border: 1px solid #25D366;
+  border: 1px solid var(--ss-teal);
 }
 
 .btn-whatsapp:hover {
-  background-color: #1EBE5D;
-  border-color: #1EBE5D;
-  color: #FFFFFF;
-  transform: translateY(-1px);
+  background-color: #143A38;
+  border-color: #143A38;
 }
 
 .btn-sm {
-  padding: 0.65rem 1.25rem;
-  font-size: 0.75rem;
+  height: 42px;
+  padding: 0 1.25rem;
+  font-size: 10px;
+  letter-spacing: 2.2px;
 }
 
 .btn-lg {
-  padding: 1.1rem 2.25rem;
-  font-size: 0.88rem;
+  height: 58px;
+  padding: 0 2.25rem;
 }
 
-/* Editorial Minimalist Arrow Link */
-.editorial-link {
+/* =============================================================================
+   DOUBLE-RING CIRCULAR SCROLL BUTTON (scroll-mouse & scroll-top)
+   ============================================================================= */
+
+.ss-scroll-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.82rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--color-wine);
-  padding-bottom: 0.25rem;
-  border-bottom: 1px solid var(--border-medium);
-  transition: gap 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.25s ease,
-              border-color 0.25s ease;
-}
-
-.editorial-link svg {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.editorial-link:hover {
-  color: var(--text-primary);
-  border-bottom-color: var(--text-primary);
-  gap: 0.75rem;
-}
-
-.editorial-link:hover svg {
-  transform: translateX(3px);
-}
-
-.section-dark .editorial-link,
-.section-teal .editorial-link {
-  color: var(--color-rose-light);
-  border-bottom-color: rgba(227, 187, 181, 0.4);
-}
-
-.section-dark .editorial-link:hover,
-.section-teal .editorial-link:hover {
+  justify-content: center;
+  cursor: pointer;
   color: #FFFFFF;
-  border-bottom-color: #FFFFFF;
+  transition: transform 0.3s ease-out;
 }
 
-/* Badges & Pills */
-.pill-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  background-color: var(--color-rose-subtle);
-  color: var(--color-wine);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+.ss-scroll-circle::before,
+.ss-scroll-circle::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #FFFFFF;
+  border-radius: 50%;
+  opacity: 0.35;
+  transition: all 0.25s ease-out;
+}
+
+.ss-scroll-circle::before {
+  top: -2px;
+  left: 2px;
+}
+
+.ss-scroll-circle::after {
+  top: 2px;
+  left: -2px;
+}
+
+.ss-scroll-circle:hover::before {
+  top: 0;
+  left: 0;
+  opacity: 1;
+}
+
+.ss-scroll-circle:hover::after {
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+/* Mouse wheel animation inside circular hero button */
+.ss-mouse-glyph {
+  width: 14px;
+  height: 22px;
+  border: 1.5px solid #FFFFFF;
+  border-radius: 8px;
+  position: relative;
+  display: block;
+}
+
+.ss-mouse-glyph::after {
+  content: '';
+  width: 2px;
+  height: 5px;
+  background-color: #FFFFFF;
+  border-radius: 1px;
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  transform: translateX(-50%);
+  animation: mouseWheelDrop 1.6s ease-in-out infinite;
+}
+
+@keyframes mouseWheelDrop {
+  0% { opacity: 0; transform: translate(-50%, 0); }
+  35% { opacity: 1; }
+  80% { opacity: 0; transform: translate(-50%, 7px); }
+  100% { opacity: 0; transform: translate(-50%, 7px); }
+}
+
+/* =============================================================================
+   SUBPAGE EDITORIAL BANNERS & TOP WINDOW ON MOBILE
+   ============================================================================= */
+
+.subpage-mobile-window {
+  display: none;
+}
+
+@media screen and (max-width: 1025px) {
+  .subpage-mobile-window {
+    display: block;
+    height: 320px;
+    background: transparent;
+  }
+}
+
+.subpage-editorial-banner {
+  background-color: var(--ss-peach);
+  color: var(--ss-wine);
+  padding: clamp(5.5rem, 9vw, 8.75rem) clamp(1.5rem, 6vw, 6.875rem) clamp(3.5rem, 6vw, 5rem);
+  text-align: center;
+  border-bottom: 1px solid var(--ss-dusty);
+}
+
+@media screen and (max-width: 1025px) {
+  .subpage-editorial-banner {
+    padding: 4.5rem 2.5rem 3.5rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .subpage-editorial-banner {
+    padding: 3.75rem 1.35rem 3rem;
+  }
+}
+
+.section-eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
   text-transform: uppercase;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--border-subtle);
+  margin-bottom: 1rem;
+  color: rgba(106, 51, 50, 0.62);
 }
 
-/* Restrained, Premium Scroll Reveal Animations (Snappy, gentle upward movement) */
+.subpage-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  color: var(--ss-wine);
+  margin-bottom: 1.5rem;
+}
+
+.subpage-subtitle {
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba(106, 51, 50, 0.8);
+}
+
+/* =============================================================================
+   SCROLL REVEAL & PAGE TRANSITIONS (Matching .anim-wrapper 30px glide)
+   ============================================================================= */
+
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(26px);
+  transition: opacity 0.85s ease-out, transform 0.85s ease-out;
   will-change: opacity, transform;
 }
 
@@ -445,31 +633,18 @@ main {
   transform: translateY(0);
 }
 
-/* Staggered Child Reveal Delays (Snappy, non-blocking) */
-.reveal-delay-1 {
-  transition-delay: 0.08s;
-}
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
 
-.reveal-delay-2 {
-  transition-delay: 0.16s;
-}
-
-.reveal-delay-3 {
-  transition-delay: 0.24s;
-}
-
-.reveal-delay-4 {
-  transition-delay: 0.32s;
-}
-
-/* Smooth Soft Page Transition */
 .page-transition {
-  animation: fadeInPage 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeInPage 0.26s var(--ease-out-editorial) forwards;
 }
 
 @keyframes fadeInPage {
   from {
-    opacity: 0;
+    opacity: 0.45;
     transform: translateY(6px);
   }
   to {
@@ -478,7 +653,39 @@ main {
   }
 }
 
-/* Accessibility: Respect Reduced Motion Preference */
+/* Rotating emblem keyframes */
+@keyframes sinceSpin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Utility Helpers */
+.text-center { text-align: center; }
+
+img.img-responsive,
+.img-fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.image-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(106, 51, 50, 0.06);
+  color: var(--ss-wine);
+  border: 1px solid var(--border-subtle);
+  padding: 1.5rem;
+  text-align: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -493,32 +700,4 @@ main {
   .page-transition {
     animation: none !important;
   }
-}
-
-/* Editorial Subpage Banners */
-.subpage-editorial-banner {
-  padding-top: clamp(4rem, 7vw, 6rem);
-  padding-bottom: clamp(3rem, 5vw, 4.5rem);
-  background-color: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-subtle);
-  text-align: center;
-}
-
-.subpage-title {
-  color: var(--color-wine);
-  margin-bottom: 0.85rem;
-}
-
-.subpage-title .italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--text-primary);
-}
-
-.subpage-subtitle {
-  max-width: 650px;
-  margin: 0 auto;
-  font-size: 1.05rem;
-  color: var(--text-secondary);
 }

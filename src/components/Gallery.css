@@ -1,116 +1,91 @@
 /* =============================================================================
-   AJANTA'S SALON — GALLERY STYLING (Inspired by ss.art4web.co)
-   Editorial image grid, subtle borders, refined typography, and sleek lightbox
+   AJANTA'S SALON — GALLERY PORTFOLIO (#6A3332 Burgundy Editorial Grid)
    ============================================================================= */
 
 .ss-gallery-section {
-  padding-top: clamp(4.5rem, 8vw, 7.5rem);
-  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
-  background-color: var(--bg-primary);
+  background-color: var(--ss-wine);
+  color: var(--ss-rose);
+  padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1.5rem, 6vw, 6.875rem) clamp(4.5rem, 8vw, 7.5rem);
 }
 
 .ss-gallery-header {
-  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+  margin-bottom: 2.5rem;
+}
+
+.gallery-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+  margin-bottom: 0.75rem;
 }
 
 .ss-gallery-title {
-  color: var(--color-wine);
+  color: #FFFFFF;
   margin-bottom: 0.85rem;
 }
 
-.ss-gallery-title .italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--text-primary);
-}
-
 .ss-gallery-subtitle {
-  max-width: 620px;
-  margin: 0 auto clamp(2rem, 3.5vw, 2.75rem);
-  font-size: 1.05rem;
-  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto;
+  color: var(--ss-rose);
 }
 
-/* Category Filters Bar */
+/* Filter Tabs */
 .ss-gallery-filters-bar {
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
 }
 
-/* Category Filters — Clean editorial underlined tabs */
 .ss-gallery-filters {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: flex;
   flex-wrap: wrap;
-  gap: clamp(1rem, 2.5vw, 2.5rem);
-  padding: 0 0 0.5rem 0;
-  background-color: transparent;
-  border: none;
-  border-bottom: 1px solid var(--border-medium);
-  border-radius: 0;
+  justify-content: center;
+  gap: 0.35rem 1.35rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-rose);
 }
 
 .ss-filter-btn {
-  padding: 0.5rem 0.25rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
+  padding: 0.45rem 0.15rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background: transparent;
-  border: none;
+  color: rgba(227, 187, 181, 0.65);
   border-bottom: 2px solid transparent;
-  border-radius: 0;
-  cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color 0.22s ease, border-color 0.22s ease;
 }
 
 .ss-filter-btn:hover {
-  color: var(--color-wine);
+  color: #FFFFFF;
 }
 
 .ss-filter-btn.active {
-  background-color: transparent;
-  color: var(--color-wine);
-  font-weight: 600;
-  border-bottom-color: var(--color-wine);
+  color: #FFFFFF;
+  border-bottom-color: #FFFFFF;
 }
 
-/* Editorial Grid — Clean photography without artificial card borders or shadows */
+/* 2-Column Portfolio Grid */
 .ss-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.25rem, 2.5vw, 2.25rem);
-  align-items: start;
 }
 
 .ss-gallery-card {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--bg-secondary);
-  border: none;
-  border-radius: 0;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  transition: none;
 }
 
-.ss-gallery-card:hover {
-  border: none;
-  box-shadow: none;
-  transform: none;
-}
-
-.ss-gallery-card .ss-card-media,
-.ss-gallery-card.aspect-portrait .ss-card-media,
-.ss-gallery-card.aspect-landscape .ss-card-media,
-.ss-gallery-card.aspect-square .ss-card-media {
+.ss-card-media {
   width: 100%;
   aspect-ratio: 3 / 4;
   position: relative;
   overflow: hidden;
+  background-color: rgba(24, 19, 20, 0.3);
 }
 
 .ss-card-img {
@@ -119,50 +94,23 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  display: block;
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.4s ease;
-  filter: saturate(0.96) contrast(1.02);
+  transition: transform 0.75s ease-out;
 }
 
 .ss-gallery-card:hover .ss-card-img {
-  transform: scale(1.035);
+  transform: scale(1.05);
 }
 
-/* Responsive columns */
-@media (max-width: 767px) {
-  .ss-gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
-  }
-}
-
-@media (max-width: 420px) {
-  .ss-gallery-grid {
-    gap: 0.65rem;
-  }
-}
-
-/* Card Hover Overlay */
 .ss-card-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    to top,
-    rgba(24, 19, 20, 0.9) 0%,
-    rgba(24, 19, 20, 0.3) 60%,
-    transparent 100%
-  );
+  inset: 0;
+  background: linear-gradient(to top, rgba(24, 19, 20, 0.45), transparent 55%);
   opacity: 0;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.25rem;
-  transition: opacity 0.35s ease;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0.9rem;
+  transition: opacity 0.28s ease;
 }
 
 .ss-gallery-card:hover .ss-card-overlay,
@@ -171,95 +119,83 @@
 }
 
 .overlay-badge {
-  align-self: flex-end;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.75rem;
-  background-color: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  background-color: rgba(24, 19, 20, 0.72);
   color: #FFFFFF;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-size: 9px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  font-weight: 600;
-  border-radius: var(--radius-xs);
+  font-weight: 700;
 }
 
-.overlay-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
+.ss-card-caption {
+  padding-top: 0.85rem;
 }
 
 .overlay-cat {
-  font-size: 0.68rem;
-  letter-spacing: 0.2em;
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
-  color: var(--color-rose-light);
-  font-weight: 500;
+  color: rgba(227, 187, 181, 0.72);
+  margin-bottom: 0.15rem;
 }
 
 .overlay-title {
   font-family: var(--font-serif);
   font-size: 1.15rem;
-  color: #FFFFFF;
   font-weight: 400;
-  line-height: 1.3;
+  color: #FFFFFF;
+  line-height: 1.35;
 }
 
-/* Instagram Footer Strip */
+/* Instagram Strip */
 .ss-gallery-footer-strip {
   margin-top: clamp(3rem, 5vw, 4.5rem);
-  padding: 1.75rem 2.25rem;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-xs);
+  padding: 1.75rem;
+  border: 1px solid var(--border-rose);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1rem;
   text-align: center;
-}
-
-@media (min-width: 768px) {
-  .ss-gallery-footer-strip {
-    flex-direction: row;
-    text-align: left;
-  }
 }
 
 .insta-lead {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text-primary);
+  gap: 0.65rem;
+  font-size: 0.94rem;
+  color: #FFFFFF;
 }
 
-/* Lightbox Modal */
+/* Lightbox Modal (Fullscreen over split layout) */
 .ss-lightbox-modal {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  z-index: 2000;
-  background-color: rgba(18, 14, 15, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  inset: 0;
+  z-index: 2600;
+  background-color: rgba(24, 19, 20, 0.95);
+  backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  animation: fadeIn 0.25s ease-out;
+  animation: fadeInLightbox 0.25s ease-out;
+}
+
+@keyframes fadeInLightbox {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .lightbox-content {
   position: relative;
-  max-width: 900px;
+  max-width: 880px;
   width: 100%;
   max-height: 92vh;
   display: flex;
@@ -271,12 +207,9 @@
   position: absolute;
   top: -2.75rem;
   right: 0;
-  background: transparent;
   color: #FFFFFF;
-  border: none;
-  cursor: pointer;
   padding: 0.5rem;
-  transition: transform var(--transition-fast);
+  transition: transform 0.22s ease;
 }
 
 .lightbox-close-btn:hover {
@@ -287,36 +220,25 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(255, 255, 255, 0.1);
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   width: 44px;
   height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  transition: background-color var(--transition-fast);
+  transition: background-color 0.2s ease;
   z-index: 10;
 }
 
 .lightbox-nav-btn:hover {
-  background-color: var(--color-wine);
+  background-color: var(--ss-wine);
 }
 
-.lightbox-nav-btn.prev {
-  left: -1rem;
-}
-
-.lightbox-nav-btn.next {
-  right: -1rem;
-}
-
-@media (min-width: 960px) {
-  .lightbox-nav-btn.prev { left: -3.5rem; }
-  .lightbox-nav-btn.next { right: -3.5rem; }
-}
+.lightbox-nav-btn.prev { left: 0.5rem; }
+.lightbox-nav-btn.next { right: 0.5rem; }
 
 .lightbox-figure {
   width: 100%;
@@ -327,43 +249,54 @@
 
 .lightbox-img {
   max-width: 100%;
-  max-height: 72vh;
+  max-height: 74vh;
   object-fit: contain;
-  border-radius: var(--radius-xs);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
 .lightbox-caption {
-  width: 100%;
-  margin-top: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  margin-top: 1.15rem;
   text-align: center;
   color: #FFFFFF;
-  gap: 0.25rem;
 }
 
 .lightbox-category {
-  font-size: 0.7rem;
-  letter-spacing: 0.22em;
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: var(--color-rose-light);
-  font-weight: 500;
+  color: var(--ss-rose);
+  margin-bottom: 0.25rem;
 }
 
 .lightbox-title {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 400;
+  font-size: 1.45rem;
+  color: #FFFFFF;
+  text-transform: none;
+  margin-bottom: 0.2rem;
 }
 
 .lightbox-counter {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@media screen and (max-width: 1025px) {
+  .ss-gallery-section {
+    padding: 3.5rem 2.5rem 5.5rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .ss-gallery-section {
+    padding: 3rem 1.35rem 4.25rem;
+  }
+
+  .ss-gallery-grid {
+    gap: 0.9rem;
+  }
+
+  .overlay-title {
+    font-size: 1rem;
+  }
 }

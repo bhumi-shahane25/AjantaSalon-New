@@ -1,19 +1,22 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
 import ImageWithFallback from './ImageWithFallback'
 import './SalonPhotoReel.css'
 
 export default function SalonPhotoReel() {
+  const { experienceYears } = salonData.brand
   const { navigate } = useNavigation()
   const scrollContainerRef = useRef(null)
+  const [isDragging, setIsDragging] = useState(false)
+  const dragState = useRef({ startX: 0, scrollLeft: 0 })
 
-  // Authentic salon interior photographs from Ajanta's Salon on Sharanpur Road
   const reelImages = [
     {
       src: '/images/salon/16.webp',
       alt: "Ajanta's Salon styling mirror stations and interior in Nashik",
-      caption: 'Mirror Stations & Styling Chairs',
+      caption: 'Mirror Stations & Wash Lounge',
     },
     {
       src: '/images/salon/18.webp',
@@ -28,7 +31,7 @@ export default function SalonPhotoReel() {
     {
       src: '/images/salon/19.webp',
       alt: "Ajanta's Salon hair wash and spa stations",
-      caption: 'Hair Wash & Spa Area',
+      caption: 'Styling Mirrors & Chairs',
     },
     {
       src: '/images/salon/17.webp',
@@ -44,7 +47,7 @@ export default function SalonPhotoReel() {
 
   const handleScroll = (direction) => {
     if (scrollContainerRef.current) {
-      const scrollAmount = scrollContainerRef.current.offsetWidth * 0.75
+      const scrollAmount = scrollContainerRef.current.offsetWidth * 0.72
       scrollContainerRef.current.scrollBy({
         left: direction === 'next' ? scrollAmount : -scrollAmount,
         behavior: 'smooth',
@@ -52,50 +55,63 @@ export default function SalonPhotoReel() {
     }
   }
 
+  const handleMouseDown = (e) => {
+    if (!scrollContainerRef.current) return
+    setIsDragging(true)
+    dragState.current = {
+      startX: e.pageX - scrollContainerRef.current.offsetLeft,
+      scrollLeft: scrollContainerRef.current.scrollLeft,
+    }
+  }
+
+  const handleMouseMove = (e) => {
+    if (!isDragging || !scrollContainerRef.current) return
+    e.preventDefault()
+    const x = e.pageX - scrollContainerRef.current.offsetLeft
+    const walk = (x - dragState.current.startX) * 1.25
+    scrollContainerRef.current.scrollLeft = dragState.current.scrollLeft - walk
+  }
+
+  const stopDragging = () => setIsDragging(false)
+
   const handleViewGallery = (e) => {
     e.preventDefault()
     navigate('/gallery')
   }
 
   return (
-    <section className="ss-photo-reel-section" aria-label="Salon Interior Photography">
-      <div className="container">
-        {/* Section Header with Left Heading and Right Arrow Navigation */}
-        <div className="photo-reel-header reveal">
-          <div className="photo-reel-title-wrap">
-            <span className="section-eyebrow">SALON ATMOSPHERE</span>
-            <h2 className="photo-reel-title">Inside Ajanta's Salon</h2>
-            <p className="photo-reel-subtitle">
-              Authentic photographs of our styling stations, wash lounges, and treatment suites on Sharanpur Road.
-            </p>
-          </div>
-
-          <div className="photo-reel-controls">
-            <button
-              type="button"
-              className="reel-arrow-btn"
-              onClick={() => handleScroll('prev')}
-              aria-label="Scroll previous photos"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              className="reel-arrow-btn"
-              onClick={() => handleScroll('next')}
-              aria-label="Scroll next photos"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
+    <section className="ss-photo-reel-section" aria-label="Salon Interior Photography & Heritage">
+      {/* 1. Draggable Horizontal Gallery Strip (Reference .about .gallery) */}
+      <div className="ss-inner reel-controls-bar reveal">
+        <span className="reel-bar-label">INSIDE AJANTA'S SALON &bull; SHARANPUR ROAD</span>
+        <div className="photo-reel-controls">
+          <button
+            type="button"
+            className="reel-arrow-btn"
+            onClick={() => handleScroll('prev')}
+            aria-label="Scroll previous photos"
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <button
+            type="button"
+            className="reel-arrow-btn"
+            onClick={() => handleScroll('next')}
+            aria-label="Scroll next photos"
+          >
+            <ChevronRight size={16} />
+          </button>
         </div>
       </div>
 
-      {/* Horizontal Editorial Image Reel Track */}
       <div
         ref={scrollContainerRef}
-        className="ss-photo-reel-container reveal reveal-delay-1"
+        className={`ss-photo-reel-container reveal reveal-delay-1 ${isDragging ? 'down' : ''}`}
         aria-label="Horizontal salon gallery reel"
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={stopDragging}
+        onMouseLeave={stopDragging}
       >
         <div className="ss-photo-reel-track">
           {reelImages.map((img, idx) => (
@@ -117,13 +133,53 @@ export default function SalonPhotoReel() {
         </div>
       </div>
 
-      {/* Footer Link to Full Gallery */}
-      <div className="container">
-        <div className="photo-reel-footer reveal reveal-delay-2">
-          <a href="/gallery" className="editorial-link" onClick={handleViewGallery}>
-            <span>View Full Portfolio & Client Transformations</span>
-            <ArrowRight size={14} aria-hidden="true" />
-          </a>
+      {/* 2. Bottom Split Quote + Circular Framed Card (Exact Reference .about .bottom-section) */}
+      <div className="ss-inner ss-about-bottom-split reveal reveal-delay-2">
+        <div className="ss-quote-col">
+          <div className="ss-quote-inner">
+            <p>
+              “Every client deserves honest advice, attentive time, and care that actually suits their hair texture and skin tone. We only use professional products we trust on ourselves.”
+            </p>
+            {/* Minimalist Editorial Signature Flourish */}
+            <svg
+              className="ss-signature-svg"
+              viewBox="0 0 120 48"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 34C18 16 32 8 34 22C36 34 20 38 18 28C16 18 38 14 52 24C60 30 68 14 78 20C86 25 94 22 108 16"
+                stroke="#FFFFFF"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+
+            <div className="reel-gallery-link-wrap">
+              <a href="/gallery" className="ss-link" onClick={handleViewGallery}>
+                <span>View Full Portfolio &amp; Transformations</span>
+                <ArrowRight size={12} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="ss-founder-col">
+          <div className="ss-founder-card">
+            <div className="ss-founder-avatar">
+              <ImageWithFallback
+                src="/images/salon/about-client-hair.jpg"
+                alt="Client hair styling and colour at Ajanta's Salon"
+                objectPosition="center top"
+                priority={true}
+              />
+            </div>
+            <div className="ss-founder-meta">
+              <span className="founder-card-name">AJANTA'S SALON</span>
+              <span className="founder-card-role">{experienceYears}+ YEARS IN NASHIK</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

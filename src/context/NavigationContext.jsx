@@ -66,11 +66,11 @@ export function NavigationProvider({ children }) {
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' })
         } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' })
+          window.scrollTo({ top: 0, behavior: 'auto' })
         }
       }, 80)
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      window.scrollTo({ top: 0, behavior: 'auto' })
     }
   }
 

@@ -1,11 +1,11 @@
-import { MessageCircle, Sparkles, Check, ArrowRight } from 'lucide-react'
+import { MessageCircle, ArrowRight } from 'lucide-react'
 import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
 import ImageWithFallback from './ImageWithFallback'
 import './SignatureSection.css'
 
 export default function SignatureSection() {
-  const { title, subtitle, description, highlights, imageAlt, enquiryMessage } = salonData.signature
+  const { title, subtitle, description, highlights, image, imageAlt, enquiryMessage } = salonData.signature
   const { whatsappNumber } = salonData.contact
   const { navigate } = useNavigation()
 
@@ -20,15 +20,15 @@ export default function SignatureSection() {
 
   return (
     <section className="ss-signature-section" aria-label="Bridal Artistry & Occasions">
-      <div className="container">
+      <div className="ss-inner">
         <div className="ss-signature-grid">
-          {/* Visual Presentation */}
           <div className="ss-signature-media-wrap reveal">
             <div className="media-frame">
               <ImageWithFallback
-                src="/images/salon/IMG_5026_salon.jpg"
+                src={image || '/images/salon/IMG_5026_salon.jpg'}
                 alt={imageAlt || "Traditional wedding styling by Ajanta's Salon Nashik"}
                 className="signature-photo"
+                objectPosition="center top"
               />
             </div>
             <div className="media-caption-tag">
@@ -36,40 +36,35 @@ export default function SignatureSection() {
             </div>
           </div>
 
-          {/* Narrative Content */}
           <div className="ss-signature-content reveal reveal-delay-1">
-            <span className="section-eyebrow">BRIDAL & OCCASIONS</span>
-            <h2 className="signature-heading">
-              Bridal Styling & Special Occasions
-            </h2>
-            <p className="signature-lead">Personalized wedding makeup, pre-bridal skin prep, and occasion hair styling in Nashik.</p>
-            <p className="signature-desc">{description}</p>
+            <span className="signature-eyebrow">SIGNATURE SHOWCASE</span>
+            <h2 className="signature-heading">{title}</h2>
+            <p className="signature-desc">
+              <span className="editorial-lead">{subtitle} </span>
+              {description}
+            </p>
 
-            {/* Highlights List */}
             <ul className="signature-highlights-list">
               {highlights.map((item, idx) => (
-                <li key={idx}>
-                  <span className="highlight-dash" aria-hidden="true">—</span>
-                  <span>{item}</span>
-                </li>
+                <li key={idx}>{item}</li>
               ))}
             </ul>
 
-            {/* Actions */}
             <div className="signature-actions">
               <button
                 type="button"
                 className="btn btn-primary"
                 onClick={handleBookBridal}
               >
-                Book Bridal Consultation
+                <span>Book Bridal Consultation</span>
+                <ArrowRight size={13} aria-hidden="true" />
               </button>
               <button
                 type="button"
                 className="btn btn-whatsapp"
                 onClick={handleBridalWhatsApp}
               >
-                <MessageCircle size={15} />
+                <MessageCircle size={14} aria-hidden="true" />
                 <span>WhatsApp Inquiry</span>
               </button>
             </div>

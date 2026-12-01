@@ -1,19 +1,18 @@
-import { salonData } from '../data/salonData'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import AppointmentForm from '../components/AppointmentForm'
 import LocationSection from '../components/LocationSection'
 
 export default function ContactPage() {
-  const { name } = salonData.brand
-
   useScrollReveal()
 
   return (
     <div className="contact-page-root page-transition">
-      {/* Subpage Editorial Banner */}
+      <div className="subpage-mobile-window" aria-hidden="true" />
+
+      {/* Subpage Editorial Banner (#EDC9BD Peach) */}
       <section className="subpage-editorial-banner">
-        <div className="container">
-          <span className="section-eyebrow">RESERVATIONS & VISITS</span>
+        <div className="ss-inner">
+          <span className="section-eyebrow">RESERVATIONS &amp; VISITS</span>
           <h1 className="subpage-title">
             Visit Us or Book an Appointment
           </h1>
@@ -23,10 +22,10 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Appointment Form */}
+      {/* Appointment Form (#FBF0EC Warm Ivory) */}
       <AppointmentForm />
 
-      {/* Studio Location & Map */}
+      {/* Studio Location & Map (#EDC9BD Peach) */}
       <LocationSection />
     </div>
   )

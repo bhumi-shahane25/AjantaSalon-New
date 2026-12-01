@@ -11,7 +11,7 @@ export default function FloatingActions() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolledPastHero(window.scrollY > 400)
+      setScrolledPastHero(window.scrollY > 420)
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
@@ -28,7 +28,6 @@ export default function FloatingActions() {
 
   return (
     <>
-      {/* Floating WhatsApp Action Button (Discreet, refined) */}
       <aside className="ss-floating-wa" aria-label="WhatsApp quick chat">
         <button
           type="button"
@@ -36,15 +35,14 @@ export default function FloatingActions() {
           onClick={handleWhatsApp}
           aria-label="Chat on WhatsApp"
         >
-          <MessageCircle size={22} />
-          <span className="wa-tooltip">Chat with Ajanta's</span>
+          <MessageCircle size={21} />
+          <span className="wa-tooltip">WhatsApp Ajanta's</span>
         </button>
       </aside>
 
-      {/* Sticky Mobile Bottom Booking Bar (Shows on mobile when scrolled) */}
       <div className={`ss-mobile-sticky-bar ${scrolledPastHero ? 'visible' : ''}`}>
         <a href={`tel:${primaryPhoneTel}`} className="mobile-bar-call" aria-label="Call salon">
-          <Phone size={16} />
+          <Phone size={15} />
           <span>Call</span>
         </a>
         <button
@@ -53,7 +51,7 @@ export default function FloatingActions() {
           onClick={handleBookClick}
           aria-label="Book appointment"
         >
-          <Calendar size={16} />
+          <Calendar size={15} />
           <span>Book Appointment</span>
         </button>
         <button
@@ -62,7 +60,7 @@ export default function FloatingActions() {
           onClick={handleWhatsApp}
           aria-label="WhatsApp enquiry"
         >
-          <MessageCircle size={16} />
+          <MessageCircle size={15} />
           <span>WhatsApp</span>
         </button>
       </div>

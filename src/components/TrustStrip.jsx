@@ -1,4 +1,3 @@
-import { Clock, Users, ShieldCheck, Award } from 'lucide-react'
 import { salonData } from '../data/salonData'
 import './TrustStrip.css'
 
@@ -7,7 +6,7 @@ export default function TrustStrip() {
 
   return (
     <section className="ss-trust-strip" aria-label="Salon Heritage and Standards">
-      <div className="container">
+      <div className="ss-inner">
         <div className="ss-trust-grid reveal">
           {trustHighlights.map((item, idx) => (
             <div key={idx} className={`ss-trust-card reveal-delay-${idx + 1}`}>

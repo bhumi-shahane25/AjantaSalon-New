@@ -1,97 +1,142 @@
+import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
-import ImageWithFallback from './ImageWithFallback'
 import './FeaturedServices.css'
 
 export default function FeaturedServices() {
   const { services } = salonData
   const { navigate } = useNavigation()
+  const [activeTab, setActiveTab] = useState('salon')
 
-  // Display only 3 main service categories with single-line descriptions
-  const featured = services.slice(0, 3).map((svc) => {
-    let shortDesc = svc.summary
-    if (svc.id === 'haircuts-styling') {
-      shortDesc = 'Precision haircuts, beard grooming and blow-dry styling for he & she.'
-    } else if (svc.id === 'hair-treatments-colour') {
-      shortDesc = 'Keratin smoothing, dimensional balayage highlights and restorative hair spas.'
-    } else if (svc.id === 'skin-facial-care') {
-      shortDesc = 'Rejuvenating herbal facials, deep pore cleanups and gentle skin therapy.'
-    }
-    return { ...svc, shortDesc }
-  })
+  // Tab 1: Hair, Skin & Grooming services; Tab 2: Bridal, Nails & Signature offerings
+  const salonTabItems = [
+    ...services.slice(0, 3).map((s) => ({
+      title: s.title,
+      tag: s.tag,
+      path: '/services',
+      serviceTitle: s.title,
+    })),
+    {
+      title: services[5]?.title || 'Manicure, Pedicure & Spa',
+      tag: services[5]?.tag || 'Wellness',
+      path: '/services',
+      serviceTitle: services[5]?.title,
+    },
+    {
+      title: "Men's Precision Haircuts & Beard Grooming",
+      tag: 'He',
+      path: '/services',
+      serviceTitle: 'Haircuts & Styling',
+    },
+    {
+      title: 'Keratin Smoothing, Balayage & Hair Spa',
+      tag: 'Hair Chemistry',
+      path: '/services',
+      serviceTitle: 'Hair Treatments & Colour',
+    },
+  ]
 
-  const handleSelectService = (service) => {
-    navigate('/services')
-  }
+  const bridalTabItems = [
+    {
+      title: services[3]?.title || 'Makeup & Bridal Artistry',
+      tag: services[3]?.tag || 'Celebrations',
+      path: '/services',
+      serviceTitle: services[3]?.title,
+    },
+    {
+      title: services[4]?.title || 'Nails & Extensions',
+      tag: services[4]?.tag || 'Nail Lounge',
+      path: '/services',
+      serviceTitle: services[4]?.title,
+    },
+    {
+      title: salonData.signature.title,
+      tag: 'Signature',
+      path: '/services',
+      serviceTitle: 'Bridal & Engagement Makeup',
+    },
+  ]
 
-  const handleViewAll = (e) => {
+  const displayedItems = activeTab === 'salon' ? salonTabItems : bridalTabItems
+
+  const handleRowClick = (e, item) => {
     e.preventDefault()
-    navigate('/services')
+    navigate(item.path, { service: item.serviceTitle })
   }
 
   return (
-    <section className="ss-featured-services-section" aria-label="Featured Salon Services">
-      <div className="container">
-        {/* Section Header */}
-        <div className="featured-services-header text-center reveal">
-          <span className="section-eyebrow">WHAT WE OFFER</span>
-          <h2 className="featured-services-title">Featured Services</h2>
-          <p className="featured-services-subtitle">
-            Attentive hair, beauty, and grooming rituals tailored for both women and men.
-          </p>
-        </div>
+    <>
+      <section id="osetrenia" className="ss-treatments-home" aria-label="Salon Services">
+        <div className="ss-inner">
+          <div className="treatments-head text-center reveal">
+            <h2 className="treatments-h2">Salon Services</h2>
+            <p className="treatments-sub">
+              Attentive hair, beauty, and grooming rituals tailored for both women and men.
+            </p>
+          </div>
 
-        {/* 3 Main Categories with Authentic Photography & Staggered Reveal */}
-        <div className="featured-services-grid">
-          {featured.map((svc, idx) => (
-            <div
-              key={svc.id}
-              className={`featured-service-item reveal reveal-delay-${idx + 1}`}
-              onClick={() => handleSelectService(svc)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') handleSelectService(svc)
+          {/* Salón Soňa 2-Tab Box (50% | 50%) */}
+          <div className="ss-tab-menu-box reveal reveal-delay-1" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'salon'}
+              className={`ss-tab-trigger ${activeTab === 'salon' ? 'active' : ''}`}
+              onClick={() => setActiveTab('salon')}
+            >
+              Hair, Skin &amp; Spa
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'bridal'}
+              className={`ss-tab-trigger ${activeTab === 'bridal' ? 'active' : ''}`}
+              onClick={() => setActiveTab('bridal')}
+            >
+              Bridal &amp; Nails
+            </button>
+          </div>
+
+          {/* 2-Column Hairline Link Grid (Reference a.link.treatment.arrow) */}
+          <div className="ss-treatments-columns reveal reveal-delay-2">
+            {displayedItems.map((item, idx) => (
+              <a
+                key={idx}
+                href={item.path}
+                className="ss-treatment-link"
+                onClick={(e) => handleRowClick(e, item)}
+              >
+                <span className="ss-treatment-link-text">{item.title}</span>
+                <span className="ss-treatment-link-arrow" aria-hidden="true">
+                  <ArrowRight size={15} />
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <div className="treatments-footer-cta text-center reveal reveal-delay-3">
+            <a
+              href="/services"
+              className="ss-link wine"
+              onClick={(e) => {
+                e.preventDefault()
+                navigate('/services')
               }}
             >
-              <div className="featured-service-img-box">
-                <ImageWithFallback
-                  src={svc.image}
-                  alt={svc.imageAlt || svc.title}
-                  className="featured-service-img"
-                  priority={idx < 3}
-                />
-              </div>
-
-              <div className="featured-service-content">
-                <div className="featured-service-top">
-                  <span className="featured-service-num">0{idx + 1}</span>
-                  <span className="featured-service-tag">{svc.tag}</span>
-                </div>
-                <h3 className="featured-service-name">{svc.title}</h3>
-                <p className="featured-service-desc">{svc.shortDesc}</p>
-                <div className="featured-service-link">
-                  <span>Explore Service</span>
-                  <ArrowRight size={13} aria-hidden="true" />
-                </div>
-              </div>
-            </div>
-          ))}
+              <span>Explore Complete Services Menu</span>
+              <ArrowRight size={12} aria-hidden="true" />
+            </a>
+          </div>
         </div>
+      </section>
 
-        {/* Explore All Services Link */}
-        <div className="featured-services-footer text-center reveal reveal-delay-2">
-          <a
-            href="/services"
-            className="btn btn-secondary featured-all-btn"
-            onClick={handleViewAll}
-          >
-            <span>Explore All Services</span>
-            <ArrowRight size={14} aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-    </section>
+      {/* Reference 150px Parallax Visual Divider Band */}
+      <div
+        className="ss-parallax-divider"
+        role="img"
+        aria-label="Ajanta's Salon spa manicure & relaxation therapy"
+      />
+    </>
   )
 }

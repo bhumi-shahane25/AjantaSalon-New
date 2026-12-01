@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, MessageCircle, Check, Phone } from 'lucide-react'
+import { ArrowRight, MessageCircle } from 'lucide-react'
 import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
 import ImageWithFallback from './ImageWithFallback'
@@ -7,17 +7,16 @@ import './Services.css'
 
 export default function Services() {
   const { services } = salonData
-  const { whatsappNumber, primaryPhoneDisplay } = salonData.contact
+  const { whatsappNumber } = salonData.contact
   const { navigate } = useNavigation()
 
-  // Tabs inspired by ss.art4web.co (Hair Treatments & Salon, Skin Care & Wellness, Nails & Bridal)
   const [activeTab, setActiveTab] = useState('all')
 
   const tabFilters = [
     { id: 'all', label: 'All Services' },
     { id: 'hair', label: 'Hair & Colour' },
     { id: 'skin', label: 'Skin & Grooming' },
-    { id: 'bridal', label: 'Bridal & Makeup' },
+    { id: 'bridal', label: 'Bridal & Nails' },
   ]
 
   const getFilteredServices = () => {
@@ -48,26 +47,17 @@ export default function Services() {
 
   return (
     <section id="services" className="ss-treatments-section" aria-label="Salon Treatments and Services">
-      <div className="container">
-        {/* Section Header */}
-        <div className="ss-treatments-header text-center reveal">
-          <span className="section-eyebrow">WHAT WE OFFER</span>
-          <h2 className="ss-treatments-title">
-            Salon Services
-          </h2>
-          <p className="ss-treatments-subtitle">
-            Attentive hair, beauty and skin care for women and men. Consultations are always personalized to your hair texture and skin tone.
-          </p>
-
-          {/* Minimalist Tab Navigation (Exact style of ss.art4web.co .tab-js-menu) */}
-          <div className="ss-tab-menu" role="tablist">
+      <div className="ss-inner">
+        {/* Filter Tabs (Reference .tab-js-menu rectangular hairline grid) */}
+        <div className="ss-treatments-filter-wrap reveal">
+          <div className="ss-services-tab-grid" role="tablist">
             {tabFilters.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 role="tab"
                 aria-selected={activeTab === tab.id}
-                className={`ss-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
+                className={`ss-services-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
                 onClick={() => setActiveTab(tab.id)}
               >
                 {tab.label}
@@ -76,66 +66,61 @@ export default function Services() {
           </div>
         </div>
 
-        {/* Treatments List (Inspired by ss.art4web.co treatment rows with hover preview and details) */}
-        <div className="ss-treatments-list reveal reveal-delay-1">
+        {/* Reference .content-box.treatment alternating editorial blocks */}
+        <div className="ss-treatments-detail-list">
           {filteredServices.map((service, idx) => (
-            <article key={service.id} className="ss-treatment-row">
-              <div className="treatment-main-info">
-                <span className="treatment-number">0{idx + 1}</span>
-                <div className="treatment-title-block">
-                  <span className="treatment-tag">{service.tag}</span>
-                  <h3 className="treatment-name">{service.title}</h3>
-                  <p className="treatment-desc">{service.summary}</p>
-                </div>
+            <article key={service.id} className="ss-treatment-block reveal">
+              <div className="treatment-block-head">
+                <span className="treatment-block-tag">0{idx + 1} &bull; {service.tag}</span>
+                <h2 className="treatment-block-title">{service.title}</h2>
+                <p className="treatment-block-summary">
+                  <span className="editorial-lead">{service.tag}. </span>
+                  {service.summary}
+                </p>
               </div>
 
-              {/* Service Feature Tags */}
-              <div className="treatment-items-wrap">
-                <ul className="treatment-item-tags">
-                  {service.items.slice(0, 4).map((item, i) => (
-                    <li key={i}>
-                      <span className="item-bullet" aria-hidden="true">&bull;</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Genuine Salon Visual Preview Thumbnail */}
-              <div className="treatment-thumb-box">
+              <div className="treatment-block-photo">
                 <ImageWithFallback
                   src={service.image}
                   alt={service.imageAlt || service.title}
-                  className="treatment-thumb-img"
-                  priority={idx < 4}
+                  className="treatment-photo-img"
+                  objectPosition={service.objectPosition || 'center center'}
+                  priority={idx < 2}
                 />
               </div>
 
-              {/* Direct Booking Actions */}
-              <div className="treatment-actions">
+              {/* Reference .treatment-info ul with 12x2px #6A3332 dash bullets */}
+              <ul className="treatment-dash-list">
+                {service.items.map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ul>
+
+              {/* Reference bordered action strip (matching .treatment-price bordered box) */}
+              <div className="treatment-action-strip">
                 <button
                   type="button"
-                  className="btn btn-secondary btn-sm"
+                  className="treatment-action-btn primary"
                   onClick={() => handleBookService(service)}
-                  aria-label={`Book ${service.title}`}
                 >
-                  Book Service
+                  <span>Book {service.title}</span>
+                  <ArrowRight size={13} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
-                  className="ss-wa-icon-btn"
+                  className="treatment-action-btn"
                   onClick={() => handleServiceWhatsApp(service.title, service.enquiryMessage)}
-                  aria-label={`Inquire about ${service.title} on WhatsApp`}
                 >
-                  <MessageCircle size={15} />
+                  <MessageCircle size={13} aria-hidden="true" />
+                  <span>WhatsApp Enquiry</span>
                 </button>
               </div>
             </article>
           ))}
         </div>
 
-        {/* Bottom Assistance Strip */}
-        <div className="ss-treatments-help">
+        {/* Bottom Consultation Strip */}
+        <div className="ss-treatments-help reveal">
           <p>
             Unsure which hair colour technique or facial best suits your skin? Speak directly with our stylists.
           </p>
@@ -145,10 +130,10 @@ export default function Services() {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="editorial-link"
+            className="ss-link wine"
           >
             <span>Ask for a Complimentary Consultation</span>
-            <ArrowRight size={14} aria-hidden="true" />
+            <ArrowRight size={12} aria-hidden="true" />
           </a>
         </div>
       </div>

@@ -1,80 +1,69 @@
 /* =============================================================================
-   AJANTA'S SALON — SALON PHOTO REEL (HORIZONTAL EDITORIAL GALLERY)
-   Large rectangular salon photographs, showing ~3 at a time with peek of next,
-   smooth horizontal scrolling, small numbered labels & uppercase captions.
+   AJANTA'S SALON — INTERIOR REEL & FRAMED HERITAGE CARD (#6A3332 Burgundy)
+   Matches ss.art4web.co .about .gallery + .bottom-section split
    ============================================================================= */
 
 .ss-photo-reel-section {
-  padding-top: clamp(4.5rem, 8vw, 7rem);
-  padding-bottom: clamp(4.5rem, 8vw, 7rem);
-  background-color: var(--bg-primary);
-  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--ss-wine);
+  color: var(--ss-rose);
+  padding: clamp(3rem, 5vw, 4.5rem) 0 clamp(4.5rem, 8vw, 8.75rem);
   overflow: hidden;
 }
 
-.photo-reel-header {
+.reel-controls-bar {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 2rem;
-  margin-bottom: clamp(2rem, 4vw, 3rem);
+  gap: 1rem;
+  padding: 0 clamp(1.5rem, 6vw, 6.875rem);
+  margin-bottom: 1.5rem;
 }
 
-.photo-reel-title-wrap {
-  max-width: 620px;
-}
-
-.photo-reel-title {
-  font-size: clamp(2rem, 3.8vw, 2.9rem);
-  margin-top: 0.5rem;
-  margin-bottom: 0.85rem;
-  font-weight: 300;
-}
-
-.photo-reel-subtitle {
-  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
-  color: var(--text-secondary);
-  line-height: 1.65;
+.reel-bar-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.73px;
+  text-transform: uppercase;
+  color: rgba(227, 187, 181, 0.72);
 }
 
 .photo-reel-controls {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
 
 .reel-arrow-btn {
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 1px solid var(--border-medium);
-  background-color: transparent;
-  color: var(--color-wine);
+  border: 1px solid rgba(227, 187, 181, 0.35);
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: all 0.25s ease-out;
 }
 
 .reel-arrow-btn:hover {
-  background-color: var(--color-wine);
-  color: #FFFFFF;
-  border-color: var(--color-wine);
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: #FFFFFF;
 }
 
-/* Horizontal Track Container */
+/* Draggable Horizontal Strip */
 .ss-photo-reel-container {
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  margin-right: calc(-50vw + 50%);
+  width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
-  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  cursor: grab;
+  padding: 0 clamp(1.5rem, 6vw, 6.875rem);
+  margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.ss-photo-reel-container.down {
+  cursor: grabbing;
 }
 
 .ss-photo-reel-container::-webkit-scrollbar {
@@ -83,77 +72,159 @@
 
 .ss-photo-reel-track {
   display: flex;
-  gap: clamp(1.25rem, 2.2vw, 2rem);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
   width: max-content;
-  padding: 0.5rem 0;
 }
 
-/* Large Rectangular Cards: ~3 at a time + peek on desktop, 1 + peek on mobile */
 .ss-reel-card {
-  width: clamp(290px, 28vw, 420px);
+  width: clamp(270px, 28vw, 430px);
   flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-@media (max-width: 640px) {
-  .ss-reel-card {
-    width: clamp(270px, 78vw, 330px);
-  }
+  user-select: none;
 }
 
 .reel-card-img-box {
   width: 100%;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  background-color: var(--bg-secondary);
-  position: relative;
-  display: block;
+  background-color: rgba(24, 19, 20, 0.2);
 }
 
 .reel-card-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
-  filter: saturate(0.96) contrast(1.02);
+  transition: transform 0.8s ease-out;
 }
 
+.ss-photo-reel-container.down .reel-card-img,
 .ss-reel-card:hover .reel-card-img {
-  transform: scale(1.035);
+  transform: scale(1.06);
 }
 
-/* Captions and Numbered Labels */
 .reel-card-meta {
   display: flex;
   align-items: baseline;
-  gap: 0.65rem;
-  margin-top: 0.95rem;
-  padding: 0 0.15rem;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
 }
 
 .reel-card-num {
   font-family: var(--font-serif);
-  font-size: 0.98rem;
-  color: var(--color-wine);
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  flex-shrink: 0;
+  font-size: 0.95rem;
+  color: #FFFFFF;
 }
 
 .reel-card-caption {
-  font-size: 0.76rem;
-  letter-spacing: 0.15em;
+  font-size: 10px;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
-  color: var(--text-muted);
-  font-weight: 500;
-  line-height: 1.4;
+  font-weight: 700;
+  color: rgba(227, 187, 181, 0.78);
 }
 
-/* Footer Link */
-.photo-reel-footer {
-  display: flex;
-  justify-content: flex-start;
-  padding-top: 0.5rem;
+/* Bottom 2-Column Split (Reference .about .bottom-section) */
+.ss-about-bottom-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 4.75rem);
+  padding: 0 clamp(1.5rem, 6vw, 6.875rem);
+  align-items: start;
+}
+
+.ss-quote-inner {
+  padding-top: 2.6rem;
+  border-top: 1px solid var(--border-rose);
+}
+
+.ss-quote-inner p {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--ss-rose);
+}
+
+.ss-signature-svg {
+  width: 105px;
+  height: 42px;
+  margin-top: 1.5rem;
+  opacity: 0.88;
+}
+
+.reel-gallery-link-wrap {
+  margin-top: 1.75rem;
+}
+
+/* Framed Circular Portrait Card */
+.ss-founder-card {
+  border: 1px solid var(--border-rose);
+  padding-top: 2.2rem;
+  text-align: center;
+}
+
+.ss-founder-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto;
+  border: 1px solid rgba(227, 187, 181, 0.35);
+}
+
+.ss-founder-meta {
+  margin-top: 2.2rem;
+  padding: 1.5rem 1rem;
+  border-top: 1px solid var(--border-rose);
+}
+
+.founder-card-name {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 3.25px;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.founder-card-role {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.73px;
+  color: var(--ss-rose);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+@media screen and (max-width: 1025px) {
+  .reel-controls-bar,
+  .ss-photo-reel-container,
+  .ss-about-bottom-split {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  .ss-photo-reel-section {
+    padding-bottom: 5.5rem;
+  }
+}
+
+@media screen and (max-width: 730px) {
+  .ss-about-bottom-split {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .reel-controls-bar,
+  .ss-photo-reel-container,
+  .ss-about-bottom-split {
+    padding-left: 1.35rem;
+    padding-right: 1.35rem;
+  }
+
+  .ss-reel-card {
+    width: 78vw;
+  }
 }

@@ -1,234 +1,182 @@
 /* =============================================================================
-   AJANTA'S SALON — FEATURED SERVICES
-   Mobile: Horizontally swipeable carousel (1 card fully + ~18% peek of next)
-   Desktop: 3-column architectural grid with real photographs
+   AJANTA'S SALON — HOMEPAGE SERVICES MENU (#EDC9BD Peach) & PARALLAX DIVIDER
+   Matches ss.art4web.co #osetrenia .treatments + .tab-js-menu + .flowers-paralax
    ============================================================================= */
 
-.ss-featured-services-section {
-  padding-top: clamp(3.5rem, 6vw, 5.5rem);
-  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
-  background-color: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-subtle);
-  position: relative;
-  overflow: hidden;
+.ss-treatments-home {
+  background-color: var(--ss-peach);
+  color: var(--ss-wine);
+  padding: clamp(4.5rem, 8vw, 8.75rem) clamp(1.5rem, 6vw, 6.875rem);
 }
 
-.featured-services-header {
-  max-width: 680px;
-  margin: 0 auto clamp(2rem, 3.5vw, 2.75rem);
-}
-
-.featured-services-title {
-  font-size: clamp(2rem, 3.8vw, 2.85rem);
-  margin-top: 0.5rem;
+.treatments-h2 {
+  color: var(--ss-wine);
   margin-bottom: 0.75rem;
-  font-weight: 300;
 }
 
-.featured-services-subtitle {
-  font-size: clamp(0.95rem, 1.35vw, 1.05rem);
-  color: var(--text-secondary);
-  line-height: 1.6;
+.treatments-sub {
+  max-width: 460px;
+  margin: 0 auto 2.75rem;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: rgba(106, 51, 50, 0.76);
 }
 
-/* -----------------------------------------------------------------------------
-   MOBILE LAYOUT: Horizontally swipeable cards with smooth touch scrolling
-   ----------------------------------------------------------------------------- */
-.featured-services-grid {
-  display: flex;
-  flex-direction: row;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
-  scrollbar-width: none; /* Firefox */
-  gap: 1rem;
-  margin-left: calc(-1 * clamp(1.25rem, 4vw, 2.5rem));
-  margin-right: calc(-1 * clamp(1.25rem, 4vw, 2.5rem));
-  padding-left: clamp(1.25rem, 4vw, 2.5rem);
-  padding-right: clamp(1.25rem, 4vw, 2.5rem);
-  padding-bottom: 0.75rem;
-  margin-bottom: 2rem;
-  border: none;
+/* Reference .tab-js-menu: 2 equal 50% rectangular bordered tabs */
+.ss-tab-menu-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 2.25rem;
 }
 
-.featured-services-grid::-webkit-scrollbar {
-  display: none; /* Chrome, Safari */
-}
-
-/* Card sizing: 1 full card + ~15-20% of the next card on 375px, 390px, 430px */
-.featured-service-item {
-  flex: 0 0 clamp(285px, 77vw, 335px);
-  width: clamp(285px, 77vw, 335px);
-  scroll-snap-align: start;
-  background-color: var(--bg-primary);
-  border: 1px solid var(--border-medium);
-  display: flex;
-  flex-direction: column;
-  cursor: pointer;
-  overflow: hidden;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.featured-service-item:hover {
-  background-color: #FFFFFF;
-}
-
-/* Compact landscape image container on mobile */
-.featured-service-img-box {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background-color: var(--bg-secondary);
+.ss-tab-trigger {
+  height: 60px;
+  border: 1px solid rgba(106, 51, 50, 0.3);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(106, 51, 50, 0.52);
+  background: transparent;
+  transition: all 0.28s ease-out;
   position: relative;
+  padding: 0 0.75rem;
 }
 
-.featured-service-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
-  filter: saturate(0.96) contrast(1.02);
+.ss-tab-trigger:first-child {
+  border-right: none;
 }
 
-.featured-service-item:hover .featured-service-img {
-  transform: scale(1.035);
-  filter: saturate(1.02) contrast(1.02);
+.ss-tab-trigger:first-child::after {
+  content: '';
+  width: 1px;
+  top: -1px;
+  bottom: -1px;
+  right: 0;
+  background-color: var(--ss-taupe-deep);
+  position: absolute;
 }
 
-.featured-service-content {
-  padding: 1.15rem 1.25rem 1.35rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
+.ss-tab-trigger:hover {
+  background-color: rgba(225, 189, 177, 0.35);
+  color: var(--ss-wine);
 }
 
-.featured-service-top {
+.ss-tab-trigger.active {
+  border-bottom-color: var(--ss-peach);
+  color: var(--ss-wine);
+  background: transparent;
+}
+
+/* 2-Column Hairline Link Grid */
+.ss-treatments-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4%;
+  row-gap: 0.25rem;
+  margin-bottom: 2.75rem;
+}
+
+.ss-treatment-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.65rem;
+  padding: 15px 10px;
+  font-size: 16px;
+  line-height: 30px;
+  color: var(--ss-wine);
+  position: relative;
+  z-index: 2;
+  transition: color 0.22s ease;
 }
 
-.featured-service-num {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  color: var(--color-wine);
-  font-weight: 600;
-  letter-spacing: 0.05em;
+.ss-treatment-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--ss-wine);
+  opacity: 0.14;
+  z-index: -1;
+  transition: all 0.22s ease-out;
 }
 
-.featured-service-tag {
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  font-weight: 500;
+.ss-treatment-link:hover::before {
+  height: 50%;
+  opacity: 0.08;
 }
 
-.featured-service-name {
-  font-family: var(--font-serif);
-  font-size: 1.18rem;
-  color: var(--text-primary);
-  font-weight: 500;
-  margin-bottom: 0.4rem;
-  line-height: 1.3;
+.ss-treatment-link-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 1rem;
 }
 
-.featured-service-desc {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  margin-bottom: 1.15rem;
-  flex-grow: 1;
-}
-
-.featured-service-link {
+.ss-treatment-link-arrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--color-wine);
-  transition: gap var(--transition-fast);
+  opacity: 0;
+  transform: translateX(-18px);
+  transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+  color: var(--ss-wine);
+  flex-shrink: 0;
 }
 
-.featured-service-item:hover .featured-service-link {
-  gap: 0.7rem;
+.ss-treatment-link:hover .ss-treatment-link-arrow {
+  opacity: 1;
+  transform: translateX(0);
 }
 
-.featured-services-footer {
-  display: flex;
-  justify-content: center;
+.treatments-footer-cta {
+  padding-top: 0.5rem;
 }
 
-.featured-all-btn {
-  padding: 0.85rem 2rem;
+/* Fixed Parallax Divider Strip (matches .flowers-paralax) */
+.ss-parallax-divider {
+  width: 100%;
+  height: 160px;
+  background-image: url('/images/salon/spa-manicure.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+  filter: saturate(0.92);
 }
 
-/* -----------------------------------------------------------------------------
-   DESKTOP LAYOUT (768px+): Exact 3-column architectural grid
-   ----------------------------------------------------------------------------- */
-@media (min-width: 768px) {
-  .featured-services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    overflow-x: visible;
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 0;
-    padding-right: 0;
-    padding-bottom: 0;
-    border-top: 1px solid var(--border-medium);
-    border-left: 1px solid var(--border-medium);
-    margin-bottom: clamp(2rem, 4vw, 3rem);
+@media screen and (max-width: 1120px) {
+  .ss-treatments-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 1025px) {
+  .ss-treatments-home {
+    padding: 5.5rem 2.5rem;
   }
 
-  .featured-service-item {
-    flex: initial;
-    width: auto;
-    border: none;
-    border-right: 1px solid var(--border-medium);
-    border-bottom: 1px solid var(--border-medium);
-    scroll-snap-align: none;
+  .ss-parallax-divider {
+    background-attachment: scroll;
+    height: 150px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .ss-treatments-home {
+    padding: 4.25rem 1.35rem;
   }
 
-  .featured-service-img-box {
-    aspect-ratio: 16 / 10;
+  .ss-tab-trigger {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    height: 54px;
   }
 
-  .featured-service-content {
-    padding: clamp(1.4rem, 2.2vw, 1.85rem);
-  }
-
-  .featured-service-top {
-    margin-bottom: 0.75rem;
-  }
-
-  .featured-service-num {
-    font-size: 1.05rem;
-  }
-
-  .featured-service-tag {
-    font-size: 0.7rem;
-  }
-
-  .featured-service-name {
-    font-size: clamp(1.15rem, 1.5vw, 1.35rem);
-    margin-bottom: 0.45rem;
-  }
-
-  .featured-service-desc {
-    font-size: 0.88rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .featured-service-link {
-    font-size: 0.76rem;
+  .ss-treatment-link-arrow {
+    opacity: 0.55;
+    transform: translateX(0);
   }
 }

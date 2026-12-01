@@ -1,11 +1,10 @@
-import { ArrowRight, Calendar, Phone } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
 import './Hero.css'
 
 export default function Hero() {
   const { establishmentYear } = salonData.brand
-  const { primaryPhoneTel, primaryPhoneDisplay } = salonData.contact
   const { navigate } = useNavigation()
 
   const handleBookVisit = (e) => {
@@ -18,55 +17,64 @@ export default function Hero() {
     navigate('/services')
   }
 
+  const handleScrollToAbout = () => {
+    const target = document.getElementById('home-about')
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
   return (
-    <section className="ss-hero" aria-label="Ajanta's Salon for He & She">
-      {/* Background genuine salon photograph with quiet contrast overlay */}
-      <div className="ss-hero-bg">
-        <img
-          src="/images/salon/18.webp"
-          alt="Ajanta's Salon styling stations, mirrors, and client chairs in Nashik"
-          className="ss-hero-img"
-          loading="eager"
-          decoding="async"
-        />
-        <div className="ss-hero-overlay" />
-      </div>
+    <section className="ss-hero-stage" aria-label="Ajanta's Salon for He & She">
+      {/* Transparent Top Window revealing the portrait / studio stage */}
+      <div className="ss-hero-window" aria-hidden="true" />
 
-      <div className="container ss-hero-container">
-        <span className="ss-hero-eyebrow">
-          ESTABLISHED {establishmentYear} &bull; SHARANPUR ROAD, NASHIK
-        </span>
+      {/* Bottom-Right Deep Burgundy Block (Reference .content-box.intro) */}
+      <div className="ss-hero-box">
+        {/* Straddling Circular Scroll-Mouse Button */}
+        <button
+          type="button"
+          className="ss-scroll-circle ss-hero-scroll-btn"
+          onClick={handleScrollToAbout}
+          aria-label="Scroll down to discover Ajanta's Salon"
+        >
+          <span className="ss-mouse-glyph" aria-hidden="true" />
+        </button>
 
-        <h1 className="ss-hero-title">
-          Hair & beauty care, <br />
-          <span className="italic">crafted with care</span>
-        </h1>
+        <div className="ss-hero-inner">
+          <span className="ss-hero-eyebrow">
+            ESTABLISHED {establishmentYear} &bull; SHARANPUR ROAD, NASHIK
+          </span>
 
-        <p className="ss-hero-subtitle">
-          Unisex hair styling, verified hair color, revitalizing skin treatments and bridal artistry. Serving Nashik families with unhurried appointments and genuine salon products.
-        </p>
+          <h1 className="ss-hero-title">
+            Hair &amp; beauty care,
+            <br />
+            <span className="italic">crafted with care</span>
+          </h1>
 
-        <div className="ss-hero-actions">
-          <a
-            href="/contact"
-            className="btn btn-primary ss-hero-btn"
-            onClick={handleBookVisit}
-          >
-            <Calendar size={15} aria-hidden="true" />
-            <span>Book an Appointment</span>
-          </a>
+          <p className="ss-hero-subtitle">
+            Unisex hair styling, verified hair colour, revitalizing skin care and bridal artistry in Nashik.
+          </p>
 
-          <a
-            href="/services"
-            className="btn btn-secondary ss-hero-btn-secondary"
-            onClick={handleExploreServices}
-          >
-            <span>View Services</span>
-            <ArrowRight size={14} aria-hidden="true" />
-          </a>
+          <div className="ss-hero-actions">
+            <a
+              href="/contact"
+              className="ss-link"
+              onClick={handleBookVisit}
+            >
+              <span>Book an Appointment</span>
+              <ArrowRight size={12} aria-hidden="true" />
+            </a>
+            <a
+              href="/services"
+              className="ss-link rose"
+              onClick={handleExploreServices}
+            >
+              <span>View Services</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   )
 }
-

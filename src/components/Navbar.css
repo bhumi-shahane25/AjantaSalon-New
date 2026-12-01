@@ -1,332 +1,558 @@
 /* =============================================================================
-   AJANTA'S SALON — HEADER STYLING (Inspired by ss.art4web.co)
-   Minimal, floating, ultra-clean header with delicate borders & typography
+   AJANTA'S SALON — FIXED LEFT SPLIT HEADER (Desktop >1025px) & TOP BAR (<=1025px)
+   Exact visual structure inspired by Salón Soňa (ss.art4web.co)
    ============================================================================= */
 
 .ss-header {
-  position: sticky;
+  position: fixed;
   top: 0;
   left: 0;
+  bottom: 0;
+  width: 50%;
+  padding: clamp(2.5rem, 6vw, 6.875rem);
+  z-index: 100;
+  pointer-events: none;
+}
+
+.ss-header-wrapper {
+  position: relative;
   width: 100%;
-  z-index: 1000;
-  background-color: rgba(250, 248, 245, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-subtle);
-  transition: all var(--transition-normal);
-}
-
-.ss-header.scrolled {
-  background-color: rgba(250, 248, 245, 0.98);
-  box-shadow: 0 4px 20px rgba(31, 27, 26, 0.05);
-  border-bottom-color: var(--border-medium);
-}
-
-.ss-header-inner {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 0.9rem clamp(1.25rem, 3.5vw, 2.5rem);
+  height: 100%;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
 }
 
-/* Brand Logo */
-.ss-logo {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
+.ss-logo,
+.ss-navigation,
+.ss-header-bottom,
+.ss-burger {
+  pointer-events: auto;
 }
 
+/* 1. Brand Logo + Spaced Wordmark (Top-Left) */
 .ss-logo a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  gap: 0.9rem;
+}
+
+.ss-logo-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  transition: transform 0.25s ease-out;
+}
+
+.ss-logo a:hover .ss-logo-emblem {
+  transform: scale(1.02);
+  background-color: transparent;
 }
 
 .ss-logo-img {
   width: auto;
   height: 54px;
-  max-width: 120px;
   object-fit: contain;
-  transition: transform var(--transition-fast);
+  display: block;
 }
 
-.ss-logo a:hover .ss-logo-img {
-  transform: scale(1.02);
+.ss-logo-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-/* Navigation Links */
-.ss-nav {
-  display: none;
+.wordmark-main {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  line-height: 1.2;
 }
 
-@media (min-width: 900px) {
-  .ss-nav {
-    display: block;
-  }
+.wordmark-sub {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.2;
+}
+
+/* 2. Vertical Left Navigation with Sliding Dash Indicator */
+.ss-navigation {
+  margin: auto 0;
 }
 
 .ss-nav-list {
-  display: flex;
-  align-items: center;
   list-style: none;
-  gap: clamp(1.5rem, 2.8vw, 3rem);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ss-nav-list li {
+  overflow: hidden;
 }
 
 .ss-nav-link {
-  font-size: 0.8rem;
-  letter-spacing: 0.22em;
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 46px;
+  letter-spacing: 2.29px;
   text-transform: uppercase;
-  font-weight: 500;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.62);
+  padding-left: 23px;
   position: relative;
-  padding: 0.4rem 0;
-  transition: color var(--transition-fast);
+  transform: translateX(-23px);
+  transition: transform 0.3s ease-out, color 0.3s ease-out;
 }
 
-.ss-nav-link::after {
+.ss-nav-link::before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 2px;
+  background-color: #FFFFFF;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ss-nav-link:hover,
+.ss-nav-link.active {
+  color: #FFFFFF;
+  transform: translateX(0);
+}
+
+/* 3. Bottom-Left Double-Bordered Reservation CTA */
+.ss-header-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-left: 24px;
+}
+
+.ss-reservation {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 58px;
+  line-height: 58px;
+  padding: 0 22px;
+  margin-left: -24px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.ss-reservation::before,
+.ss-reservation::after {
   content: '';
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background-color: var(--color-wine);
-  transition: width var(--transition-fast);
+  inset: 0;
+  border: 1px solid #FFFFFF;
+  opacity: 0.32;
+  transition: all 0.25s ease-out;
+  pointer-events: none;
 }
 
-.ss-nav-link:hover {
-  color: var(--color-wine);
+.ss-reservation::before {
+  transform: translate(3px, -3px);
 }
 
-.ss-nav-link:hover::after,
-.ss-nav-link.active::after {
-  width: 100%;
+.ss-reservation::after {
+  transform: translate(-3px, 3px);
 }
 
-.ss-nav-link.active {
-  color: var(--color-wine);
-  font-weight: 600;
+.ss-reservation:hover::before {
+  transform: translate(0, 0);
+  opacity: 0;
 }
 
-/* Header Right Actions */
-.ss-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
+.ss-reservation:hover::after {
+  transform: translate(0, 0);
+  opacity: 1;
 }
 
-.ss-reservation-link {
+.res-mobile-icon {
   display: none;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--color-wine);
-  letter-spacing: 0.08em;
-  transition: color var(--transition-fast);
 }
 
-@media (min-width: 1024px) {
-  .ss-reservation-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-}
-
-.ss-reservation-link .res-prefix {
-  color: var(--text-muted);
-  font-weight: 400;
-}
-
-.ss-reservation-link:hover {
-  color: var(--color-wine-dark);
-}
-
-.ss-book-btn {
+.ss-book-text-link {
   display: inline-flex;
-}
-
-@media (max-width: 480px) {
-  .ss-book-btn {
-    display: none;
-  }
-}
-
-/* Reference Minimal 4-Line Burger Menu */
-.ss-burger {
-  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 8px;
+  gap: 0.45rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  margin-left: -24px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  transition: color 0.22s ease, gap 0.22s ease, border-color 0.22s ease;
+}
+
+.ss-book-text-link:hover {
+  color: #FFFFFF;
+  border-bottom-color: #FFFFFF;
+  gap: 0.7rem;
+}
+
+/* 4. Mobile 4-Line Burger Button (hidden on desktop >1025px) */
+.ss-burger {
+  display: none;
   background: transparent;
   border: none;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
   cursor: pointer;
-  z-index: 1010;
-}
-
-@media (min-width: 900px) {
-  .ss-burger {
-    display: none;
-  }
+  z-index: 1015;
 }
 
 .ss-burger .lines {
-  width: 26px;
-  height: 18px;
+  width: 22px;
+  height: 14px;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
 }
 
 .ss-burger .line {
   display: block;
-  width: 100%;
-  height: 1.5px;
-  background-color: var(--color-wine);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  transform-origin: center;
+  width: 22px;
+  height: 2px;
+  background-color: #FFFFFF;
+  position: absolute;
+  left: 0;
+  transition: all 0.3s ease-out;
 }
 
-.ss-burger .line:nth-child(2) {
-  width: 80%;
-}
+.ss-burger .line:nth-child(1) { top: 0; }
+.ss-burger .line:nth-child(2) { top: 6px; }
+.ss-burger .line:nth-child(3) { top: 6px; }
+.ss-burger .line:nth-child(4) { top: 12px; }
 
-.ss-burger .line:nth-child(3) {
-  width: 60%;
-}
-
-.ss-burger:hover .line {
-  width: 100% !important;
-}
-
-/* Burger Open State - transforms into elegant cross */
-.ss-burger.open .line:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-
-.ss-burger.open .line:nth-child(2),
-.ss-burger.open .line:nth-child(3) {
+.ss-burger.close .line:nth-child(1),
+.ss-burger.close .line:nth-child(4) {
   opacity: 0;
 }
 
-.ss-burger.open .line:nth-child(4) {
-  transform: translateY(-8px) rotate(-45deg);
+.ss-burger.close .line:nth-child(2) {
+  transform: rotate(45deg);
+}
+
+.ss-burger.close .line:nth-child(3) {
+  transform: rotate(-45deg);
 }
 
 /* Mobile Drawer Overlay */
 .ss-mobile-drawer {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background-color: var(--bg-primary);
-  z-index: 1005;
-  display: flex;
-  flex-direction: column;
-  padding: 6rem 2rem 2.5rem;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-10px);
-  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
-  overflow-y: auto;
+  display: none;
 }
 
-.ss-mobile-drawer.open {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+/* =============================================================================
+   TABLET & MOBILE RESPONSIVE HEADER (<= 1025px)
+   Matches Salón Soňa's 94px fixed top bar + scroll white fill + taupe drawer
+   ============================================================================= */
+
+@media screen and (max-width: 1025px) {
+  .ss-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    width: 100%;
+    height: 94px;
+    padding: 0 40px;
+    z-index: 1001;
+    pointer-events: auto;
+  }
+
+  .ss-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid rgba(106, 51, 50, 0.12);
+    transition: height 0.3s ease-out;
+    z-index: 0;
+  }
+
+  .ss-header.menu-open {
+    z-index: 1020;
+  }
+
+  .ss-header.backgrounded::before {
+    height: 100%;
+  }
+
+  .ss-header.menu-open.backgrounded::before {
+    height: 0;
+  }
+
+  .ss-header-wrapper {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1015;
+  }
+
+  .ss-logo-emblem {
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .ss-logo-img {
+    height: 42px;
+  }
+
+  .wordmark-main {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    transition: color 0.3s ease;
+  }
+
+  .wordmark-sub {
+    display: none;
+  }
+
+  .ss-header.backgrounded:not(.menu-open) .wordmark-main {
+    color: var(--ss-wine);
+  }
+
+  .ss-header.menu-open .wordmark-main {
+    color: #FFFFFF;
+  }
+
+  /* Hide vertical desktop nav in header */
+  .ss-navigation {
+    display: none;
+  }
+
+  /* Right-side mobile phone icon + burger */
+  .ss-header-bottom {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+    padding-left: 0;
+    margin-left: auto;
+    margin-right: 1.15rem;
+  }
+
+  .ss-book-text-link {
+    display: none;
+  }
+
+  .ss-reservation {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin-left: 0;
+    justify-content: center;
+    line-height: 1;
+    color: #FFFFFF;
+  }
+
+  .ss-reservation::before,
+  .ss-reservation::after {
+    display: none;
+  }
+
+  .res-desktop-text {
+    display: none;
+  }
+
+  .res-mobile-icon {
+    display: block;
+    transition: color 0.3s ease;
+  }
+
+  .ss-header.backgrounded .ss-reservation {
+    color: var(--ss-wine);
+  }
+
+  .ss-burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1025;
+  }
+
+  .ss-header.backgrounded:not(.menu-open) .ss-burger .line {
+    background-color: var(--ss-wine);
+  }
+
+  .ss-header.menu-open .ss-burger .line {
+    background-color: #FFFFFF;
+  }
+
+  /* Warm Taupe Right Drawer Panel */
+  .ss-mobile-drawer {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1004;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .ss-mobile-drawer.open {
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .ss-mobile-drawer-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(24, 19, 20, 0.35);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .ss-mobile-drawer.open .ss-mobile-drawer-backdrop {
+    opacity: 1;
+  }
+
+  .ss-mobile-drawer-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(300px, 78vw);
+    min-height: 100vh;
+    background-color: var(--ss-taupe);
+    padding: 110px 34px 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y: auto;
+  }
+
+  .ss-mobile-drawer.open .ss-mobile-drawer-panel {
+    transform: translateX(0);
+  }
+
+  .ss-mobile-tagline {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.73px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 1.25rem;
+  }
+
+  .ss-mobile-nav ul {
+    list-style: none;
+  }
+
+  .ss-mobile-nav li {
+    overflow: hidden;
+  }
+
+  .ss-mobile-nav a {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 48px;
+    letter-spacing: 2.29px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+    padding-left: 23px;
+    position: relative;
+    transform: translateX(-23px);
+    transition: transform 0.25s ease, color 0.25s ease;
+  }
+
+  .ss-mobile-nav a::before {
+    content: '';
+    width: 12px;
+    height: 2px;
+    background-color: #FFFFFF;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .ss-mobile-nav a.active,
+  .ss-mobile-nav a:hover {
+    color: #FFFFFF;
+    transform: translateX(0);
+  }
+
+  .ss-mobile-footer {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .ss-mobile-hours {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .ss-mobile-hours .open-badge {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--ss-wine);
+    background-color: rgba(255, 255, 255, 0.75);
+    padding: 3px 8px;
+    align-self: flex-start;
+  }
+
+  .ss-mobile-hours p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .ss-mobile-hours .mobile-tel {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: #FFFFFF;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
 }
 
-.ss-mobile-drawer-content {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  justify-content: space-between;
-}
+@media screen and (max-width: 480px) {
+  .ss-header {
+    padding: 0 20px;
+  }
 
-.ss-mobile-tagline {
-  font-size: 0.75rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--color-wine);
-  font-weight: 600;
-  margin-bottom: 2rem;
-}
+  .ss-logo-wordmark {
+    display: none;
+  }
 
-.ss-mobile-nav ul {
-  list-style: none;
-}
-
-.ss-mobile-nav li {
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.ss-mobile-nav a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.15rem 0;
-  font-family: var(--font-serif);
-  font-size: 1.85rem;
-  color: var(--text-primary);
-  transition: all var(--transition-fast);
-}
-
-.ss-mobile-nav a.active {
-  color: var(--color-wine);
-}
-
-.ss-mobile-nav .link-arrow {
-  opacity: 0.3;
-  transition: transform var(--transition-fast), opacity var(--transition-fast);
-}
-
-.ss-mobile-nav a:hover .link-arrow,
-.ss-mobile-nav a.active .link-arrow {
-  opacity: 1;
-  transform: translateX(4px);
-  color: var(--color-wine);
-}
-
-.ss-mobile-footer {
-  margin-top: 2.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.ss-mobile-hours {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.ss-mobile-hours .open-badge {
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 0.65rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--color-wine);
-  background-color: var(--color-rose-subtle);
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-xs);
-}
-
-.ss-mobile-hours p {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.ss-mobile-hours .mobile-tel {
-  font-size: 1.25rem;
-  font-family: var(--font-serif);
-  color: var(--color-wine);
-  font-weight: 600;
+  .ss-logo-img {
+    height: 44px;
+  }
 }
