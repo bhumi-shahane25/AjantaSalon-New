@@ -13,15 +13,15 @@
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background-color: var(--ss-teal);
+  background-color: #1E6B48;
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(24, 19, 20, 0.25);
+  box-shadow: 0 8px 24px rgba(30, 26, 24, 0.25);
   cursor: pointer;
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  transition: transform 0.28s var(--ease-out-editorial), background-color 0.28s var(--ease-out-editorial), box-shadow 0.28s var(--ease-out-editorial);
   position: relative;
 }
 
@@ -60,7 +60,7 @@
   left: 0;
   width: 100%;
   background-color: var(--ss-ivory);
-  border-top: 1px solid rgba(106, 51, 50, 0.22);
+  border-top: 1px solid var(--ms-caramel);
   z-index: 995;
   padding: 0.6rem 0.9rem;
   transform: translateY(100%);
@@ -99,13 +99,13 @@
 .mobile-bar-call {
   background-color: #FFFFFF;
   color: var(--ss-wine);
-  border: 1px solid rgba(106, 51, 50, 0.25);
+  border: 1px solid rgba(75, 46, 42, 0.25);
 }
 
 .mobile-bar-wa {
-  background-color: var(--ss-teal);
+  background-color: #1E6B48;
   color: #FFFFFF;
-  border: 1px solid var(--ss-teal);
+  border: 1px solid #1E6B48;
 }
 
 .mobile-bar-book {

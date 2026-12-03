@@ -11,37 +11,37 @@
 
 .treatments-h2 {
   color: var(--ss-wine);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
 }
 
 .treatments-sub {
-  max-width: 460px;
-  margin: 0 auto 2.75rem;
-  font-size: 0.96rem;
-  line-height: 1.7;
-  color: rgba(106, 51, 50, 0.76);
+  max-width: 470px;
+  margin: 0 auto 2.85rem;
+  font-size: 1.04rem;
+  line-height: 1.8;
+  color: var(--ms-coffee);
 }
 
 /* Reference .tab-js-menu: 2 equal 50% rectangular bordered tabs */
 .ss-tab-menu-box {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2.35rem;
 }
 
 .ss-tab-trigger {
   height: 60px;
-  border: 1px solid rgba(106, 51, 50, 0.3);
+  border: 1px solid rgba(75, 46, 42, 0.28);
   font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 2.6px;
   text-transform: uppercase;
-  color: rgba(106, 51, 50, 0.52);
+  color: var(--ms-coffee);
   background: transparent;
-  transition: all 0.28s ease-out;
+  transition: background-color 0.28s var(--ease-out-editorial), color 0.28s var(--ease-out-editorial), border-color 0.28s var(--ease-out-editorial);
   position: relative;
-  padding: 0 0.75rem;
+  padding: 0 0.85rem;
 }
 
 .ss-tab-trigger:first-child {
@@ -59,7 +59,7 @@
 }
 
 .ss-tab-trigger:hover {
-  background-color: rgba(225, 189, 177, 0.35);
+  background-color: rgba(198, 165, 141, 0.28);
   color: var(--ss-wine);
 }
 
@@ -82,13 +82,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 15px 10px;
-  font-size: 16px;
+  padding: 16px 12px;
+  font-size: 16.5px;
   line-height: 30px;
   color: var(--ss-wine);
   position: relative;
   z-index: 2;
-  transition: color 0.22s ease;
+  transition: color 0.24s var(--ease-out-editorial);
 }
 
 .ss-treatment-link::before {

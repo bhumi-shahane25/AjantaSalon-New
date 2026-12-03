@@ -11,25 +11,25 @@
 
 .ss-about-eyebrow {
   display: block;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
-  margin-bottom: 1.5rem;
+  color: rgba(198, 165, 141, 0.85);
+  margin-bottom: 1.65rem;
 }
 
 .ss-about-narrative {
-  font-size: 1rem;
-  line-height: 1.9;
-  color: var(--ss-rose);
-  margin-bottom: 1.75rem;
+  font-size: 1.04rem;
+  line-height: 1.92;
+  color: var(--ms-cream);
+  margin-bottom: 2.15rem;
 }
 
 .ss-about-narrative .editorial-lead {
   color: #FFFFFF;
-  font-size: 1.12rem;
-  letter-spacing: 0.08em;
+  font-size: 1.14rem;
+  letter-spacing: 0.075em;
 }
 
 .home-intro-actions {

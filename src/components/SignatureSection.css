@@ -4,8 +4,9 @@
    ============================================================================= */
 
 .ss-signature-section {
-  background-color: var(--ss-ice);
-  color: var(--ss-teal);
+  background-color: var(--ms-cream);
+  border-top: 1px solid var(--ms-caramel);
+  color: var(--ms-espresso);
   padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1.5rem, 6vw, 6.875rem);
 }
 
@@ -21,62 +22,63 @@
   max-height: 520px;
   width: 100%;
   overflow: hidden;
-  background-color: rgba(27, 77, 74, 0.08);
+  border: 1px solid var(--ms-caramel);
+  background-color: rgba(75, 46, 42, 0.08);
 }
 
 .signature-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.75s ease-out;
+  transition: transform 0.85s var(--ease-out-editorial);
 }
 
 .ss-signature-media-wrap:hover .signature-photo {
-  transform: scale(1.03);
+  transform: scale(1.025);
 }
 
 .media-caption-tag {
-  margin-top: 0.85rem;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2.5px;
+  margin-top: 0.95rem;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
   text-transform: uppercase;
-  color: rgba(27, 77, 74, 0.65);
+  color: var(--ms-coffee);
 }
 
 .signature-eyebrow {
   display: block;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: rgba(27, 77, 74, 0.65);
-  margin-bottom: 0.85rem;
+  color: var(--ms-coffee);
+  margin-bottom: 0.95rem;
 }
 
 .signature-heading {
-  color: var(--ss-teal);
+  color: var(--ms-espresso);
   font-size: clamp(2.1rem, 3.4vw, 3rem);
   line-height: 1.2;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.45rem;
 }
 
 .signature-desc {
-  font-size: 0.96rem;
-  line-height: 1.85;
-  color: rgba(27, 77, 74, 0.78);
-  margin-bottom: 1.75rem;
+  font-size: 1.02rem;
+  line-height: 1.88;
+  color: rgba(75, 46, 42, 0.84);
+  margin-bottom: 1.85rem;
 }
 
 .signature-desc .editorial-lead {
-  color: var(--ss-teal);
+  color: var(--ms-espresso);
   display: block;
   margin-bottom: 0.35rem;
 }
 
 .signature-highlights-list {
   list-style: none;
-  border-top: 1px solid rgba(27, 77, 74, 0.16);
+  border-top: 1px solid var(--ms-caramel);
   padding-top: 1.5rem;
   margin-bottom: 2rem;
   display: flex;
@@ -89,14 +91,14 @@
   padding-left: 28px;
   font-size: 0.94rem;
   line-height: 1.65;
-  color: var(--ss-teal);
+  color: var(--ms-espresso);
 }
 
 .signature-highlights-list li::before {
   content: '';
   width: 12px;
   height: 2px;
-  background-color: var(--ss-teal);
+  background-color: var(--ms-coffee);
   position: absolute;
   left: 0;
   top: 12px;

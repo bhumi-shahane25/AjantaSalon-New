@@ -15,37 +15,37 @@
 }
 
 .ss-trust-card {
-  padding-top: 1.5rem;
+  padding-top: 1.65rem;
   border-top: 1px solid var(--border-rose);
   display: flex;
   flex-direction: column;
-  transition: border-color 0.25s ease;
+  transition: border-color 0.28s var(--ease-out-editorial);
 }
 
 .ss-trust-card:hover {
-  border-top-color: #FFFFFF;
+  border-top-color: rgba(255, 255, 255, 0.82);
 }
 
 .trust-idx {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
-  color: #FFFFFF;
-  margin-bottom: 0.45rem;
+  font-size: 1.1rem;
+  color: var(--ms-caramel);
+  margin-bottom: 0.5rem;
 }
 
 .trust-card-title {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
-  font-weight: 400;
+  font-size: 1.35rem;
+  font-weight: 500;
   color: #FFFFFF;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
   line-height: 1.3;
 }
 
 .trust-card-desc {
-  font-size: 0.88rem;
-  color: var(--ss-rose);
-  line-height: 1.65;
+  font-size: 0.95rem;
+  color: rgba(239, 227, 214, 0.9);
+  line-height: 1.72;
 }
 
 @media screen and (max-width: 1025px) {

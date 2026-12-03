@@ -79,11 +79,12 @@ export default function Services() {
                 </p>
               </div>
 
-              <div className="treatment-block-photo">
+              <div className={`treatment-block-photo ${service.fullPortrait ? 'is-full-portrait' : ''}`}>
                 <ImageWithFallback
                   src={service.image}
                   alt={service.imageAlt || service.title}
                   className="treatment-photo-img"
+                  objectFit={service.objectFit || 'cover'}
                   objectPosition={service.objectPosition || 'center center'}
                   priority={idx < 2}
                 />

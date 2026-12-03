@@ -5,6 +5,7 @@
 .ss-location-section {
   background-color: var(--ss-peach);
   color: var(--ss-wine);
+  border-top: 1px solid var(--ms-caramel);
   padding: clamp(4rem, 7vw, 6.5rem) clamp(1.5rem, 6vw, 6.875rem);
 }
 
@@ -20,40 +21,40 @@
 }
 
 .location-address-lead {
-  font-size: 1.02rem;
-  line-height: 1.8;
+  font-size: 1.05rem;
+  line-height: 1.85;
   color: var(--ss-wine);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.85rem;
 }
 
 .landmarks-block {
   border-top: 1px solid var(--ss-dusty);
   border-bottom: 1px solid var(--ss-dusty);
-  padding: 1.5rem 0;
-  margin-bottom: 1.5rem;
+  padding: 1.6rem 0;
+  margin-bottom: 1.65rem;
 }
 
 .landmarks-title {
   display: block;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 10.5px;
+  font-weight: 600;
   letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: rgba(106, 51, 50, 0.62);
-  margin-bottom: 0.75rem;
+  color: var(--ms-coffee);
+  margin-bottom: 0.85rem;
 }
 
 .landmarks-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.55rem;
 }
 
 .landmarks-list li {
   position: relative;
   padding-left: 26px;
-  font-size: 0.94rem;
+  font-size: 1rem;
   color: var(--ss-wine);
 }
 
@@ -72,7 +73,7 @@
   align-items: flex-start;
   gap: 0.65rem;
   font-size: 0.88rem;
-  color: rgba(106, 51, 50, 0.78);
+  color: rgba(75, 46, 42, 0.8);
   line-height: 1.65;
   margin-bottom: 2rem;
 }
@@ -92,9 +93,9 @@
 .ss-map-frame-wrap {
   width: 100%;
   height: 360px;
-  border: 1px solid rgba(106, 51, 50, 0.25);
+  border: 1px solid rgba(75, 46, 42, 0.28);
   overflow: hidden;
-  background-color: rgba(106, 51, 50, 0.08);
+  background-color: rgba(75, 46, 42, 0.08);
 }
 
 .ss-map-iframe {

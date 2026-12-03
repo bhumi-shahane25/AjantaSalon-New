@@ -163,6 +163,8 @@ export const salonData = {
       ],
       image: "/images/salon/IMG_5025.jpg",
       imageAlt: "Traditional bridal artistry and graceful makeup by Ajanta's Salon",
+      objectFit: "contain",
+      fullPortrait: true,
       enquiryMessage: "Hello Ajanta's Salon, I would like to enquire about bridal or occasion makeup availability."
     },
     {

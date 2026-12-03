@@ -4,57 +4,64 @@
    ============================================================================= */
 
 :root {
-  /* Core Palette from Reference Design Language */
-  --ss-taupe: #D2B7A6;          /* Base warm taupe / preloader / mobile drawer */
-  --ss-taupe-deep: #C49C92;     /* Muted dusty border & subtle tab separator */
-  --ss-wine: #6A3332;           /* Deep burgundy-chestnut (Hero, About, Dark Ink) */
-  --ss-wine-dark: #542525;      /* Hover burgundy */
-  --ss-plum: #572437;           /* Deep plum (Copyright & Rotating Seal band) */
-  --ss-rose: #E3BBB5;           /* Soft blush rose text on dark wine/plum */
-  --ss-peach: #EDC9BD;          /* Warm peach-blush (Treatments & Subpages) */
-  --ss-dusty: #DAB4A9;          /* Hairline borders on peach surface */
-  --ss-teal: #1B4D4A;           /* Atelier forest teal (Formulations & Accents) */
-  --ss-teal-border: #153931;    /* Deep teal hairline border */
-  --ss-mint: #9FC1BF;           /* Muted mint copy & underline highlight on teal */
-  --ss-ice: #F3F8FB;            /* Icy mist (Bridal & Gift Voucher surface) */
-  --ss-ivory: #FBF0EC;          /* Warm blush-ivory (Contact & Clock section) */
-  --ss-tick: #E1D6D6;           /* Minor clock tick gray */
+  /* Mocha Silk Luxury Brand Palette */
+  --ms-espresso: #4B2E2A;       /* Primary brand colour, main panels, dark headings */
+  --ms-coffee: #7A5645;         /* Secondary panels, interactive hovers, accents */
+  --ms-caramel: #C6A58D;        /* Decorative borders, highlights, drawer, accents */
+  --ms-cream: #EFE3D6;          /* Light section & card backgrounds, readable light text */
+  --ms-deep: #1E1A18;           /* Dark cinematic stage, sidebar scrim, copyright footer */
+
+  /* Core Theme Tokens mapped strictly to Mocha Silk */
+  --ss-taupe: var(--ms-caramel);
+  --ss-taupe-deep: var(--ms-coffee);
+  --ss-wine: var(--ms-espresso);
+  --ss-wine-dark: var(--ms-coffee);
+  --ss-plum: var(--ms-deep);
+  --ss-rose: var(--ms-caramel);
+  --ss-peach: var(--ms-cream);
+  --ss-dusty: var(--ms-caramel);
+  --ss-teal: var(--ms-coffee);
+  --ss-teal-border: var(--ms-espresso);
+  --ss-mint: var(--ms-cream);
+  --ss-ice: var(--ms-cream);
+  --ss-ivory: var(--ms-cream);
+  --ss-tick: var(--ms-caramel);
   --ss-white: #FFFFFF;
-  --ss-ink: #181314;
+  --ss-ink: var(--ms-deep);
 
   /* Semantic Aliases (preserved for compatibility across components) */
-  --bg-primary: var(--ss-ivory);
-  --bg-secondary: var(--ss-peach);
-  --bg-dark: var(--ss-plum);
-  --bg-teal: var(--ss-teal);
-  --bg-wine: var(--ss-wine);
-  --color-wine: var(--ss-wine);
-  --color-wine-dark: var(--ss-wine-dark);
-  --color-teal: var(--ss-teal);
-  --color-rose: var(--ss-taupe);
-  --color-rose-light: var(--ss-rose);
-  --color-rose-subtle: var(--ss-ivory);
-  --text-primary: var(--ss-wine);
-  --text-secondary: rgba(106, 51, 50, 0.78);
-  --text-muted: rgba(106, 51, 50, 0.52);
+  --bg-primary: var(--ms-cream);
+  --bg-secondary: var(--ms-cream);
+  --bg-dark: var(--ms-deep);
+  --bg-teal: var(--ms-coffee);
+  --bg-wine: var(--ms-espresso);
+  --color-wine: var(--ms-espresso);
+  --color-wine-dark: var(--ms-coffee);
+  --color-teal: var(--ms-coffee);
+  --color-rose: var(--ms-caramel);
+  --color-rose-light: var(--ms-caramel);
+  --color-rose-subtle: var(--ms-cream);
+  --text-primary: var(--ms-espresso);
+  --text-secondary: rgba(75, 46, 42, 0.82);
+  --text-muted: rgba(75, 46, 42, 0.6);
   --text-light: #FFFFFF;
-  --text-light-muted: var(--ss-rose);
+  --text-light-muted: var(--ms-cream);
 
   /* Hairlines */
-  --border-subtle: rgba(106, 51, 50, 0.14);
-  --border-medium: rgba(106, 51, 50, 0.3);
-  --border-rose: rgba(227, 187, 181, 0.3);
-  --border-rose-strong: rgba(227, 187, 181, 0.6);
+  --border-subtle: rgba(75, 46, 42, 0.16);
+  --border-medium: rgba(75, 46, 42, 0.3);
+  --border-rose: rgba(198, 165, 141, 0.32);
+  --border-rose-strong: rgba(198, 165, 141, 0.6);
 
   /* Editorial Typography */
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
 
   /* Timing & Easing */
-  --ease-out-editorial: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 0.22s ease-out;
-  --transition-normal: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-slow: 0.9s ease-out;
+  --ease-out-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 0.24s var(--ease-out-editorial);
+  --transition-normal: 0.45s var(--ease-out-editorial);
+  --transition-slow: 0.85s var(--ease-out-editorial);
 }
 
 /* Base Reset */
@@ -73,9 +80,10 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 30px;
+  font-size: 16.5px;
+  line-height: 1.9;
   font-weight: 400;
+  font-optical-sizing: auto;
   background-color: var(--ss-taupe);
   color: var(--ss-rose);
   overflow-x: hidden;
@@ -88,59 +96,59 @@ body {
 
 h1, h2, h3, h4, .font-serif {
   font-family: var(--font-serif);
-  font-weight: 300;
+  font-weight: 400;
   margin: 0;
   padding: 0;
 }
 
 h1 {
-  font-size: clamp(3rem, 5vw, 4.5rem); /* 72px on desktop */
-  line-height: 1.11;
-  letter-spacing: 0.01em;
+  font-size: clamp(2.85rem, 4.9vw, 4.45rem);
+  line-height: 1.12;
+  letter-spacing: 0.005em;
 }
 
 h1 .italic,
 .italic {
   font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 h2 {
-  font-size: clamp(2.5rem, 4.15vw, 3.75rem); /* 60px on desktop */
-  line-height: 1.25;
-  letter-spacing: 0.01em;
+  font-size: clamp(2.4rem, 4.1vw, 3.65rem);
+  line-height: 1.22;
+  letter-spacing: 0.005em;
   color: var(--ss-wine);
 }
 
 h3 {
-  font-size: clamp(2.1rem, 3.45vw, 3.125rem); /* 50px on desktop */
+  font-size: clamp(2rem, 3.35vw, 3rem);
   line-height: 1.2;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.005em;
   color: var(--ss-wine);
 }
 
 h4 {
   font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.2rem;
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  font-size: 1.22rem;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
 }
 
 p {
   font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.875; /* 30px */
+  font-size: 1.03rem;
+  line-height: 1.88;
 }
 
 /* Reference signature: uppercase serif lead-in sentence directly preceding body text */
 .editorial-lead {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 500;
   font-style: normal;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
 }
 
 a {
@@ -210,10 +218,10 @@ button {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(24, 19, 20, 0.56) 0%,
-    rgba(24, 19, 20, 0.34) 36%,
-    rgba(24, 19, 20, 0.14) 52%,
-    rgba(24, 19, 20, 0.08) 100%
+    rgba(30, 26, 24, 0.58) 0%,
+    rgba(30, 26, 24, 0.36) 36%,
+    rgba(30, 26, 24, 0.15) 52%,
+    rgba(30, 26, 24, 0.08) 100%
   );
 }
 
@@ -230,9 +238,9 @@ button {
   .ss-stage-scrim {
     background: linear-gradient(
       180deg,
-      rgba(24, 19, 20, 0.48) 0%,
-      rgba(24, 19, 20, 0.12) 45%,
-      rgba(24, 19, 20, 0.28) 100%
+      rgba(30, 26, 24, 0.5) 0%,
+      rgba(30, 26, 24, 0.14) 45%,
+      rgba(30, 26, 24, 0.3) 100%
     );
   }
 }
@@ -240,7 +248,6 @@ button {
 /* Right Scrolling Content Column (50% Desktop / 100% <=1025px) */
 #page {
   position: relative;
-  z-index: 2;
 }
 
 #page::after {
@@ -343,11 +350,11 @@ button {
 .ss-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 10px;
-  letter-spacing: 2.73px;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 2.4px;
   line-height: 44px;
   text-transform: uppercase;
   position: relative;
@@ -365,8 +372,8 @@ button {
   right: 0;
   bottom: 8px;
   z-index: -1;
-  opacity: 0.5;
-  transition: all 0.2s ease-out;
+  opacity: 0.45;
+  transition: height 0.28s var(--ease-out-editorial), opacity 0.28s var(--ease-out-editorial);
 }
 
 .ss-link:hover::before {
@@ -403,16 +410,16 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  padding: 0 1.75rem;
-  height: 52px;
+  gap: 0.6rem;
+  padding: 0 1.9rem;
+  height: 54px;
   font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2.73px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
   border-radius: 0;
-  transition: all 0.25s ease-out;
+  transition: background-color 0.28s var(--ease-out-editorial), color 0.28s var(--ease-out-editorial), border-color 0.28s var(--ease-out-editorial), transform 0.28s var(--ease-out-editorial);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -435,7 +442,7 @@ button {
 }
 
 .btn-secondary:hover {
-  background-color: rgba(106, 51, 50, 0.06);
+  background-color: rgba(75, 46, 42, 0.07);
   border-color: var(--ss-wine);
 }
 
@@ -458,8 +465,8 @@ button {
 }
 
 .btn-whatsapp:hover {
-  background-color: #143A38;
-  border-color: #143A38;
+  background-color: var(--ss-wine);
+  border-color: var(--ss-wine);
 }
 
 .btn-sm {
@@ -594,27 +601,27 @@ button {
 .section-eyebrow {
   display: block;
   font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 3px;
   text-transform: uppercase;
-  margin-bottom: 1rem;
-  color: rgba(106, 51, 50, 0.62);
+  margin-bottom: 1.15rem;
+  color: var(--ms-coffee);
 }
 
 .subpage-title {
   font-family: var(--font-serif);
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ss-wine);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.65rem;
 }
 
 .subpage-subtitle {
-  max-width: 560px;
+  max-width: 570px;
   margin: 0 auto;
-  font-size: 1rem;
-  line-height: 1.8;
-  color: rgba(106, 51, 50, 0.8);
+  font-size: 1.04rem;
+  line-height: 1.85;
+  color: rgba(75, 46, 42, 0.84);
 }
 
 /* =============================================================================
@@ -623,8 +630,8 @@ button {
 
 .reveal {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.85s ease-out, transform 0.85s ease-out;
+  transform: translateY(18px);
+  transition: opacity 0.75s var(--ease-out-editorial), transform 0.75s var(--ease-out-editorial);
   will-change: opacity, transform;
 }
 
@@ -679,7 +686,7 @@ img.img-responsive,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: rgba(106, 51, 50, 0.06);
+  background-color: var(--ms-cream);
   color: var(--ss-wine);
   border: 1px solid var(--border-subtle);
   padding: 1.5rem;

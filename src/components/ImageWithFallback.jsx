@@ -28,8 +28,8 @@ export default function ImageWithFallback({
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#F3ECE6',
-          color: '#8A817C',
+          background: '#EFE3D6',
+          color: '#7A5645',
         }}
       >
         <svg

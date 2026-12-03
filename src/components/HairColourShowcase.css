@@ -15,14 +15,14 @@
 
 .ss-cosmetics-title {
   color: #FFFFFF;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
 }
 
 .ss-cosmetics-subtitle {
-  max-width: 500px;
+  max-width: 520px;
   margin: 0 auto;
-  font-size: 0.96rem;
-  line-height: 1.75;
+  font-size: 1.03rem;
+  line-height: 1.82;
   color: var(--ss-mint);
 }
 
@@ -30,7 +30,7 @@
 .ss-partners-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2.5rem 1.15rem;
+  gap: 2.75rem 1.35rem;
 }
 
 .ss-partner-card {
@@ -44,12 +44,12 @@
   grid-column: 1 / -1;
 }
 
-/* Reference .partner-logo: 170px bordered container (#153931) */
+/* Reference .partner-logo: 170px bordered container (#4B2E2A) */
 .partner-logo-box {
   width: 100%;
   min-height: 150px;
-  border: 1px solid var(--ss-teal-border);
-  background-color: rgba(21, 57, 49, 0.25);
+  border: 1px solid rgba(198, 165, 141, 0.35);
+  background-color: rgba(75, 46, 42, 0.35);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -61,60 +61,60 @@
 }
 
 .ss-partner-card:hover .partner-logo-box {
-  border-color: rgba(159, 193, 191, 0.45);
-  background-color: rgba(21, 57, 49, 0.48);
+  border-color: var(--ms-caramel);
+  background-color: rgba(75, 46, 42, 0.58);
 }
 
 .partner-category {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 2.73px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.6px;
   text-transform: uppercase;
-  color: var(--ss-mint);
-  margin-bottom: 0.55rem;
+  color: var(--ms-caramel);
+  margin-bottom: 0.65rem;
 }
 
 .partner-brand {
   font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-size: clamp(1.38rem, 2.05vw, 1.8rem);
   font-weight: 400;
   color: #FFFFFF;
   line-height: 1.25;
 }
 
 .partner-desc {
-  font-size: 0.93rem;
-  line-height: 1.8;
+  font-size: 0.98rem;
+  line-height: 1.84;
   color: var(--ss-mint);
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
 }
 
 .partner-points {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  margin-bottom: 1rem;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
 }
 
 .point-row {
   display: flex;
   align-items: baseline;
-  gap: 0.55rem;
-  font-size: 0.84rem;
-  color: rgba(255, 255, 255, 0.88);
-  line-height: 1.6;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.65;
 }
 
 .point-dash {
-  color: var(--ss-mint);
+  color: var(--ms-caramel);
 }
 
 /* Inline Gift Voucher block on ServicesPage */
 .ss-voucher-inline {
   margin-top: clamp(3.5rem, 6vw, 5rem);
   padding-top: clamp(2.5rem, 5vw, 3.5rem);
-  border-top: 1px solid rgba(159, 193, 191, 0.25);
+  border-top: 1px solid rgba(198, 165, 141, 0.35);
   text-align: center;
 }
 
@@ -124,7 +124,7 @@
   font-weight: 700;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: var(--ss-mint);
+  color: var(--ms-caramel);
   margin-bottom: 0.65rem;
 }
 
