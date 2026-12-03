@@ -5,13 +5,13 @@
 .ss-about-section {
   background-color: var(--ss-wine);
   color: var(--ss-rose);
-  padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(4.5rem, 8vw, 8.75rem);
+  padding: clamp(2.25rem, 3.5vw, 3rem) 0 clamp(2.75rem, 4.5vw, 4.25rem);
   overflow: hidden;
 }
 
 .ss-about-top {
   padding: 0 clamp(1.5rem, 6vw, 6.875rem);
-  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .ss-about-lead {
@@ -41,7 +41,7 @@
   scrollbar-width: none;
   cursor: grab;
   padding: 0 clamp(1.5rem, 6vw, 6.875rem);
-  margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
 }
 
 .ss-gallery-strip-wrapper.down {
@@ -112,13 +112,13 @@
 .ss-about-bottom {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(2rem, 4vw, 4.75rem);
+  gap: clamp(1.75rem, 3.5vw, 3.25rem);
   align-items: start;
-  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .ss-founder-quote-box {
-  padding-top: 2.25rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--border-rose);
 }
 
@@ -126,7 +126,7 @@
   font-size: 1.02rem;
   line-height: 1.88;
   color: var(--ms-cream);
-  margin-bottom: 1.65rem;
+  margin-bottom: 1.15rem;
 }
 
 /* Pillars List */
@@ -139,7 +139,7 @@
   display: grid;
   grid-template-columns: 46px 1fr;
   gap: 1.15rem;
-  padding: 1.65rem 0;
+  padding: 1.15rem 0;
   border-top: 1px solid var(--border-rose);
 }
 
@@ -174,14 +174,14 @@
   }
 
   .ss-about-section {
-    padding-bottom: 5.5rem;
+    padding-bottom: 2.75rem;
   }
 }
 
 @media screen and (max-width: 730px) {
   .ss-about-bottom {
     grid-template-columns: 1fr;
-    gap: 2.25rem;
+    gap: 1.65rem;
   }
 }
 

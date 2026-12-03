@@ -281,33 +281,13 @@
     width: 100%;
     height: 94px;
     padding: 0 40px;
+    background-color: transparent;
     z-index: 1001;
     pointer-events: auto;
   }
 
-  .ss-header::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 0;
-    background-color: var(--ms-cream);
-    border-bottom: 1px solid rgba(75, 46, 42, 0.16);
-    transition: height 0.3s ease-out;
-    z-index: 0;
-  }
-
   .ss-header.menu-open {
     z-index: 1020;
-  }
-
-  .ss-header.backgrounded::before {
-    height: 100%;
-  }
-
-  .ss-header.menu-open.backgrounded::before {
-    height: 0;
   }
 
   .ss-header-wrapper {
@@ -335,10 +315,6 @@
 
   .wordmark-sub {
     display: none;
-  }
-
-  .ss-header.backgrounded:not(.menu-open) .wordmark-main {
-    color: var(--ss-wine);
   }
 
   .ss-header.menu-open .wordmark-main {
@@ -388,20 +364,12 @@
     transition: color 0.3s ease;
   }
 
-  .ss-header.backgrounded .ss-reservation {
-    color: var(--ss-wine);
-  }
-
   .ss-burger {
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
     z-index: 1025;
-  }
-
-  .ss-header.backgrounded:not(.menu-open) .ss-burger .line {
-    background-color: var(--ss-wine);
   }
 
   .ss-header.menu-open .ss-burger .line {

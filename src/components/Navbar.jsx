@@ -6,20 +6,10 @@ import './Navbar.css'
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
 
   const { name, tagline, establishmentYear, logoAlt } = salonData.brand
   const { primaryPhoneTel, primaryPhoneDisplay } = salonData.contact
   const { currentPath, navigate } = useNavigation()
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40)
-    }
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
 
   // Close mobile menu on Escape key
   useEffect(() => {
@@ -74,7 +64,7 @@ export default function Navbar() {
   return (
     <header
       id="header"
-      className={`ss-header ${isScrolled ? 'backgrounded' : ''} ${mobileMenuOpen ? 'menu-open' : ''}`}
+      className={`ss-header ${mobileMenuOpen ? 'menu-open' : ''}`}
     >
       <div className="ss-header-wrapper">
         {/* Top-Left Brand Logo & Spaced Wordmark */}

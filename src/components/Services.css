@@ -6,11 +6,11 @@
 .ss-treatments-section {
   background-color: var(--ss-peach);
   color: var(--ss-wine);
-  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 6vw, 6.875rem) clamp(4.5rem, 8vw, 7.5rem);
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 6vw, 6.875rem) clamp(2.75rem, 4.5vw, 4.25rem);
 }
 
 .ss-treatments-filter-wrap {
-  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .ss-services-tab-grid {
@@ -51,11 +51,11 @@
 .ss-treatments-detail-list {
   display: flex;
   flex-direction: column;
-  gap: clamp(4rem, 7vw, 6rem);
+  gap: clamp(2.25rem, 4vw, 3.25rem);
 }
 
 .ss-treatment-block {
-  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+  padding-bottom: clamp(2rem, 3.5vw, 2.75rem);
   border-bottom: 1px solid var(--ss-dusty);
 }
 
@@ -71,21 +71,21 @@
   letter-spacing: 2.6px;
   text-transform: uppercase;
   color: var(--ms-coffee);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.45rem;
 }
 
 .treatment-block-title {
   font-size: clamp(2.1rem, 3.4vw, 3rem);
   line-height: 1.2;
   color: var(--ss-wine);
-  margin-bottom: 1.35rem;
+  margin-bottom: 0.8rem;
 }
 
 .treatment-block-summary {
   font-size: 1.03rem;
   line-height: 1.88;
   color: rgba(75, 46, 42, 0.88);
-  margin-bottom: 2.15rem;
+  margin-bottom: 1.35rem;
 }
 
 .treatment-block-summary .editorial-lead {
@@ -98,7 +98,7 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background-color: rgba(75, 46, 42, 0.08);
-  margin-bottom: 2.15rem;
+  margin-bottom: 1.35rem;
 }
 
 .treatment-block-photo.is-full-portrait {
@@ -125,11 +125,11 @@
 .treatment-dash-list {
   list-style: none;
   border-top: 1px solid var(--ss-dusty);
-  padding: 2rem 0 0;
-  margin-bottom: 2.15rem;
+  padding: 1.25rem 0 0;
+  margin-bottom: 1.35rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.45rem;
 }
 
 .treatment-dash-list li {
@@ -184,8 +184,8 @@
 
 /* Consultation Footer Box */
 .ss-treatments-help {
-  margin-top: clamp(3rem, 5vw, 4.5rem);
-  padding: 2rem;
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
+  padding: 1.5rem;
   border: 1px solid var(--ms-caramel);
   text-align: center;
 }
@@ -198,7 +198,7 @@
 
 @media screen and (max-width: 1025px) {
   .ss-treatments-section {
-    padding: 2.5rem 2.5rem 5.5rem;
+    padding: 1.75rem 2.5rem 3.25rem;
   }
 
   .treatment-block-photo.is-full-portrait {
@@ -232,6 +232,6 @@
 
 @media screen and (max-width: 480px) {
   .ss-treatments-section {
-    padding: 2rem 1.35rem 4.25rem;
+    padding: 1.5rem 1.35rem 2.75rem;
   }
 }

@@ -6,7 +6,8 @@
 .ss-home-intro-section {
   background-color: var(--ss-wine);
   color: var(--ss-rose);
-  padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1.5rem, 6vw, 6.875rem) 0;
+  border-top: 1px solid rgba(198, 165, 141, 0.22);
+  padding: clamp(2.25rem, 3.5vw, 3.25rem) clamp(1.5rem, 6vw, 6.875rem) 0;
 }
 
 .ss-about-eyebrow {
@@ -16,14 +17,14 @@
   letter-spacing: 3px;
   text-transform: uppercase;
   color: rgba(198, 165, 141, 0.85);
-  margin-bottom: 1.65rem;
+  margin-bottom: 0.85rem;
 }
 
 .ss-about-narrative {
   font-size: 1.04rem;
   line-height: 1.92;
   color: var(--ms-cream);
-  margin-bottom: 2.15rem;
+  margin-bottom: 1.25rem;
 }
 
 .ss-about-narrative .editorial-lead {
@@ -39,12 +40,12 @@
 
 @media screen and (max-width: 1025px) {
   .ss-home-intro-section {
-    padding: 3.5rem 2.5rem 0;
+    padding: 2rem 2.5rem 0;
   }
 }
 
 @media screen and (max-width: 480px) {
   .ss-home-intro-section {
-    padding: 3rem 1.35rem 0;
+    padding: 1.75rem 1.35rem 0;
   }
 }

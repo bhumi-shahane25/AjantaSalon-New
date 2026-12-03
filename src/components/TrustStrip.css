@@ -5,17 +5,17 @@
 .ss-trust-strip {
   background-color: var(--ss-wine);
   color: var(--ss-rose);
-  padding: clamp(3.5rem, 6vw, 5rem) clamp(1.5rem, 6vw, 6.875rem) 0;
+  padding: clamp(2.25rem, 3.5vw, 3rem) clamp(1.5rem, 6vw, 6.875rem) 0;
 }
 
 .ss-trust-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem 2.25rem;
+  gap: 1.35rem 2rem;
 }
 
 .ss-trust-card {
-  padding-top: 1.65rem;
+  padding-top: 1.15rem;
   border-top: 1px solid var(--border-rose);
   display: flex;
   flex-direction: column;
@@ -50,19 +50,19 @@
 
 @media screen and (max-width: 1025px) {
   .ss-trust-strip {
-    padding: 3.5rem 2.5rem 0;
+    padding: 2.25rem 2.5rem 0;
   }
 }
 
 @media screen and (max-width: 640px) {
   .ss-trust-grid {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
+    gap: 1.25rem;
   }
 }
 
 @media screen and (max-width: 480px) {
   .ss-trust-strip {
-    padding: 3rem 1.35rem 0;
+    padding: 1.85rem 1.35rem 0;
   }
 }

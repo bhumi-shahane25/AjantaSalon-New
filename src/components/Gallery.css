@@ -5,11 +5,11 @@
 .ss-gallery-section {
   background-color: var(--ss-wine);
   color: var(--ss-rose);
-  padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1.5rem, 6vw, 6.875rem) clamp(4.5rem, 8vw, 7.5rem);
+  padding: clamp(2rem, 3.5vw, 3rem) clamp(1.5rem, 6vw, 6.875rem) clamp(2.75rem, 5vw, 4.25rem);
 }
 
 .ss-gallery-header {
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .gallery-eyebrow {
@@ -19,12 +19,12 @@
   letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--ms-caramel);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.65rem;
 }
 
 .ss-gallery-title {
   color: #FFFFFF;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .ss-gallery-subtitle {
@@ -36,7 +36,7 @@
 
 /* Filter Tabs */
 .ss-gallery-filters-bar {
-  margin-bottom: clamp(2.75rem, 4.5vw, 3.75rem);
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .ss-gallery-filters {
@@ -290,13 +290,13 @@
 
 @media screen and (max-width: 1025px) {
   .ss-gallery-section {
-    padding: 3.5rem 2.5rem 5.5rem;
+    padding: 2.25rem 2.5rem 3.25rem;
   }
 }
 
 @media screen and (max-width: 480px) {
   .ss-gallery-section {
-    padding: 3rem 1.35rem 4.25rem;
+    padding: 2rem 1.35rem 2.75rem;
   }
 
   .ss-gallery-grid {

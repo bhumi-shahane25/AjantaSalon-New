@@ -17,11 +17,21 @@ const ROUTE_STAGE_IMAGES = {
     src: '/images/salon/IMG_8780_upright.jpg',
     alt: "Client hair styling and luminous finish at Ajanta's Salon, Nashik",
     position: '48% 32%',
+    mobileOrigin: '50% 0%',
+    mobileScale: 1.25,
+    mobileShiftY: -20,
+    tabletScale: 1.22,
+    tabletShiftY: -18,
   },
   '/about': {
     src: '/images/salon/18.webp',
     alt: "Ajanta's Salon interior styling floor on Sharanpur Road, Nashik",
     position: '45% 50%',
+    mobileOrigin: '50% 0%',
+    mobileScale: 1.28,
+    mobileShiftY: -22,
+    tabletScale: 1.22,
+    tabletShiftY: -18,
   },
   '/services': {
     src: '/images/salon/IMG_8795_upright.jpg',
@@ -31,6 +41,11 @@ const ROUTE_STAGE_IMAGES = {
     baseShiftX: -4.5,
     scrollShiftX: -2,
     origin: '50% 30%',
+    mobileOrigin: '50% 0%',
+    mobileScale: 1.36,
+    mobileShiftY: -29,
+    tabletScale: 1.28,
+    tabletShiftY: -23,
   },
   '/gallery': {
     src: '/images/salon/IMG_5025.jpg',
@@ -45,6 +60,11 @@ const ROUTE_STAGE_IMAGES = {
     src: '/images/salon/16.webp',
     alt: "Ajanta's Salon styling mirrors and wash lounge on Sharanpur Road",
     position: '50% 50%',
+    mobileOrigin: '50% 0%',
+    mobileScale: 1.28,
+    mobileShiftY: -22,
+    tabletScale: 1.22,
+    tabletShiftY: -18,
   },
 }
 
@@ -54,6 +74,8 @@ function AppContent() {
   const [preloaderDone, setPreloaderDone] = useState(false)
   const [preloaderMounted, setPreloaderMounted] = useState(true)
   const [stageTransform, setStageTransform] = useState('scale(1.04) translate3d(0, 0, 0)')
+
+  const [stageOrigin, setStageOrigin] = useState(stageAsset.origin || '35% 30%')
 
   // Brief non-blocking entrance reveal inspired by ss.art4web.co preloader
   useEffect(() => {
@@ -73,14 +95,38 @@ function AppContent() {
     const updateStage = () => {
       const y = window.scrollY || 0
       const progress = Math.min(y / 900, 1)
-      const isDesktop = window.innerWidth > 1025
-      const baseScale = isDesktop ? (stageAsset.baseScale || 1.04) : 1.04
+      const w = window.innerWidth
+      const isDesktop = w > 1025
+      const isMobile = w <= 640
+      const isTablet = w > 640 && w <= 1025
+
+      let baseScale = 1.04
+      if (isDesktop) {
+        baseScale = stageAsset.baseScale || 1.04
+      } else if (isMobile && stageAsset.mobileScale) {
+        baseScale = stageAsset.mobileScale
+      } else if (isTablet && stageAsset.tabletScale) {
+        baseScale = stageAsset.tabletScale
+      }
+
       const scrollScale = stageAsset.baseScale ? 0.03 : 0.06
       const scale = baseScale + progress * scrollScale
       const baseShift = isDesktop ? (stageAsset.baseShiftX || 0) : 0
       const scrollDelta = stageAsset.scrollShiftX ?? -4.5
       const shiftX = isDesktop ? baseShift + progress * scrollDelta : 0
-      setStageTransform(`translate3d(${shiftX.toFixed(2)}%, 0, 0) scale(${scale.toFixed(4)})`)
+      const shiftY = isMobile
+        ? (stageAsset.mobileShiftY || 0)
+        : isTablet
+          ? (stageAsset.tabletShiftY || 0)
+          : 0
+
+      const nextOrigin =
+        (isMobile || isTablet) && stageAsset.mobileOrigin
+          ? stageAsset.mobileOrigin
+          : stageAsset.origin || '35% 30%'
+
+      setStageOrigin(nextOrigin)
+      setStageTransform(`translate3d(${shiftX.toFixed(2)}%, ${shiftY.toFixed(2)}%, 0) scale(${scale.toFixed(4)})`)
       rafId = null
     }
 
@@ -98,7 +144,18 @@ function AppContent() {
       window.removeEventListener('resize', onScroll)
       if (rafId) window.cancelAnimationFrame(rafId)
     }
-  }, [currentPath, stageAsset.baseScale, stageAsset.baseShiftX, stageAsset.scrollShiftX])
+  }, [
+    currentPath,
+    stageAsset.baseScale,
+    stageAsset.baseShiftX,
+    stageAsset.scrollShiftX,
+    stageAsset.mobileOrigin,
+    stageAsset.mobileScale,
+    stageAsset.mobileShiftY,
+    stageAsset.tabletScale,
+    stageAsset.tabletShiftY,
+    stageAsset.origin,
+  ])
 
   // Route matching with clean normalization
   const renderCurrentPage = () => {
@@ -136,7 +193,7 @@ function AppContent() {
           className="ss-stage-media"
           style={{
             transform: stageTransform,
-            transformOrigin: stageAsset.origin || '35% 30%',
+            transformOrigin: stageOrigin,
           }}
         >
           <img

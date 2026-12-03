@@ -6,7 +6,7 @@
 .ss-photo-reel-section {
   background-color: var(--ss-wine);
   color: var(--ss-rose);
-  padding: clamp(3rem, 5vw, 4.5rem) 0 clamp(4.5rem, 8vw, 8.75rem);
+  padding: clamp(1.85rem, 3vw, 2.5rem) 0 clamp(2.5rem, 4.5vw, 3.75rem);
   overflow: hidden;
 }
 
@@ -16,7 +16,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0 clamp(1.5rem, 6vw, 6.875rem);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .reel-bar-label {
@@ -60,7 +60,7 @@
   scrollbar-width: none;
   cursor: grab;
   padding: 0 clamp(1.5rem, 6vw, 6.875rem);
-  margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
 }
 
 .ss-photo-reel-container.down {
@@ -133,7 +133,7 @@
 }
 
 .ss-quote-inner {
-  padding-top: 2.6rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--border-rose);
 }
 
@@ -146,18 +146,18 @@
 .ss-signature-svg {
   width: 105px;
   height: 42px;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
   opacity: 0.88;
 }
 
 .reel-gallery-link-wrap {
-  margin-top: 1.75rem;
+  margin-top: 1rem;
 }
 
 /* Framed Circular Portrait Card */
 .ss-founder-card {
   border: 1px solid var(--border-rose);
-  padding-top: 2.4rem;
+  padding-top: 1.65rem;
   text-align: center;
 }
 
@@ -171,8 +171,8 @@
 }
 
 .ss-founder-meta {
-  margin-top: 2.25rem;
-  padding: 1.6rem 1.15rem;
+  margin-top: 1.35rem;
+  padding: 1.15rem 1.15rem;
   border-top: 1px solid var(--border-rose);
 }
 
@@ -206,14 +206,14 @@
   }
 
   .ss-photo-reel-section {
-    padding-bottom: 5.5rem;
+    padding-bottom: 2.75rem;
   }
 }
 
 @media screen and (max-width: 730px) {
   .ss-about-bottom-split {
     grid-template-columns: 1fr;
-    gap: 2.25rem;
+    gap: 1.75rem;
   }
 }
 

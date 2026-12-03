@@ -8,14 +8,14 @@
   color: var(--ms-espresso);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 580px;
+  min-height: 460px;
   align-items: stretch;
 }
 
 .ss-gift-media {
   position: relative;
   overflow: hidden;
-  min-height: 460px;
+  min-height: 380px;
 }
 
 .ss-gift-img {
@@ -34,7 +34,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(3.25rem, 5.5vw, 5.25rem) clamp(1.75rem, 4.5vw, 4.25rem);
+  padding: clamp(2.25rem, 4vw, 3.25rem) clamp(1.5rem, 4vw, 3.5rem);
 }
 
 .ss-gift-content {
@@ -45,14 +45,14 @@
 
 .ss-gift-content h3 {
   color: var(--ms-espresso);
-  margin-bottom: 1.6rem;
+  margin-bottom: 1rem;
 }
 
 .ss-gift-lead {
   font-size: 1.02rem;
   line-height: 1.88;
   color: rgba(75, 46, 42, 0.82);
-  margin-bottom: 1.65rem;
+  margin-bottom: 1rem;
 }
 
 .ss-gift-lead .editorial-lead {
@@ -65,8 +65,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.25rem;
-  margin-bottom: 1.25rem;
+  gap: 0.15rem;
+  margin-bottom: 0.85rem;
 }
 
 .ss-gift-meta {
@@ -88,11 +88,12 @@
 @media screen and (max-width: 1120px) {
   .ss-gift-voucher-section {
     grid-template-columns: 1fr;
+    min-height: auto;
   }
 
   .ss-gift-media {
-    height: 440px;
-    min-height: 440px;
+    height: 360px;
+    min-height: 360px;
   }
 
   .ss-gift-content {
@@ -111,11 +112,11 @@
 
 @media screen and (max-width: 730px) {
   .ss-gift-media {
-    height: 380px;
-    min-height: 380px;
+    height: 300px;
+    min-height: 300px;
   }
 
   .ss-gift-content-col {
-    padding: 3.5rem 1.35rem;
+    padding: 2.25rem 1.35rem;
   }
 }

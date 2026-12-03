@@ -5,18 +5,18 @@
 .ss-appointment-section {
   background-color: var(--ss-ivory);
   color: var(--ss-wine);
-  padding: clamp(4rem, 7vw, 6.5rem) clamp(1.5rem, 6vw, 6.875rem);
+  padding: clamp(2.25rem, 4vw, 3.5rem) clamp(1.5rem, 6vw, 6.875rem);
 }
 
 .ss-form-card {
   background-color: #FFFFFF;
   border: 1px solid rgba(198, 165, 141, 0.65);
-  padding: clamp(1.75rem, 4vw, 3rem);
-  margin-bottom: 3rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  margin-bottom: 1.85rem;
 }
 
 .form-card-header {
-  margin-bottom: 2rem;
+  margin-bottom: 1.35rem;
 }
 
 .form-card-title {
@@ -33,7 +33,7 @@
 .ss-appointment-form {
   display: flex;
   flex-direction: column;
-  gap: 1.45rem;
+  gap: 1.1rem;
 }
 
 .form-row-2 {
@@ -176,7 +176,7 @@
 
 @media screen and (max-width: 1025px) {
   .ss-appointment-section {
-    padding: 4.5rem 2.5rem;
+    padding: 2.5rem 2.5rem;
   }
 }
 
@@ -189,6 +189,6 @@
 
 @media screen and (max-width: 480px) {
   .ss-appointment-section {
-    padding: 3.5rem 1.35rem;
+    padding: 2rem 1.35rem;
   }
 }

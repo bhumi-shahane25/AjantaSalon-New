@@ -6,16 +6,16 @@
 .ss-cosmetics-section {
   background-color: var(--ss-teal);
   color: #FFFFFF;
-  padding: clamp(4.5rem, 8vw, 8.75rem) clamp(1.5rem, 6vw, 6.875rem);
+  padding: clamp(2.75rem, 4.5vw, 4.25rem) clamp(1.5rem, 6vw, 6.875rem);
 }
 
 .ss-cosmetics-header {
-  margin-bottom: clamp(3rem, 5vw, 4.25rem);
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .ss-cosmetics-title {
   color: #FFFFFF;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.65rem;
 }
 
 .ss-cosmetics-subtitle {
@@ -30,7 +30,7 @@
 .ss-partners-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2.75rem 1.35rem;
+  gap: 1.75rem 1.25rem;
 }
 
 .ss-partner-card {
@@ -47,7 +47,7 @@
 /* Reference .partner-logo: 170px bordered container (#4B2E2A) */
 .partner-logo-box {
   width: 100%;
-  min-height: 150px;
+  min-height: 112px;
   border: 1px solid rgba(198, 165, 141, 0.35);
   background-color: rgba(75, 46, 42, 0.35);
   display: flex;
@@ -55,8 +55,8 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 1.5rem 1rem;
-  margin-bottom: 1.75rem;
+  padding: 1.1rem 1rem;
+  margin-bottom: 1.05rem;
   transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
@@ -86,15 +86,15 @@
   font-size: 0.98rem;
   line-height: 1.84;
   color: var(--ss-mint);
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.75rem;
 }
 
 .partner-points {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  margin-bottom: 1.15rem;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
 }
 
 .point-row {
@@ -112,8 +112,8 @@
 
 /* Inline Gift Voucher block on ServicesPage */
 .ss-voucher-inline {
-  margin-top: clamp(3.5rem, 6vw, 5rem);
-  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
+  padding-top: clamp(1.75rem, 3vw, 2.25rem);
   border-top: 1px solid rgba(198, 165, 141, 0.35);
   text-align: center;
 }
@@ -125,17 +125,17 @@
   letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--ms-caramel);
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.5rem;
 }
 
 .voucher-title {
   color: #FFFFFF;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .voucher-text {
   max-width: 520px;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto 1.25rem;
   color: var(--ss-mint);
   font-size: 0.96rem;
   line-height: 1.8;
@@ -143,14 +143,14 @@
 
 @media screen and (max-width: 1025px) {
   .ss-cosmetics-section {
-    padding: 5.5rem 2.5rem;
+    padding: 3rem 2.5rem;
   }
 }
 
 @media screen and (max-width: 730px) {
   .ss-partners-grid {
     grid-template-columns: 1fr;
-    gap: 2.75rem;
+    gap: 1.65rem;
   }
 
   .ss-partner-card:nth-child(3) {
@@ -160,6 +160,6 @@
 
 @media screen and (max-width: 480px) {
   .ss-cosmetics-section {
-    padding: 4.25rem 1.35rem;
+    padding: 2.35rem 1.35rem;
   }
 }

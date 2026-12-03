@@ -573,28 +573,36 @@ button {
 @media screen and (max-width: 1025px) {
   .subpage-mobile-window {
     display: block;
-    height: 320px;
+    height: 50vh;
+    min-height: 400px;
     background: transparent;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .subpage-mobile-window {
+    height: 52vh;
+    min-height: 360px;
   }
 }
 
 .subpage-editorial-banner {
   background-color: var(--ss-peach);
   color: var(--ss-wine);
-  padding: clamp(5.5rem, 9vw, 8.75rem) clamp(1.5rem, 6vw, 6.875rem) clamp(3.5rem, 6vw, 5rem);
+  padding: clamp(3.25rem, 5vw, 4.75rem) clamp(1.5rem, 6vw, 6.875rem) clamp(2rem, 3.5vw, 2.75rem);
   text-align: center;
   border-bottom: 1px solid var(--ss-dusty);
 }
 
 @media screen and (max-width: 1025px) {
   .subpage-editorial-banner {
-    padding: 4.5rem 2.5rem 3.5rem;
+    padding: 2.75rem 2.5rem 2.15rem;
   }
 }
 
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 640px) {
   .subpage-editorial-banner {
-    padding: 3.75rem 1.35rem 3rem;
+    padding: 2.25rem 1.35rem 1.75rem;
   }
 }
 
@@ -605,7 +613,7 @@ button {
   font-weight: 600;
   letter-spacing: 3px;
   text-transform: uppercase;
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.7rem;
   color: var(--ms-coffee);
 }
 
@@ -613,7 +621,7 @@ button {
   font-family: var(--font-serif);
   font-weight: 400;
   color: var(--ss-wine);
-  margin-bottom: 1.65rem;
+  margin-bottom: 0.9rem;
 }
 
 .subpage-subtitle {

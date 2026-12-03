@@ -6,32 +6,32 @@
   background-color: var(--ss-peach);
   color: var(--ss-wine);
   border-top: 1px solid var(--ms-caramel);
-  padding: clamp(4rem, 7vw, 6.5rem) clamp(1.5rem, 6vw, 6.875rem);
+  padding: clamp(2.25rem, 4vw, 3.5rem) clamp(1.5rem, 6vw, 6.875rem);
 }
 
 .ss-location-stack {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 1.65rem;
 }
 
 .location-heading {
   color: var(--ss-wine);
-  margin-bottom: 1rem;
+  margin-bottom: 0.7rem;
 }
 
 .location-address-lead {
   font-size: 1.05rem;
   line-height: 1.85;
   color: var(--ss-wine);
-  margin-bottom: 1.85rem;
+  margin-bottom: 1.25rem;
 }
 
 .landmarks-block {
   border-top: 1px solid var(--ss-dusty);
   border-bottom: 1px solid var(--ss-dusty);
-  padding: 1.6rem 0;
-  margin-bottom: 1.65rem;
+  padding: 1.15rem 0;
+  margin-bottom: 1.15rem;
 }
 
 .landmarks-title {
@@ -75,7 +75,7 @@
   font-size: 0.88rem;
   color: rgba(75, 46, 42, 0.8);
   line-height: 1.65;
-  margin-bottom: 2rem;
+  margin-bottom: 1.35rem;
 }
 
 .notes-icon {
@@ -106,13 +106,13 @@
 
 @media screen and (max-width: 1025px) {
   .ss-location-section {
-    padding: 4.5rem 2.5rem;
+    padding: 2.5rem 2.5rem;
   }
 }
 
 @media screen and (max-width: 480px) {
   .ss-location-section {
-    padding: 3.5rem 1.35rem;
+    padding: 2rem 1.35rem;
   }
 
   .ss-map-frame-wrap {
