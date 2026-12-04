@@ -127,7 +127,7 @@
 .ss-about-bottom-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(2.25rem, 4vw, 4.75rem);
+  gap: clamp(1.75rem, 3vw, 3rem);
   padding: 0 clamp(1.5rem, 6vw, 6.875rem);
   align-items: start;
 }
@@ -154,7 +154,65 @@
   margin-top: 1rem;
 }
 
-/* Framed Circular Portrait Card */
+/* Rectangular Anniversary Card (Homepage Heritage Split) */
+.ss-anniversary-card {
+  background-color: var(--ms-espresso);
+  border: 1px solid rgba(239, 227, 214, 0.82);
+  border-radius: 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.ss-anniversary-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 934 / 448;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: var(--ms-espresso);
+}
+
+.ss-anniversary-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  border-radius: 0;
+}
+
+.ss-anniversary-meta {
+  background-color: var(--ms-espresso);
+  border-top: 1px solid rgba(239, 227, 214, 0.82);
+  padding: clamp(0.9rem, 1.6vw, 1.25rem) 0.75rem;
+  text-align: center;
+}
+
+.anniversary-card-name {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(0.82rem, 1.05vw, 1.06rem);
+  letter-spacing: 0.2em;
+  color: var(--ms-cream);
+  text-transform: uppercase;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.anniversary-card-role {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(0.64rem, 0.78vw, 0.75rem);
+  letter-spacing: 0.22em;
+  color: var(--ms-cream);
+  text-transform: uppercase;
+  margin-top: 0.4rem;
+  line-height: 1.35;
+}
+
+/* Framed Circular Portrait Card (preserved for About section) */
 .ss-founder-card {
   border: 1px solid var(--border-rose);
   padding-top: 1.65rem;

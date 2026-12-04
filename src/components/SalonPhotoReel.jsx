@@ -165,19 +165,22 @@ export default function SalonPhotoReel() {
           </div>
         </div>
 
-        <div className="ss-founder-col">
-          <div className="ss-founder-card">
-            <div className="ss-founder-avatar">
-              <ImageWithFallback
-                src="/images/salon/about-client-hair.jpg"
-                alt="Client hair styling and colour at Ajanta's Salon"
-                objectPosition="center top"
-                priority={true}
+        <div className="ss-anniversary-col">
+          <div className="ss-anniversary-card">
+            <div className="ss-anniversary-media">
+              <img
+                src="/images/salon/anniversary-client-landscape.jpg"
+                alt="Client hairstyle and glossy hair finish at Ajanta's Salon"
+                className="ss-anniversary-img"
+                width="934"
+                height="448"
+                loading="eager"
+                decoding="sync"
               />
             </div>
-            <div className="ss-founder-meta">
-              <span className="founder-card-name">AJANTA'S SALON</span>
-              <span className="founder-card-role">{experienceYears}+ YEARS IN NASHIK</span>
+            <div className="ss-anniversary-meta">
+              <span className="anniversary-card-name">AJANTA&rsquo;S SALON</span>
+              <span className="anniversary-card-role">{experienceYears} YEARS IN NASHIK</span>
             </div>
           </div>
         </div>
